@@ -49,33 +49,21 @@
             overflow-x: hidden;
         }
 
-        .app-shell {
-            display: flex;
-            min-height: 100vh;
-            width: 100%;
-        }
+        .app-shell { display: flex; min-height: 100vh; width: 100%; }
 
         /* ================= LEFT SIDEBAR ================= */
         .left-sidebar {
-            width: var(--sidebar-width);
-            background: var(--sidebar-bg);
-            color: #cbd5e1;
-            position: fixed;
-            top: 0; left: 0; bottom: 0;
-            z-index: 200;
-            display: flex;
-            flex-direction: column;
+            width: var(--sidebar-width); background: var(--sidebar-bg); color: #cbd5e1;
+            position: fixed; top: 0; left: 0; bottom: 0; z-index: 200;
+            display: flex; flex-direction: column;
             border-right: 1px solid var(--sidebar-border);
             box-shadow: 8px 0 28px rgba(15, 23, 42, 0.14);
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .left-sidebar-header {
-            padding: 18px 18px 16px;
-            border-bottom: 1px solid var(--sidebar-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            padding: 18px 18px 16px; border-bottom: 1px solid var(--sidebar-border);
+            display: flex; align-items: center; justify-content: space-between;
         }
 
         .sidebar-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
@@ -95,28 +83,22 @@
         .logo-text p { font-size: 11px; color: #94a3b8; font-weight: 600; margin-top: 2px; }
 
         .close-left-btn {
-            display: none;
-            background: rgba(255, 255, 255, 0.08);
-            color: #cbd5e1; border: none;
-            width: 32px; height: 32px; border-radius: 9px;
+            display: none; background: rgba(255, 255, 255, 0.08); color: #cbd5e1;
+            border: none; width: 32px; height: 32px; border-radius: 9px;
             cursor: pointer; align-items: center; justify-content: center;
         }
 
-        .left-nav {
-            flex: 1; overflow-y: auto; padding: 14px 14px 20px;
-        }
+        .left-nav { flex: 1; overflow-y: auto; padding: 14px 14px 20px; }
         .left-nav::-webkit-scrollbar { width: 4px; }
         .left-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 10px; }
 
         .menu-group-label {
             font-size: 11px; font-weight: 700; color: #64748b;
-            text-transform: uppercase; letter-spacing: 0.8px;
-            padding: 12px 10px 7px;
+            text-transform: uppercase; letter-spacing: 0.8px; padding: 12px 10px 7px;
         }
 
         .heading-btn {
-            width: 100%;
-            display: flex; align-items: center; justify-content: space-between;
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
             padding: 11px 13px; margin-bottom: 6px; border-radius: 12px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -143,9 +125,7 @@
             background: rgba(255, 255, 255, 0.1); color: #e2e8f0;
             padding: 2px 9px; border-radius: 20px;
         }
-        .count-pill.new-pill {
-            background: #22c55e; color: #052e16;
-        }
+        .count-pill.new-pill { background: #22c55e; color: #052e16; }
         .heading-btn.active .count-pill { background: rgba(255, 255, 255, 0.25); color: #ffffff; }
 
         .heading-btn.recharge-highlight {
@@ -180,12 +160,9 @@
         }
 
         .topbar {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(14px);
-            padding: 12px 28px;
-            display: flex; justify-content: space-between; align-items: center; gap: 16px;
-            position: sticky; top: 0; z-index: 100;
-            border-bottom: 1px solid var(--border-light);
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px);
+            padding: 12px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-light);
         }
 
         .topbar-left { display: flex; align-items: center; gap: 14px; flex: 1; max-width: 480px; }
@@ -225,16 +202,12 @@
             font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 7px;
             border: 1px solid #a7f3d0; white-space: nowrap;
         }
-        .token-badge.expiring {
-            background: #fff7ed; color: #c2410c; border-color: #fdba74;
-        }
+        .token-badge.expiring { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
         .status-dot {
             width: 8px; height: 8px; border-radius: 50%; background: #10b981;
-            box-shadow: 0 0 0 3px rgba(16, 185, 29, 0.2);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
         }
-        .token-badge.expiring .status-dot {
-            background: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
-        }
+        .token-badge.expiring .status-dot { background: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2); }
 
         .btn-nav-recharge {
             display: inline-flex; align-items: center; gap: 6px; padding: 7.5px 14px; border-radius: 10px;
@@ -260,16 +233,12 @@
         .user-info small { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
         .user-info span { font-weight: 700; font-size: 13px; color: var(--text-main); }
 
-        /* ================= CONTENT AREA ================= */
         .content-body { padding: 24px 28px 40px; flex: 1; }
 
-        /* Expiry Warning Banner (3, 2, 1, 0 days) */
         .expiry-alert {
-            display: none;
-            align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+            display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
             background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-            border: 1.5px solid #fb923c;
-            color: #9a3412; padding: 14px 20px; border-radius: 14px;
+            border: 1.5px solid #fb923c; color: #9a3412; padding: 14px 20px; border-radius: 14px;
             margin-bottom: 20px; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
         }
         .expiry-alert-text { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; }
@@ -281,7 +250,6 @@
             box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
         }
 
-        /* Hero Banner */
         .hero-card {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
             color: white; border-radius: 18px; padding: 22px 26px;
@@ -297,7 +265,6 @@
             display: flex; align-items: center; gap: 7px;
         }
 
-        /* Stats Row */
         .stats-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 14px; margin-bottom: 22px;
@@ -305,8 +272,7 @@
         .stat-card {
             background: var(--surface); border: 1px solid var(--border-light);
             border-radius: 14px; padding: 15px 18px;
-            display: flex; align-items: center; gap: 14px;
-            box-shadow: var(--shadow-xs);
+            display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-xs);
         }
         .stat-icon {
             width: 44px; height: 44px; border-radius: 12px;
@@ -319,11 +285,9 @@
         .stat-info small { font-size: 12px; color: var(--text-muted); font-weight: 600; display: block; }
         .stat-info strong { font-size: 22px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
 
-        /* Today Used Services Box */
         .today-box {
             background: var(--surface); border: 1px solid var(--border-light);
-            border-radius: 14px; padding: 16px 20px; margin-bottom: 24px;
-            box-shadow: var(--shadow-xs);
+            border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; box-shadow: var(--shadow-xs);
         }
         .today-box-header {
             display: flex; align-items: center; justify-content: space-between;
@@ -346,7 +310,6 @@
         }
         .today-empty { font-size: 13.5px; color: var(--text-muted); font-weight: 600; }
 
-        /* Section Headings & Cards Grid */
         .section-header {
             display: flex; align-items: center; justify-content: space-between;
             margin: 10px 0 14px; flex-wrap: wrap; gap: 8px;
@@ -363,29 +326,17 @@
         }
 
         .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 16px; margin-bottom: 28px;
         }
-
         .service-card {
-            background: var(--surface);
-            border: 1px solid var(--border-light);
-            border-radius: 15px;
-            padding: 18px 16px;
-            cursor: pointer;
-            transition: all 0.22s ease;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            background: var(--surface); border: 1px solid var(--border-light);
+            border-radius: 15px; padding: 18px 16px; cursor: pointer;
+            transition: all 0.22s ease; display: flex; flex-direction: column; gap: 10px;
             box-shadow: var(--shadow-xs);
         }
         .service-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-            border-color: #93c5fd;
+            transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #93c5fd;
         }
         .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
         .card-icon {
@@ -430,12 +381,10 @@
         .no-results i { font-size: 36px; margin-bottom: 10px; color: #cbd5e1; }
 
         footer {
-            text-align: center; padding: 18px 20px;
-            border-top: 1px solid var(--border-light);
+            text-align: center; padding: 18px 20px; border-top: 1px solid var(--border-light);
             font-size: 13px; color: var(--text-muted); background: rgba(255,255,255,0.6);
         }
 
-        /* ================= RESPONSIVE ================= */
         @media (max-width: 980px) {
             .left-sidebar { transform: translateX(-100%); }
             .left-sidebar.open { transform: translateX(0); }
@@ -456,18 +405,14 @@
             .service-card h3 { font-size: 14px; }
             .service-card p { font-size: 12px; }
         }
-        @media (max-width: 420px) {
-            .services-grid { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 420px) { .services-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
 <div class="app-shell">
-    <!-- Backdrop for Mobile Sidebar -->
     <div class="panel-backdrop" id="panelBackdrop" onclick="toggleSidebar(false)"></div>
 
-    <!-- ================= LEFT SIDEBAR ================= -->
     <aside class="left-sidebar" id="leftSidebar">
         <div class="left-sidebar-header">
             <a href="homepage.html" class="sidebar-logo">
@@ -537,9 +482,7 @@
         </div>
     </aside>
 
-    <!-- ================= RIGHT WORKSPACE ================= -->
     <div class="main-wrapper">
-        <!-- Sticky Topbar -->
         <header class="topbar">
             <div class="topbar-left">
                 <button class="btn-mobile-menu" onclick="toggleSidebar(true)">
@@ -572,9 +515,7 @@
             </div>
         </header>
 
-        <!-- Main Body -->
         <main class="content-body">
-            <!-- 3-2-1-0 Days Expiry Warning Banner -->
             <div class="expiry-alert" id="expiryAlert">
                 <div class="expiry-alert-text">
                     <i class="fas fa-exclamation-triangle"></i>
@@ -583,7 +524,6 @@
                 <a href="recharge.html" class="expiry-alert-btn"><i class="fas fa-bolt"></i> त्वरित रिचार्ज करा</a>
             </div>
 
-            <!-- Hero Welcome Card -->
             <section class="hero-card">
                 <div>
                     <h1 id="welcomeHeading">नमस्कार, स्वागत आहे!</h1>
@@ -595,7 +535,6 @@
                 </div>
             </section>
 
-            <!-- Usage Stats -->
             <section class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-icon stat-blue"><i class="fas fa-calendar-day"></i></div>
@@ -615,7 +554,6 @@
                 </div>
             </section>
 
-            <!-- Today Used Services Summary Box -->
             <section class="today-box">
                 <div class="today-box-header">
                     <div class="today-box-title"><i class="fas fa-clipboard-list"></i> आजच्या वापरलेल्या सेवा</div>
@@ -626,14 +564,13 @@
                 </div>
             </section>
 
-            <!-- Empty Search State -->
             <div class="no-results" id="noResults">
                 <i class="fas fa-search"></i>
                 <h3>कोणतीही सेवा सापडली नाही</h3>
                 <p>कृपया वेगळ्या शब्दाने शोधून पहा.</p>
             </div>
 
-            <!-- ================= CATEGORY 1: SMART ID CARDS (8) ================= -->
+            <!-- CATEGORY 1: SMART ID CARDS (8) -->
             <section class="category-section" data-category="ids">
                 <div class="section-header">
                     <h2 class="section-title"><i class="fas fa-id-badge"></i> स्मार्ट ओळखपत्रे (Smart ID Cards)</h2>
@@ -641,80 +578,56 @@
                 </div>
                 <div class="services-grid">
                     <div class="service-card" data-keywords="aadhaar आधार card print pvc" onclick="handleServiceRedirect('aadhaar.html', 'Aadhaar Card Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-blue"><i class="fas fa-fingerprint"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-blue"><i class="fas fa-fingerprint"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>आधार कार्ड प्रिंट</h3>
                         <p>PVC / A4 साईजमध्ये स्वच्छ आणि झटपट आधार कार्ड प्रिंट करा.</p>
                         <div class="card-action">सेवा सुरू करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="pan पॅन card nsdl uti print" onclick="handleServiceRedirect('pan.html', 'PAN Card Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-indigo"><i class="fas fa-credit-card"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-indigo"><i class="fas fa-credit-card"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>पॅन कार्ड प्रिंट</h3>
                         <p>NSDL व UTI e-PAN PDF मधून परफेक्ट साईज कार्ड तयार करा.</p>
                         <div class="card-action">सेवा सुरू करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="ayushman आयुष्मान भारत pmjay health card" onclick="handleServiceRedirect('ayushman.html', 'Ayushman Card Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-emerald"><i class="fas fa-heartbeat"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-emerald"><i class="fas fa-heartbeat"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>आयुष्मान भारत कार्ड</h3>
                         <p>PM-JAY आयुष्मान कार्ड थेट प्रिंट व डाउनलोड करा.</p>
                         <div class="card-action">सेवा सुरू करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="voter मतदान epic election id card" onclick="handleServiceRedirect('voter.html', 'Voter ID Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-orange"><i class="fas fa-vote-yea"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-orange"><i class="fas fa-vote-yea"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>मतदान ओळखपत्र (EPIC)</h3>
                         <p>नवीन डिजिटल e-EPIC PDF मधून अचूक कार्ड क्रॉप व प्रिंट करा.</p>
                         <div class="card-action">सेवा सुरू करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="eshram ई-श्रम uan labor card" onclick="handleServiceRedirect('eshram.html', 'e-Shram Card Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-purple"><i class="fas fa-hard-hat"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-purple"><i class="fas fa-hard-hat"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>ई-श्रम कार्ड प्रिंट</h3>
                         <p>कामगारांचे ई-श्रम कार्ड पुढील व मागील बाजूसह प्रिंट करा.</p>
                         <div class="card-action">सेवा सुरू करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="farmer किसान agristack shetkari id" onclick="handleServiceRedirect('farmer.html', 'Farmer ID Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-teal"><i class="fas fa-tractor"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-teal"><i class="fas fa-tractor"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>किसान कार्ड (Farmer ID)</h3>
                         <p>AgriStack शेतकरी ओळखपत्र स्मार्ट PVC फॉरमॅटमध्ये बनवा.</p>
                         <div class="card-action">सेवा सुरू करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="abha आभा health id card" onclick="handleServiceRedirect('abha.html', 'ABHA Card Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-rose"><i class="fas fa-notes-medical"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-rose"><i class="fas fa-notes-medical"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>आभा (ABHA) कार्ड प्रिंट</h3>
                         <p>डिजिटल हेल्थ अकाउंट (ABHA) कार्ड स्वच्छ लेआउटमध्ये तयार करा.</p>
                         <div class="card-action">सेवा सुरू करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="ration रेशन card digital id" onclick="handleServiceRedirect('ration.html', 'Ration Card Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-slate"><i class="fas fa-utensils"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-slate"><i class="fas fa-utensils"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>रेशन कार्ड प्रिंट</h3>
                         <p>डिजिटल रेशन कार्ड स्मार्ट साईजमध्ये त्वरित प्रिंट करा.</p>
                         <div class="card-action">सेवा सुरू करा <i class="fas fa-arrow-right"></i></div>
@@ -722,7 +635,7 @@
                 </div>
             </section>
 
-            <!-- ================= CATEGORY 2: DECLARATIONS (7) ================= -->
+            <!-- CATEGORY 2: DECLARATIONS (7) -->
             <section class="category-section" data-category="declarations">
                 <div class="section-header">
                     <h2 class="section-title"><i class="fas fa-file-alt"></i> स्वयंघोषणापत्रे (Self Declarations)</h2>
@@ -730,70 +643,49 @@
                 </div>
                 <div class="services-grid">
                     <div class="service-card" data-keywords="residence रहिवासी rahivasi declaration" onclick="handleServiceRedirect('residence.html', 'Residence Declaration')">
-                        <div class="card-top">
-                            <div class="card-icon bg-blue"><i class="fas fa-house-user"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-blue"><i class="fas fa-house-user"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>रहिवासी स्वयंघोषणापत्र</h3>
                         <p>रहिवासी दाखल्यासाठी अधिकृत मराठी A4 स्वयंघोषणापत्र.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="income उत्पन्न utpann declaration" onclick="handleServiceRedirect('income.html', 'Income Declaration')">
-                        <div class="card-top">
-                            <div class="card-icon bg-emerald"><i class="fas fa-rupee-sign"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-emerald"><i class="fas fa-rupee-sign"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>उत्पन्न स्वयंघोषणापत्र</h3>
                         <p>उत्पन्नाच्या दाखल्यासाठी तयार PDF व प्रिंट फॉरमॅट.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="ncl नॉन क्रीमीलेअर non creamy layer" onclick="handleServiceRedirect('ncl.html', 'NCL Declaration')">
-                        <div class="card-top">
-                            <div class="card-icon bg-indigo"><i class="fas fa-certificate"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-indigo"><i class="fas fa-certificate"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>नॉन-क्रीमीलेअर घोषणापत्र</h3>
                         <p>NCL प्रमाणपत्रासाठी अचूक नमुन्यातील स्वयंघोषणापत्र.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="caste जात jat declaration" onclick="handleServiceRedirect('caste.html', 'Caste Declaration')">
-                        <div class="card-top">
-                            <div class="card-icon bg-orange"><i class="fas fa-users"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-orange"><i class="fas fa-users"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>जात स्वयंघोषणापत्र</h3>
                         <p>जात प्रमाणपत्रासाठी विहित नमुन्यातील घोषणापत्र तयार करा.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="senior ज्येष्ठ नागरिक declaration" onclick="handleServiceRedirect('senior.html', 'Senior Citizen Declaration')">
-                        <div class="card-top">
-                            <div class="card-icon bg-purple"><i class="fas fa-user-clock"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-purple"><i class="fas fa-user-clock"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>ज्येष्ठ नागरिक घोषणापत्र</h3>
                         <p>ज्येष्ठ नागरिक ओळखपत्रासाठी झटपट A4 घोषणापत्र.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="hamipatra हमीपत्र शपथपत्र affidavit" onclick="handleServiceRedirect('hamipatra.html', 'Hamipatra')">
-                        <div class="card-top">
-                            <div class="card-icon bg-teal"><i class="fas fa-file-contract"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-teal"><i class="fas fa-file-contract"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>हमीपत्र / शपथपत्र</h3>
                         <p>विविध शासकीय कामांसाठी सामान्य हमीपत्र फॉरमॅट.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="family वारस कौटुंबिक घोषणापत्र" onclick="handleServiceRedirect('family.html', 'Family Declaration')">
-                        <div class="card-top">
-                            <div class="card-icon bg-rose"><i class="fas fa-people-roof"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-rose"><i class="fas fa-people-roof"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>वारस / कौटुंबिक घोषणापत्र</h3>
                         <p>कौटुंबिक सदस्यांच्या तपशीलासह अचूक घोषणापत्र बनवा.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
@@ -801,7 +693,7 @@
                 </div>
             </section>
 
-            <!-- ================= CATEGORY 3: CASTE VALIDITY AFFIDAVITS (5) ================= -->
+            <!-- CATEGORY 3: CASTE VALIDITY AFFIDAVITS (5) -->
             <section class="category-section" data-category="validity">
                 <div class="section-header">
                     <h2 class="section-title"><i class="fas fa-balance-scale"></i> जात वैधता शपथपत्रे (Caste Validity)</h2>
@@ -809,50 +701,35 @@
                 </div>
                 <div class="services-grid">
                     <div class="service-card" data-keywords="form 3 form-3 नमुना ३ वंशावळ vanshaval validity" onclick="handleServiceRedirect('validity_form3.html', 'Validity Form-3')">
-                        <div class="card-top">
-                            <div class="card-icon bg-blue"><i class="fas fa-sitemap"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-blue"><i class="fas fa-sitemap"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>नमुना ३ (वंशावळ शपथपत्र)</h3>
                         <p>दावाकर्त्याचे/पालकाचे शपथपत्र आणि स्वयंचलित वंशावळ ट्री.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="form 16 form-16 students validity pdf" onclick="handleServiceRedirect('validity_form16.html', 'Validity Form-16')">
-                        <div class="card-top">
-                            <div class="card-icon bg-rose"><i class="fas fa-file-pdf"></i></div>
-                            <span class="tag tag-pdf">PDF</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-rose"><i class="fas fa-file-pdf"></i></div><span class="tag tag-pdf">PDF</span></div>
                         <h3>FORM – 16 (Students)</h3>
                         <p>विद्यार्थ्यांसाठी अधिकृत कोरा Form-16 PDF डाउनलोड करा.</p>
                         <div class="card-action">डाउनलोड करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="form 17 form-17 नमुना १७ नियम १४ validity" onclick="handleServiceRedirect('validity_form17.html', 'Validity Form-17')">
-                        <div class="card-top">
-                            <div class="card-icon bg-indigo"><i class="fas fa-gavel"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-indigo"><i class="fas fa-gavel"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>नमुना १७ (Form-17, Rule-14)</h3>
                         <p>जात प्रमाणपत्र पडताळणी अर्जासोबतचे शपथपत्र (PDF/JPG).</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="form 15a form-15a principal school college pdf" onclick="handleServiceRedirect('validity_form15a.html', 'Validity Form-15A')">
-                        <div class="card-top">
-                            <div class="card-icon bg-rose"><i class="fas fa-school"></i></div>
-                            <span class="tag tag-pdf">PDF</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-rose"><i class="fas fa-school"></i></div><span class="tag tag-pdf">PDF</span></div>
                         <h3>Form-15A (प्राचार्य प्रमाणपत्र)</h3>
                         <p>शाळा / महाविद्यालय प्राचार्य प्रमाणपत्र कोरा PDF नमुना.</p>
                         <div class="card-action">डाउनलोड करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="holder धारक जात वैधता धारकाचे शपथपत्र validity" onclick="handleServiceRedirect('validity_holder.html', 'Validity Holder Affidavit')">
-                        <div class="card-top">
-                            <div class="card-icon bg-teal"><i class="fas fa-user-check"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-teal"><i class="fas fa-user-check"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>जात वैधता धारकाचे शपथपत्र</h3>
                         <p>नातेवाईक वैधता पुराव्यासाठी दोन कॉलम सोपे शपथपत्र.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
@@ -860,7 +737,7 @@
                 </div>
             </section>
 
-            <!-- ================= CATEGORY 4: GAZETTE AFFIDAVITS (2 NEW) ================= -->
+            <!-- CATEGORY 4: GAZETTE AFFIDAVITS (2 NEW) -->
             <section class="category-section" data-category="gazette">
                 <div class="section-header">
                     <h2 class="section-title"><i class="fas fa-file-signature"></i> राजपत्र / गॅझेट शपथपत्रे (Gazette Affidavits)</h2>
@@ -868,20 +745,14 @@
                 </div>
                 <div class="services-grid">
                     <div class="service-card" data-keywords="gazette गॅझेट राजपत्र marathi मराठी दोन्ही नावाचा व्यक्ती एकच name correction" onclick="handleServiceRedirect('gazette_marathi.html', 'Gazette Affidavit Marathi')">
-                        <div class="card-top">
-                            <div class="card-icon bg-blue"><i class="fas fa-file-signature"></i></div>
-                            <span class="tag tag-new">NEW</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-blue"><i class="fas fa-file-signature"></i></div><span class="tag tag-new">NEW</span></div>
                         <h3>दोन्ही नावाचा व्यक्ती एकच — मराठी</h3>
                         <p>राजपत्र व नाव दुरुस्तीसाठी प्रतिज्ञालेखासह अधिकृत मराठी A4 शपथपत्र.</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="gazette गॅझेट राजपत्र english one and the same person affidavit name correction" onclick="handleServiceRedirect('gazette_english.html', 'Gazette Affidavit English')">
-                        <div class="card-top">
-                            <div class="card-icon bg-indigo"><i class="fas fa-file-word"></i></div>
-                            <span class="tag tag-new">NEW</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-indigo"><i class="fas fa-file-word"></i></div><span class="tag tag-new">NEW</span></div>
                         <h3>One &amp; Same Person — English</h3>
                         <p>Official English A4 affidavit with Verification block (Print &amp; PDF).</p>
                         <div class="card-action">तयार करा <i class="fas fa-arrow-right"></i></div>
@@ -889,7 +760,7 @@
                 </div>
             </section>
 
-            <!-- ================= CATEGORY 5: QUICK & PRO TOOLS (4) ================= -->
+            <!-- CATEGORY 5: QUICK & PRO TOOLS (4) -->
             <section class="category-section" data-category="tools">
                 <div class="section-header">
                     <h2 class="section-title"><i class="fas fa-tools"></i> क्विक व प्रो टूल्स (Tools)</h2>
@@ -897,40 +768,28 @@
                 </div>
                 <div class="services-grid">
                     <div class="service-card" data-keywords="whatsapp व्हॉट्सॲप document scanner print a4 pro" onclick="handleServiceRedirect('whatsapp_print.html', 'WhatsApp Document Print')">
-                        <div class="card-top">
-                            <div class="card-icon bg-emerald"><i class="fab fa-whatsapp"></i></div>
-                            <span class="tag tag-pro">PRO</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-emerald"><i class="fab fa-whatsapp"></i></div><span class="tag tag-pro">PRO</span></div>
                         <h3>WhatsApp डॉक्युमेंट प्रिंट</h3>
                         <p>WhatsApp वरील फोटो क्रॉप, क्लीन आणि A4 वर सेट करून प्रिंट करा.</p>
                         <div class="card-action">ओपन करा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="pdf compressor compress size reduce free" onclick="handleServiceRedirect('pdf_compress.html', 'PDF Compressor')">
-                        <div class="card-top">
-                            <div class="card-icon bg-rose"><i class="fas fa-file-zipper"></i></div>
-                            <span class="tag tag-free">मोफत</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-rose"><i class="fas fa-file-zipper"></i></div><span class="tag tag-free">मोफत</span></div>
                         <h3>PDF Compressor</h3>
                         <p>क्वालिटी न घालवता मोठ्या PDF फाईलची साईज कमी करा.</p>
                         <div class="card-action">वापरा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="photo resizer crop kb signature free" onclick="handleServiceRedirect('photo_resize.html', 'Photo Resizer')">
-                        <div class="card-top">
-                            <div class="card-icon bg-orange"><i class="fas fa-crop-simple"></i></div>
-                            <span class="tag tag-free">मोफत</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-orange"><i class="fas fa-crop-simple"></i></div><span class="tag tag-free">मोफत</span></div>
                         <h3>Photo Resizer</h3>
                         <p>ऑनलाइन फॉर्मसाठी फोटो व सही योग्य KB आणि साईजमध्ये सेट करा.</p>
                         <div class="card-action">वापरा <i class="fas fa-arrow-right"></i></div>
                     </div>
 
                     <div class="service-card" data-keywords="image to pdf jpg png converter free" onclick="handleServiceRedirect('img_to_pdf.html', 'Image to PDF')">
-                        <div class="card-top">
-                            <div class="card-icon bg-purple"><i class="fas fa-images"></i></div>
-                            <span class="tag tag-free">मोफत</span>
-                        </div>
+                        <div class="card-top"><div class="card-icon bg-purple"><i class="fas fa-images"></i></div><span class="tag tag-free">मोफत</span></div>
                         <h3>Image to PDF</h3>
                         <p>JPG/PNG फोटो एकत्र जोडून एकाच क्लिकवर A4 PDF बनवा.</p>
                         <div class="card-action">वापरा <i class="fas fa-arrow-right"></i></div>
@@ -946,32 +805,44 @@
 </div>
 
 <script>
-    const BACKEND_URL = (typeof API_BASE_URL !== 'undefined') ? API_BASE_URL : '';
+    const API_URL = (typeof BACKEND_URL !== 'undefined')
+        ? BACKEND_URL
+        : ((typeof API_BASE_URL !== 'undefined') ? API_BASE_URL : '');
 
-    // ================= SIDEBAR TOGGLE (MOBILE) =================
+    // ================= QUICKID_USER SESSION HELPER =================
+    function getStoredUser() {
+        try {
+            const raw = localStorage.getItem('quickid_user');
+            if (!raw) return null;
+            const u = JSON.parse(raw);
+            return (u && (u.mobile || u.username)) ? u : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function saveStoredUser(u) {
+        try { localStorage.setItem('quickid_user', JSON.stringify(u)); } catch (e) {}
+    }
+
     function toggleSidebar(open) {
         document.getElementById('leftSidebar').classList.toggle('open', open);
         document.getElementById('panelBackdrop').classList.toggle('active', open);
     }
 
-    // ================= CATEGORY FILTER =================
     function filterCategory(cat, btn) {
         document.querySelectorAll('.left-nav button.heading-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
 
         document.querySelectorAll('.category-section').forEach(sec => {
-            if (cat === 'all' || sec.dataset.category === cat) {
-                sec.classList.remove('hidden');
-            } else {
-                sec.classList.add('hidden');
-            }
+            if (cat === 'all' || sec.dataset.category === cat) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
         });
 
         clearSearch(false);
         if (window.innerWidth <= 980) toggleSidebar(false);
     }
 
-    // ================= GLOBAL SEARCH =================
     function searchServices() {
         const q = document.getElementById('serviceSearch').value.trim().toLowerCase();
         document.getElementById('searchClearBtn').style.display = q ? 'flex' : 'none';
@@ -982,10 +853,7 @@
         let totalVisible = 0;
         document.querySelectorAll('.category-section').forEach(sec => {
             const catMatch = (activeCat === 'all' || sec.dataset.category === activeCat || q.length > 0);
-            if (!catMatch) {
-                sec.classList.add('hidden');
-                return;
-            }
+            if (!catMatch) { sec.classList.add('hidden'); return; }
 
             let secVisible = 0;
             sec.querySelectorAll('.service-card').forEach(card => {
@@ -1014,15 +882,22 @@
         document.getElementById('noResults').style.display = 'none';
     }
 
-    // ================= AUTH, LIVE DAYS & EXPIRY BANNER =================
     function calculateRemainingDays(expireDateStr) {
         if (!expireDateStr) return 0;
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
+        const today = new Date(); today.setHours(0, 0, 0, 0);
         const exp = new Date(expireDateStr);
+        if (isNaN(exp.getTime())) return 0;
         exp.setHours(0, 0, 0, 0);
         const diff = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
         return diff > 0 ? diff : 0;
+    }
+
+    function getLiveRemainingDays(user) {
+        if (!user) return 0;
+        const expStr = user.expireDate || user.expire_date || '';
+        if (expStr) return calculateRemainingDays(expStr);
+        const fallback = parseInt(user.remainingDays ?? user.days ?? '0', 10);
+        return isNaN(fallback) ? 0 : fallback;
     }
 
     function updatePlanUI(days) {
@@ -1030,8 +905,6 @@
         const text = document.getElementById('daysText');
         const alertBox = document.getElementById('expiryAlert');
         const alertMsg = document.getElementById('expiryAlertMsg');
-
-        localStorage.setItem('remainingDays', String(days));
 
         if (days > 0) {
             text.textContent = `${days} दिवस शिल्लक`;
@@ -1058,16 +931,14 @@
             return;
         }
 
-        const mobile = localStorage.getItem('userMobile') || localStorage.getItem('mobile') || '';
-        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true' || !!mobile;
-        if (!isLoggedIn || !mobile) {
+        const user = getStoredUser();
+        if (!user) {
             alert('कृपया सेवा वापरण्यासाठी आधी लॉगिन करा.');
             window.location.href = 'login.html';
             return;
         }
 
-        const expireDate = localStorage.getItem('expireDate') || '';
-        const days = expireDate ? calculateRemainingDays(expireDate) : parseInt(localStorage.getItem('remainingDays') || '0', 10);
+        const days = getLiveRemainingDays(user);
         if (days <= 0) {
             alert('तुमचा प्लॅन समाप्त झाला आहे. कृपया सेवा सुरू ठेवण्यासाठी रिचार्ज करा.');
             window.location.href = 'recharge.html';
@@ -1078,42 +949,43 @@
     }
 
     function logoutUser() {
-        localStorage.clear();
+        localStorage.removeItem('quickid_user');
         window.location.href = 'login.html';
     }
 
-    // ================= BACKGROUND SYNC & STATS =================
     async function syncUserStatus(mobile) {
-        if (!BACKEND_URL || !mobile) return;
+        if (!API_URL || !mobile) return;
         try {
             const fd = new FormData();
             fd.append('mobile', mobile);
-            const res = await fetch(`${BACKEND_URL}/api/user-status`, { method: 'POST', body: fd });
+            const res = await fetch(`${API_URL}/api/user-status`, { method: 'POST', body: fd });
             if (!res.ok) return;
             const data = await res.json();
             if (data.status === 'success') {
-                if (data.expireDate) localStorage.setItem('expireDate', data.expireDate);
-                if (data.remainingDays !== undefined) updatePlanUI(Number(data.remainingDays));
-                if (data.name) {
-                    localStorage.setItem('userName', data.name);
-                    document.getElementById('userName').textContent = data.name;
-                    document.getElementById('welcomeHeading').textContent = `नमस्कार, ${data.name}!`;
-                    document.getElementById('userAvatar').textContent = data.name.charAt(0).toUpperCase();
-                }
-                if (data.shopName) {
-                    localStorage.setItem('shopName', data.shopName);
-                    document.getElementById('userShop').textContent = data.shopName;
-                }
+                const user = getStoredUser() || { mobile };
+                if (data.expireDate || data.expire_date) user.expireDate = data.expireDate || data.expire_date;
+                if (data.remainingDays !== undefined) user.remainingDays = Number(data.remainingDays);
+                if (data.name) user.name = data.name;
+                if (data.shopName || data.shop_name) user.shopName = data.shopName || data.shop_name;
+                saveStoredUser(user);
+
+                updatePlanUI(getLiveRemainingDays(user));
+
+                const displayName = user.name || user.username || 'युझर';
+                document.getElementById('userName').textContent = displayName;
+                document.getElementById('welcomeHeading').textContent = `नमस्कार, ${displayName}!`;
+                document.getElementById('userAvatar').textContent = displayName.charAt(0).toUpperCase();
+                if (user.shopName) document.getElementById('userShop').textContent = user.shopName;
             }
         } catch (e) {}
     }
 
     async function loadUserStats(mobile) {
-        if (!BACKEND_URL || !mobile) return;
+        if (!API_URL || !mobile) return;
         try {
             const fd = new FormData();
             fd.append('mobile', mobile);
-            const res = await fetch(`${BACKEND_URL}/api/user-stats`, { method: 'POST', body: fd });
+            const res = await fetch(`${API_URL}/api/user-stats`, { method: 'POST', body: fd });
             if (!res.ok) return;
             const data = await res.json();
             if (data.status !== 'success') return;
@@ -1136,32 +1008,27 @@
         } catch (e) {}
     }
 
-    // ================= INIT =================
     document.addEventListener('DOMContentLoaded', () => {
-        const mobile = localStorage.getItem('userMobile') || localStorage.getItem('mobile') || '';
-        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true' || !!mobile;
-        if (!isLoggedIn || !mobile) {
+        const user = getStoredUser();
+        if (!user) {
             window.location.href = 'login.html';
             return;
         }
 
-        const name = localStorage.getItem('userName') || 'युझर';
-        const shop = localStorage.getItem('shopName') || 'QuickIDPrint';
+        const mobile = user.mobile || user.username || '';
+        const name = user.name || user.username || 'युझर';
+        const shop = user.shopName || user.shop_name || 'QuickIDPrint';
+
         document.getElementById('userName').textContent = name;
         document.getElementById('userShop').textContent = shop;
         document.getElementById('welcomeHeading').textContent = `नमस्कार, ${name}!`;
         document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
 
-        const todayLabel = new Date().toLocaleDateString('mr-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-        document.getElementById('todayDateLabel').textContent = todayLabel;
+        document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString('mr-IN', {
+            day: '2-digit', month: 'long', year: 'numeric'
+        });
 
-        // Bookmark केलेल्या टॅबमध्ये लाईव्ह दिवस मोजणी
-        const expireDate = localStorage.getItem('expireDate') || '';
-        const storedDays = parseInt(localStorage.getItem('remainingDays') || '0', 10);
-        const liveDays = expireDate ? calculateRemainingDays(expireDate) : (isNaN(storedDays) ? 0 : storedDays);
-        updatePlanUI(liveDays);
-
-        // बॅकग्राऊंड सिंक व आकडेवारी
+        updatePlanUI(getLiveRemainingDays(user));
         syncUserStatus(mobile);
         loadUserStats(mobile);
     });
