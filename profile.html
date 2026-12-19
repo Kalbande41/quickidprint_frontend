@@ -50,33 +50,21 @@
             overflow-x: hidden;
         }
 
-        .app-shell {
-            display: flex;
-            min-height: 100vh;
-            width: 100%;
-        }
+        .app-shell { display: flex; min-height: 100vh; width: 100%; }
 
         /* ================= LEFT SIDEBAR ================= */
         .left-sidebar {
-            width: var(--sidebar-width);
-            background: var(--sidebar-bg);
-            color: #cbd5e1;
-            position: fixed;
-            top: 0; left: 0; bottom: 0;
-            z-index: 200;
-            display: flex;
-            flex-direction: column;
+            width: var(--sidebar-width); background: var(--sidebar-bg); color: #cbd5e1;
+            position: fixed; top: 0; left: 0; bottom: 0; z-index: 200;
+            display: flex; flex-direction: column;
             border-right: 1px solid var(--sidebar-border);
             box-shadow: 8px 0 28px rgba(15, 23, 42, 0.14);
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .left-sidebar-header {
-            padding: 18px 18px 16px;
-            border-bottom: 1px solid var(--sidebar-border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            padding: 18px 18px 16px; border-bottom: 1px solid var(--sidebar-border);
+            display: flex; align-items: center; justify-content: space-between;
         }
 
         .sidebar-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
@@ -104,19 +92,14 @@
             cursor: pointer; align-items: center; justify-content: center;
         }
 
-        .left-nav {
-            flex: 1;
-            overflow-y: auto;
-            padding: 14px 14px 20px;
-        }
+        .left-nav { flex: 1; overflow-y: auto; padding: 14px 14px 20px; }
         .menu-group-label {
             font-size: 11px; font-weight: 700; color: #64748b;
             text-transform: uppercase; letter-spacing: 0.8px; padding: 10px 10px 8px;
         }
 
         .heading-btn {
-            width: 100%;
-            display: flex; align-items: center; justify-content: space-between;
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
             padding: 12px 13px; margin-bottom: 6px; border-radius: 12px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -163,26 +146,14 @@
 
         /* ================= RIGHT MAIN WORKSPACE ================= */
         .main-wrapper {
-            flex: 1;
-            margin-left: var(--sidebar-width);
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            flex: 1; margin-left: var(--sidebar-width); min-width: 0;
+            display: flex; flex-direction: column; min-height: 100vh;
         }
 
-        /* Sticky Topbar */
         .topbar {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(14px);
-            padding: 12px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px);
+            padding: 12px 30px; display: flex; justify-content: space-between;
+            align-items: center; gap: 16px; position: sticky; top: 0; z-index: 100;
             border-bottom: 1px solid var(--border-light);
         }
         .topbar-left { display: flex; align-items: center; gap: 12px; }
@@ -201,7 +172,6 @@
         .page-title-top { font-size: 17px; font-weight: 800; color: var(--text-main); }
 
         .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-
         .token-badge {
             background: #ecfdf5; color: #065f46; padding: 6px 13px; border-radius: 30px;
             font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 7px;
@@ -250,11 +220,7 @@
 
         /* ================= WORKSPACE BODY ================= */
         .workspace-content {
-            padding: 24px 32px 30px;
-            flex: 1;
-            max-width: 1180px;
-            width: 100%;
-            margin: 0 auto;
+            padding: 24px 32px 30px; flex: 1; max-width: 1180px; width: 100%; margin: 0 auto;
         }
 
         /* Expiry Alert Banner */
@@ -280,17 +246,11 @@
         /* Top Profile Hero Card */
         .profile-hero-card {
             background: linear-gradient(125deg, #0b132b 0%, #172554 55%, #1e40af 100%);
-            border-radius: 22px;
-            padding: 26px 30px;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 24px;
+            border-radius: 22px; padding: 26px 30px; color: #ffffff;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 24px; margin-bottom: 24px;
             box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.28);
-            position: relative;
-            overflow: hidden;
+            position: relative; overflow: hidden;
         }
         .profile-hero-card::before {
             content: ""; position: absolute; right: -40px; top: -60px; width: 250px; height: 250px;
@@ -330,33 +290,23 @@
 
         /* 2-Column Main Profile Grid */
         .profile-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 22px;
-            align-items: start;
+            display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start;
         }
 
         .panel-card {
-            background: var(--surface);
-            border: 1px solid var(--border-light);
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 22px;
+            background: var(--surface); border: 1px solid var(--border-light);
+            border-radius: 20px; padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 22px;
         }
         .panel-card:last-child { margin-bottom: 0; }
 
         .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 14px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid var(--border-subtle);
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 12px;
+            padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border-subtle);
         }
         .card-header-left { display: flex; align-items: center; gap: 11px; }
         .card-header-icon {
-            width: 40px; height: 40px; border-radius: 12px;
+            width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
             display: flex; align-items: center; justify-content: center; font-size: 17px;
         }
         .ico-blue { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
@@ -364,6 +314,19 @@
         .ico-purple { background: #faf5ff; color: #9333ea; border: 1px solid #e9d5ff; }
         .card-header h3 { font-size: 18px; font-weight: 800; color: var(--text-main); line-height: 1.2; }
         .card-header p { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+
+        /* Edit Button in Front of Profile Card Header */
+        .btn-edit-toggle {
+            background: #eff6ff; color: var(--primary); border: 1.5px solid #93c5fd;
+            padding: 7px 15px; border-radius: 10px; font-size: 13.5px; font-weight: 800;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: 0.2s;
+        }
+        .btn-edit-toggle:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+        .edit-actions-row {
+            display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;
+        }
+        .edit-actions-row.active { display: grid; }
 
         /* Forms */
         .form-group { margin-bottom: 15px; }
@@ -383,7 +346,7 @@
         .form-control {
             width: 100%; padding: 10px 14px 10px 38px;
             border-radius: 11px; border: 1.5px solid var(--border-light);
-            background: #f8fafc; font-size: 14.5px; font-weight: 600;
+            background: #ffffff; font-size: 14.5px; font-weight: 600;
             color: var(--text-main); outline: none; transition: 0.2s;
         }
         .form-control:focus {
@@ -391,11 +354,51 @@
             box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
         }
         .form-control[readonly] {
-            background: #f1f5f9; color: #475569; cursor: not-allowed; border-style: dashed;
+            background: #f1f5f9; color: #334155; cursor: default; border-color: #cbd5e1;
+        }
+        .form-control.is-editing {
+            background: #ffffff; border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
         }
         .field-hint {
             font-size: 12px; color: var(--text-muted); font-weight: 600; margin-top: 4px; display: block;
         }
+
+        /* Hidden Email / Security Notice Box */
+        .email-hidden-box {
+            background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px;
+            padding: 11px 14px; display: flex; align-items: center; gap: 10px;
+            color: #475569; font-size: 13.5px; font-weight: 700;
+        }
+        .email-hidden-box i { color: #64748b; font-size: 16px; }
+
+        .admin-contact-notice {
+            background: #fff7ed;
+            border: 1.5px solid #fed7aa;
+            border-left: 4px solid #f97316;
+            border-radius: 13px;
+            padding: 13px 15px;
+            margin-top: 14px;
+            color: #9a3412;
+        }
+        .admin-contact-notice p {
+            font-size: 13px; font-weight: 700; line-height: 1.45; margin-bottom: 10px;
+        }
+        .admin-contact-btns {
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .btn-admin-wa {
+            background: #16a34a; color: #ffffff; text-decoration: none;
+            padding: 6px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 800;
+            display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .btn-admin-wa:hover { background: #15803d; }
+        .btn-admin-call {
+            background: #1d4ed8; color: #ffffff; text-decoration: none;
+            padding: 6px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 800;
+            display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .btn-admin-call:hover { background: #1e3a8a; }
 
         .toggle-pwd-btn {
             position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
@@ -403,22 +406,23 @@
         }
 
         .btn-submit {
-            width: 100%; padding: 11px 18px; border-radius: 12px; border: none;
-            font-size: 15px; font-weight: 800; color: #ffffff; cursor: pointer;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            transition: 0.2s; margin-top: 4px;
+            width: 100%; padding: 11px 16px; border-radius: 12px; border: none;
+            font-size: 14.5px; font-weight: 800; color: #ffffff; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;
         }
         .btn-primary-solid {
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
             box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.4);
         }
-        .btn-primary-solid:hover { transform: translateY(-1px); }
+        .btn-cancel-solid {
+            background: #f1f5f9; color: #475569; border: 1.5px solid #cbd5e1;
+        }
+        .btn-cancel-solid:hover { background: #e2e8f0; }
         .btn-purple-solid {
             background: linear-gradient(135deg, #7c3aed, #6d28d9);
-            box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.35);
+            box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.35); margin-top: 4px;
         }
-        .btn-purple-solid:hover { transform: translateY(-1px); }
-        .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+        .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 
         /* Inline Feedback Box */
         .status-msg {
@@ -429,7 +433,15 @@
         .status-msg.success { display: flex; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
         .status-msg.error { display: flex; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
-        /* Plan Details Table List */
+        /* Security Note inside Password Card */
+        .confirm-security-note {
+            background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 11px;
+            padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: #1e40af;
+            margin-bottom: 14px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4;
+        }
+        .confirm-security-note i { margin-top: 3px; }
+
+        /* Plan Details List */
         .info-list { display: flex; flex-direction: column; gap: 10px; }
         .info-row {
             display: flex; align-items: center; justify-content: space-between;
@@ -440,9 +452,7 @@
         .info-row-label i { color: #64748b; width: 16px; text-align: center; }
         .info-row-val { font-weight: 800; color: var(--text-main); }
 
-        .plan-actions-row {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;
-        }
+        .plan-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
         .btn-action-link {
             padding: 9px 12px; border-radius: 11px; text-decoration: none;
             font-size: 13.5px; font-weight: 800; text-align: center;
@@ -452,12 +462,9 @@
             background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff;
             box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
         }
-        .btn-stmt-box {
-            background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-        }
+        .btn-stmt-box { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; }
         .btn-stmt-box:hover { background: #dbeafe; }
 
-        /* Compact Footer */
         footer {
             margin-top: auto; padding: 16px 32px; border-top: 1px solid var(--border-light);
             background: rgba(255, 255, 255, 0.78); display: flex;
@@ -467,7 +474,6 @@
         .footer-links a { color: var(--text-secondary); text-decoration: none; margin-left: 14px; }
         .footer-links a:hover { color: var(--primary); }
 
-        /* ================= RESPONSIVE ================= */
         @media (max-width: 1080px) {
             .main-wrapper { margin-left: 0; }
             .left-sidebar { transform: translateX(-100%); }
@@ -475,11 +481,9 @@
             .close-left-btn { display: flex; }
             .btn-mobile-menu { display: inline-flex; }
         }
-
         @media (max-width: 900px) {
             .profile-grid { grid-template-columns: 1fr; }
         }
-
         @media (max-width: 768px) {
             .topbar { padding: 12px 16px; }
             .workspace-content { padding: 18px 16px; }
@@ -495,7 +499,6 @@
 
     <div class="app-shell">
 
-        <!-- Mobile Backdrop -->
         <div class="panel-backdrop" id="panelBackdrop" onclick="closeLeftSidebar()"></div>
 
         <!-- ================= LEFT SIDEBAR ================= -->
@@ -516,29 +519,23 @@
 
             <nav class="left-nav">
                 <div class="menu-group-label">नेव्हिगेशन (Navigation)</div>
-
                 <a href="homepage.html" class="heading-btn">
                     <span class="heading-btn-left"><i class="fas fa-home"></i> डॅशबोर्ड (होम)</span>
                 </a>
 
                 <div class="menu-group-label" style="margin-top: 10px;">अकाउंट व मदत (Account)</div>
-
                 <a href="recharge.html" class="heading-btn recharge-highlight">
                     <span class="heading-btn-left"><i class="fas fa-bolt"></i> रिचार्ज / प्लॅन रिन्यू</span>
                 </a>
-
                 <a href="profile.html" class="heading-btn active">
                     <span class="heading-btn-left"><i class="fas fa-user-edit"></i> प्रोफाईल व डिटेल्स</span>
                 </a>
-
                 <a href="statement.html" class="heading-btn">
                     <span class="heading-btn-left"><i class="fas fa-file-invoice"></i> रिचार्ज स्टेटमेंट</span>
                 </a>
-
                 <a href="QuickIDPrint_User_Manual.pdf" target="_blank" class="heading-btn">
                     <span class="heading-btn-left"><i class="fas fa-book-open"></i> युझर मॅन्युअल</span>
                 </a>
-
                 <a href="https://wa.me/919403901395?text=नमस्कार! मला QuickIDPrint पोर्टलबाबत मदत हवी आहे." target="_blank" class="heading-btn">
                     <span class="heading-btn-left"><i class="fab fa-whatsapp" style="color: #22c55e;"></i> WhatsApp सपोर्ट</span>
                 </a>
@@ -554,7 +551,6 @@
         <!-- ================= RIGHT MAIN WORKSPACE ================= -->
         <div class="main-wrapper">
 
-            <!-- Sticky Topbar -->
             <header class="topbar">
                 <div class="topbar-left">
                     <button class="btn-mobile-menu" onclick="openLeftSidebar()">
@@ -571,11 +567,9 @@
                         <span class="status-dot" id="statusDot"></span>
                         <span id="navRemainingDays">तपासत आहे...</span>
                     </div>
-
                     <a href="recharge.html" class="btn-nav-recharge">
                         <i class="fas fa-bolt"></i> रिचार्ज
                     </a>
-
                     <div class="user-profile" onclick="toggleDropdown()">
                         <div class="avatar-circle" id="userAvatar">U</div>
                         <div class="user-info">
@@ -583,7 +577,6 @@
                             <span id="navUserName">ऑपरेटर</span>
                         </div>
                         <i class="fas fa-chevron-down" style="font-size: 10px; color: #94a3b8;"></i>
-
                         <div class="dropdown-menu" id="userMenu">
                             <a href="homepage.html"><i class="fas fa-home" style="color: #2563eb;"></i> मुख्य डॅशबोर्ड</a>
                             <a href="statement.html"><i class="fas fa-file-invoice" style="color: #10b981;"></i> रिचार्ज स्टेटमेंट</a>
@@ -595,7 +588,6 @@
                 </div>
             </header>
 
-            <!-- Workspace Body -->
             <main class="workspace-content">
 
                 <!-- ३, २, १ दिवसांची एक्सपायरी सूचना -->
@@ -633,16 +625,19 @@
                 <!-- 2-Column Main Profile Section -->
                 <div class="profile-grid">
 
-                    <!-- LEFT COLUMN: EDIT PROFILE FORM -->
+                    <!-- LEFT COLUMN: PROFILE DETAILS WITH EDIT BUTTON IN FRONT -->
                     <div class="panel-card">
                         <div class="card-header">
                             <div class="card-header-left">
                                 <div class="card-header-icon ico-blue"><i class="fas fa-user-pen"></i></div>
                                 <div>
-                                    <h3>वैयक्तिक व केंद्राची माहिती अपडेट करा</h3>
-                                    <p>येथे केलेले बदल तुमच्या डॅशबोर्ड आणि सर्व्हिस नोंदीत दिसतील</p>
+                                    <h3>वैयक्तिक व केंद्राची माहिती</h3>
+                                    <p>माहिती बदलण्यासाठी समोरील 'एडिट करा' बटणावर क्लिक करा</p>
                                 </div>
                             </div>
+                            <button type="button" id="btnEnableEdit" class="btn-edit-toggle" onclick="enableEditMode()">
+                                <i class="fas fa-pen-to-square"></i> एडिट करा
+                            </button>
                         </div>
 
                         <div id="profileStatusMsg" class="status-msg"></div>
@@ -652,7 +647,7 @@
                                 <label>ऑपरेटरचे पूर्ण नाव * <span class="label-tag">आवश्यक</span></label>
                                 <div class="input-wrap">
                                     <i class="fas fa-user field-icon"></i>
-                                    <input type="text" id="inpName" class="form-control" placeholder="उदा. संदीप पाटील" required>
+                                    <input type="text" id="inpName" class="form-control" placeholder="उदा. संदीप पाटील" readonly required>
                                 </div>
                             </div>
 
@@ -660,7 +655,7 @@
                                 <label>सेतू / सीएससी केंद्राचे नाव</label>
                                 <div class="input-wrap">
                                     <i class="fas fa-store field-icon"></i>
-                                    <input type="text" id="inpShop" class="form-control" placeholder="उदा. श्री समर्थ महा-ई-सेवा केंद्र">
+                                    <input type="text" id="inpShop" class="form-control" placeholder="उदा. श्री समर्थ महा-ई-सेवा केंद्र" readonly>
                                 </div>
                             </div>
 
@@ -668,9 +663,9 @@
                                 <label>केंद्राचा पूर्ण पत्ता</label>
                                 <div class="input-wrap">
                                     <i class="fas fa-location-dot field-icon"></i>
-                                    <input type="text" id="inpAddress" class="form-control" placeholder="गाव / शहर, तालुका, जिल्हा">
+                                    <input type="text" id="inpAddress" class="form-control" placeholder="गाव / शहर, तालुका, जिल्हा" readonly>
                                 </div>
-                                <span class="field-hint">टीप: सेव्ह करताना पत्ता रिकामा न ठेवता अचूक पत्ता भरा.</span>
+                                <span class="field-hint">टीप: एडिट करून सेव्ह करताना केंद्राचा अचूक पत्ता भरा.</span>
                             </div>
 
                             <div class="form-group">
@@ -679,22 +674,40 @@
                                     <i class="fas fa-mobile-screen field-icon"></i>
                                     <input type="text" id="inpMobile" class="form-control" readonly>
                                 </div>
-                                <span class="field-hint">सुरक्षिततेसाठी लॉगिन मोबाईल नंबर बदलता येत नाही; बदलायचा असल्यास ॲडमिनशी संपर्क साधा.</span>
+                                <span class="field-hint">सुरक्षिततेसाठी लॉगिन मोबाईल नंबर बदलता येत नाही.</span>
                             </div>
 
                             <div class="form-group">
-                                <label>ईमेल आयडी <span class="label-tag">ऐच्छिक</span></label>
-                                <div class="input-wrap">
-                                    <i class="fas fa-envelope field-icon"></i>
-                                    <input type="email" id="inpEmail" class="form-control" placeholder="नवीन ईमेल टाकायचा असल्यासच येथे लिहा">
+                                <label>रजिस्टर्ड ईमेल आयडी <span class="label-tag">सुरक्षेसाठी लपवला आहे</span></label>
+                                <div class="email-hidden-box">
+                                    <i class="fas fa-shield-halved"></i>
+                                    <span>कन्फर्मेशन व सुरक्षिततेसाठी तुमचा ईमेल येथे दाखवलेला नाही.</span>
                                 </div>
-                                <span class="field-hint">पासवर्ड बदलण्यासाठी किंवा विसरल्यास हा ईमेल वापरला जातो. रिकामे ठेवल्यास जुना ईमेल कायम राहील.</span>
                             </div>
 
-                            <button type="submit" id="btnSaveProfile" class="btn-submit btn-primary-solid">
-                                <i class="fas fa-save"></i> प्रोफाईल माहिती सेव्ह करा
-                            </button>
+                            <!-- Save / Cancel buttons (visible only in Edit Mode) -->
+                            <div class="edit-actions-row" id="editActionsRow">
+                                <button type="button" class="btn-submit btn-cancel-solid" onclick="cancelEditMode()">
+                                    <i class="fas fa-xmark"></i> रद्द करा
+                                </button>
+                                <button type="submit" id="btnSaveProfile" class="btn-submit btn-primary-solid">
+                                    <i class="fas fa-save"></i> माहिती सेव्ह करा
+                                </button>
+                            </div>
                         </form>
+
+                        <!-- Notice for Forgotten/Change Email -->
+                        <div class="admin-contact-notice">
+                            <p><i class="fas fa-circle-info"></i> <strong>सूचना:</strong> जर तुम्ही तुमचा रजिस्टर्ड <strong>ईमेल विसरला असाल</strong> किंवा तुम्हाला <strong>ईमेल / मोबाईल नंबर बदलायचा असेल</strong>, तर कृपया ॲडमिनशी WhatsApp किंवा कॉलद्वारे संपर्क साधा.</p>
+                            <div class="admin-contact-btns">
+                                <a href="https://wa.me/919403901395?text=नमस्कार! मला QuickIDPrint मधील माझा रजिस्टर्ड ईमेल तपासायचा / बदलायचा आहे." target="_blank" class="btn-admin-wa">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp करा
+                                </a>
+                                <a href="tel:+919403901395" class="btn-admin-call">
+                                    <i class="fas fa-phone-alt"></i> कॉल करा (+91 9403901395)
+                                </a>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- RIGHT COLUMN: SUBSCRIPTION DETAILS + CHANGE PASSWORD -->
@@ -745,26 +758,39 @@
                             </div>
                         </div>
 
-                        <!-- Change Password Card (Uses /api/forgot-password safely) -->
+                        <!-- Change Password Card (Asks Mobile + Email; Email is NOT shown for confirmation) -->
                         <div class="panel-card">
                             <div class="card-header">
                                 <div class="card-header-left">
                                     <div class="card-header-icon ico-purple"><i class="fas fa-key"></i></div>
                                     <div>
                                         <h3>पासवर्ड बदला (Security)</h3>
-                                        <p>रजिस्टर्ड ईमेल पडताळणीद्वारे नवीन पासवर्ड सेट करा</p>
+                                        <p>मोबाईल नंबर व रजिस्टर्ड ईमेल पडताळणीद्वारे</p>
                                     </div>
                                 </div>
+                            </div>
+
+                            <div class="confirm-security-note">
+                                <i class="fas fa-lock"></i>
+                                <span>सुरक्षिततेच्या कन्फर्मेशनसाठी तुमचा रजिस्टर्ड ईमेल स्क्रीनवर दाखवलेला नाही. पासवर्ड बदलण्यासाठी कृपया तुमचा मोबाईल नंबर आणि रजिस्टर्ड ईमेल स्वतः टाइप करा.</span>
                             </div>
 
                             <div id="pwdStatusMsg" class="status-msg"></div>
 
                             <form id="passwordForm" onsubmit="handlePasswordChange(event)">
                                 <div class="form-group">
+                                    <label>रजिस्टर्ड मोबाईल नंबर *</label>
+                                    <div class="input-wrap">
+                                        <i class="fas fa-mobile-screen field-icon"></i>
+                                        <input type="tel" id="pwdMobile" class="form-control" placeholder="तुमचा १० अंकी मोबाईल नंबर टाका" maxlength="10" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
                                     <label>रजिस्टर्ड ईमेल आयडी *</label>
                                     <div class="input-wrap">
                                         <i class="fas fa-envelope field-icon"></i>
-                                        <input type="email" id="pwdEmail" class="form-control" placeholder="तुमचा रजिस्टर्ड ईमेल टाका" required>
+                                        <input type="email" id="pwdEmail" class="form-control" placeholder="तुमचा रजिस्टर्ड ईमेल टाका" autocomplete="off" required>
                                     </div>
                                 </div>
 
@@ -790,6 +816,19 @@
                                     <i class="fas fa-shield-alt"></i> पासवर्ड अपडेट करा
                                 </button>
                             </form>
+
+                            <!-- Email Forgot / Change Notice -->
+                            <div class="admin-contact-notice" style="margin-top: 14px;">
+                                <p><i class="fas fa-circle-question"></i> ईमेल विसरलात किंवा ईमेल बदलायचा आहे का? कृपया ॲडमिनशी संपर्क साधा:</p>
+                                <div class="admin-contact-btns">
+                                    <a href="https://wa.me/919403901395?text=नमस्कार! मी QuickIDPrint मधील माझा रजिस्टर्ड ईमेल विसरलो आहे. कृपया मदत करा." target="_blank" class="btn-admin-wa">
+                                        <i class="fab fa-whatsapp"></i> WhatsApp
+                                    </a>
+                                    <a href="tel:+919403901395" class="btn-admin-call">
+                                        <i class="fas fa-phone-alt"></i> कॉल करा
+                                    </a>
+                                </div>
+                            </div>
                         </div>
 
                     </div>
@@ -797,7 +836,6 @@
 
             </main>
 
-            <!-- Compact Footer -->
             <footer>
                 <div>&copy; 2026 QuickIDPrint Center. सर्व हक्क सुरक्षित.</div>
                 <div class="footer-links">
@@ -817,44 +855,33 @@
             : "https://quickidprint-backend.onrender.com";
 
         let currentUser = null;
+        let isEditing = false;
 
-        // १. चालू तारखेनुसार अचूक शिल्लक दिवस मोजणे
         function calculateRemainingDaysFromExpiry(expireDateStr) {
             if (!expireDateStr || expireDateStr === 'Lifetime' || expireDateStr === 'अमर्यादित ॲक्सेस') {
                 return 9999;
             }
-
             let expDate = null;
             const cleanStr = String(expireDateStr).trim();
-
             if (cleanStr.includes('/')) {
                 const parts = cleanStr.split('/');
-                if (parts.length === 3) {
-                    expDate = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
-                }
+                if (parts.length === 3) expDate = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
             } else if (cleanStr.includes('-')) {
                 const parts = cleanStr.split('-');
                 if (parts.length === 3) {
-                    if (parts[0].length === 4) {
-                        expDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-                    } else {
-                        expDate = new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
-                    }
+                    expDate = parts[0].length === 4
+                        ? new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]))
+                        : new Date(parseInt(parts[2]), parseInt(parts[1]) - 1, parseInt(parts[0]));
                 }
             }
-
             if (!expDate || isNaN(expDate.getTime())) return 0;
-
             const today = new Date();
             today.setHours(0, 0, 0, 0);
             expDate.setHours(0, 0, 0, 0);
-
-            const diffTime = expDate.getTime() - today.getTime();
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            const diffDays = Math.ceil((expDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
             return diffDays > 0 ? diffDays : 0;
         }
 
-        // २. ३, २, १ दिवसांची एक्सपायरी सूचना दाखवणे
         function updateExpiryAlertBanner(isAdmin, remaining, expStr) {
             const banner = document.getElementById('expiryAlertBanner');
             const titleEl = document.getElementById('expiryAlertTitle');
@@ -888,7 +915,6 @@
             }
         }
 
-        // ३. UI मध्ये प्रोफाईल व प्लॅन माहिती भरणे
         function renderProfileUI(user, fillInputs = true) {
             const isAdmin = user.role === 'admin' || user.mobile === '9999999999';
             const remaining = isAdmin ? 9999 : (parseInt(user.remainingDays) || 0);
@@ -896,7 +922,6 @@
             const displayShop = (user.shop && user.shop !== '-') ? user.shop : "सेतू / महा-ई-सेवा केंद्र";
             const avatarChar = (displayName.charAt(0) || 'U').toUpperCase();
 
-            // Topbar & Hero Summary
             document.getElementById('navUserName').innerText = displayName;
             document.getElementById('topShopShort').innerText = displayShop.length > 18 ? displayShop.slice(0, 18) + '...' : displayShop;
             document.getElementById('userAvatar').innerText = avatarChar;
@@ -958,24 +983,44 @@
                 detailExp.innerText = user.expireDate || "-";
             }
 
-            if (fillInputs) {
+            if (fillInputs && !isEditing) {
                 document.getElementById('inpName').value = user.name || "";
                 document.getElementById('inpShop').value = (user.shop && user.shop !== '-') ? user.shop : "";
                 document.getElementById('inpAddress').value = user.address || "";
                 document.getElementById('inpMobile').value = user.mobile || "";
-                document.getElementById('inpEmail').value = user.email || "";
-                if (user.email && !document.getElementById('pwdEmail').value) {
-                    document.getElementById('pwdEmail').value = user.email;
-                }
             }
 
             updateExpiryAlertBanner(isAdmin, remaining, user.expireDate);
         }
 
-        // ४. बॅकएंडवरून ताजे युझर स्टेटस व रिचार्ज समरी आणणे
+        // Toggle Edit Mode on Profile Details Card
+        function enableEditMode() {
+            isEditing = true;
+            ['inpName', 'inpShop', 'inpAddress'].forEach(id => {
+                const el = document.getElementById(id);
+                el.removeAttribute('readonly');
+                el.classList.add('is-editing');
+            });
+            document.getElementById('btnEnableEdit').style.display = 'none';
+            document.getElementById('editActionsRow').classList.add('active');
+            document.getElementById('inpName').focus();
+            document.getElementById('profileStatusMsg').className = 'status-msg';
+        }
+
+        function cancelEditMode() {
+            isEditing = false;
+            ['inpName', 'inpShop', 'inpAddress'].forEach(id => {
+                const el = document.getElementById(id);
+                el.setAttribute('readonly', true);
+                el.classList.remove('is-editing');
+            });
+            document.getElementById('btnEnableEdit').style.display = 'inline-flex';
+            document.getElementById('editActionsRow').classList.remove('active');
+            if (currentUser) renderProfileUI(currentUser, true);
+        }
+
         async function syncProfileAndStatement(user) {
             if (!user || !user.mobile) return;
-
             try {
                 const fd1 = new FormData();
                 fd1.append('mobile', user.mobile);
@@ -994,13 +1039,13 @@
                         if (sData.expireDate) user.expireDate = sData.expireDate;
                         if (sData.name) user.name = sData.name;
                         if (sData.shop) user.shop = sData.shop;
+                        if (sData.address !== undefined) user.address = sData.address;
                         currentUser = user;
                         localStorage.setItem('quickid_user', JSON.stringify(user));
                         renderProfileUI(user, true);
                     }
                 }
 
-                // /api/statement मधून शेवटचे रिचार्ज व एकूण रिचार्ज संख्या आणणे
                 const fd2 = new FormData();
                 fd2.append('mobile', user.mobile);
                 const stmtRes = await fetch(`${BACKEND_URL}/api/statement`, { method: 'POST', body: fd2 }).catch(() => null);
@@ -1020,15 +1065,13 @@
             }
         }
 
-        // ५. प्रोफाईल अपडेट सबमिट (/api/update-profile)
         async function handleProfileUpdate(e) {
             e.preventDefault();
-            if (!currentUser || !currentUser.mobile) return;
+            if (!isEditing || !currentUser || !currentUser.mobile) return;
 
             const newName = document.getElementById('inpName').value.trim();
             const newShop = document.getElementById('inpShop').value.trim();
             const newAddress = document.getElementById('inpAddress').value.trim();
-            const newEmail = document.getElementById('inpEmail').value.trim().toLowerCase();
 
             if (!newName) {
                 showInlineMsg('profileStatusMsg', 'error', 'कृपया ऑपरेटरचे नाव भरा.');
@@ -1038,7 +1081,7 @@
             const btn = document.getElementById('btnSaveProfile');
             const origHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> माहिती सेव्ह होत आहे...';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> सेव्ह होत आहे...';
 
             try {
                 const formData = new FormData();
@@ -1047,9 +1090,6 @@
                 formData.append('newShop', newShop);
                 formData.append('newAddress', newAddress);
                 formData.append('newMobile', currentUser.mobile);
-                if (newEmail) {
-                    formData.append('newEmail', newEmail);
-                }
                 formData.append('newStatus', 'Active');
 
                 const res = await fetch(`${BACKEND_URL}/api/update-profile`, {
@@ -1062,12 +1102,8 @@
                     currentUser.name = newName;
                     currentUser.shop = newShop || "-";
                     currentUser.address = newAddress;
-                    if (newEmail) {
-                        currentUser.email = newEmail;
-                        document.getElementById('pwdEmail').value = newEmail;
-                    }
                     localStorage.setItem('quickid_user', JSON.stringify(currentUser));
-                    renderProfileUI(currentUser, false);
+                    cancelEditMode();
                     showInlineMsg('profileStatusMsg', 'success', data.message || 'प्रोफाईल माहिती यशस्वीरीत्या अपडेट झाली!');
                 } else {
                     showInlineMsg('profileStatusMsg', 'error', data.message || 'माहिती अपडेट करताना त्रुटी आली.');
@@ -1080,15 +1116,20 @@
             }
         }
 
-        // ६. पासवर्ड बदलणे (/api/forgot-password वापरून सुरक्षित अपडेट)
+        // Change Password (Verifies Mobile + Email; Email is NOT prefilled or shown)
         async function handlePasswordChange(e) {
             e.preventDefault();
             if (!currentUser || !currentUser.mobile) return;
 
-            const email = document.getElementById('pwdEmail').value.trim().toLowerCase();
+            const enteredMobile = document.getElementById('pwdMobile').value.trim();
+            const enteredEmail = document.getElementById('pwdEmail').value.trim().toLowerCase();
             const newPwd = document.getElementById('pwdNew').value.trim();
             const confirmPwd = document.getElementById('pwdConfirm').value.trim();
 
+            if (enteredMobile !== String(currentUser.mobile).trim()) {
+                showInlineMsg('pwdStatusMsg', 'error', 'टाकलेला मोबाईल नंबर तुमच्या सध्याच्या लॉगिन खात्याशी जुळत नाही.');
+                return;
+            }
             if (newPwd.length < 4) {
                 showInlineMsg('pwdStatusMsg', 'error', 'नवीन पासवर्ड किमान ४ अक्षरांचा असावा.');
                 return;
@@ -1105,8 +1146,8 @@
 
             try {
                 const formData = new FormData();
-                formData.append('mobile', currentUser.mobile);
-                formData.append('email', email);
+                formData.append('mobile', enteredMobile);
+                formData.append('email', enteredEmail);
                 formData.append('newPassword', newPwd);
 
                 const res = await fetch(`${BACKEND_URL}/api/forgot-password`, {
@@ -1116,13 +1157,10 @@
                 const data = await res.json();
 
                 if (data.status === 'success') {
-                    currentUser.email = email;
-                    localStorage.setItem('quickid_user', JSON.stringify(currentUser));
                     document.getElementById('passwordForm').reset();
-                    document.getElementById('pwdEmail').value = email;
-                    showInlineMsg('pwdStatusMsg', 'success', data.message || 'पासवर्ड यशस्वीरीत्या बदलला आहे!');
+                    showInlineMsg('pwdStatusMsg', 'success', data.message || 'पासवर्ड यशस्वीरीत्या बदलला आहे! नवीन पासवर्डने लॉगिन करा.');
                 } else {
-                    showInlineMsg('pwdStatusMsg', 'error', data.message || 'ईमेल आयडी रजिस्टर ईमेलशी जुळत नाही.');
+                    showInlineMsg('pwdStatusMsg', 'error', data.message || 'दिलेला ईमेल आयडी रजिस्टर ईमेलशी जुळत नाही.');
                 }
             } catch (err) {
                 showInlineMsg('pwdStatusMsg', 'error', 'सर्व्हरशी संपर्क होऊ शकला नाही. कृपया पुन्हा प्रयत्न करा.');
@@ -1164,7 +1202,6 @@
             }
 
             currentUser = JSON.parse(userStr);
-
             if (currentUser.role !== 'admin' && currentUser.mobile !== '9999999999' && currentUser.expireDate) {
                 currentUser.remainingDays = calculateRemainingDaysFromExpiry(currentUser.expireDate);
                 localStorage.setItem('quickid_user', JSON.stringify(currentUser));
