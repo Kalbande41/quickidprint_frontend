@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ================= STRONG SEO META TAGS ================= -->
+  <title>पारंपरिक तोरण मराठी लग्नपत्रिका मेकर (हिंदू फॉरमॅट ३) | शाही रिबन विवाह निमंत्रण</title>
+  <meta name="description" content="झेंडूच्या फुलांचे तोरण, पारंपरिक श्री गणेश, तबला-डग्गा कॅलिग्राफी आणि शाही मरून रिबन डिझाइनसह मराठी हिंदू लग्नपत्रिका ऑनलाइन तयार करा. WhatsApp व A4 साईझ HD PNG, PDF आणि प्रिंट डाउनलोड करा." />
+  <meta name="keywords" content="marigold toran marathi lagna patrika, traditional hindu wedding card maker marathi, shubh vivah patrika ribbon style, lagna patrika maker pdf png, पारंपरिक तोरण लग्नपत्रिका, मराठी विवाह निमंत्रण मेकर, quickidprint" />
+  <meta name="author" content="QuickIDPrint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://quickidprint.netlify.app/wedding_hindu_3.html" />
+  <meta name="theme-color" content="#5c1010" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quickidprint.netlify.app/wedding_hindu_3.html" />
+  <meta property="og:title" content="पारंपरिक तोरण मराठी हिंदू लग्नपत्रिका मेकर (फॉरमॅट ३)" />
+  <meta property="og:description" content="झेंडूचे तोरण, फुलांची सजावट, तबला-डग्गा आणि शाही रिबनसह पारंपरिक लग्नपत्रिका काही सेकंदात तयार करा." />
+  <meta property="og:image" content="https://quickidprint.netlify.app/logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="पारंपरिक मराठी लग्नपत्रिका मेकर Pro | QuickIDPrint" />
+  <meta name="twitter:description" content="WhatsApp व A4 साईझमध्ये HD PNG आणि PDF लग्नपत्रिका ऑनलाइन बनवा." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "पारंपरिक तोरण मराठी हिंदू लग्नपत्रिका मेकर (फॉरमॅट ३) - QuickIDPrint",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All Web Browsers",
+    "url": "https://quickidprint.netlify.app/wedding_hindu_3.html",
+    "description": "झेंडूच्या फुलांचे तोरण, श्री गणेश, तबला-डग्गा कॅलिग्राफी आणि शाही रिबन स्टाईलमध्ये मराठी लग्नपत्रिका डिझाइनर."
+  }
+  </script>
+
+  <!-- Portal Config -->
+  <script src="config.js"></script>
+
+  <!-- Tailwind CSS & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- High-Quality PNG & PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Google Fonts for Marathi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #5c1010;
+      --accent: #b45309;
+      --card-bg: #fdf6e3;
+    }
+
+    body {
+      font-family: 'Inter', 'Mukta', sans-serif;
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    /* Traditional Card Base */
+    #patrika-card {
+      width: 560px;
+      height: 780px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--card-bg);
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(255, 254, 248, 0.92) 0%, rgba(247, 235, 206, 0.96) 100%);
+      color: var(--primary);
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+    #patrika-card.a4-mode {
+      width: 595px;
+      height: 842px;
+    }
+
+    /* Subtle Traditional Damask Pattern Overlay */
+    .damask-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0.11;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 2 L46 24 L24 46 L2 24 Z' fill='none' stroke='%2392400e' stroke-width='0.9'/%3E%3Ccircle cx='24' cy='24' r='5' fill='none' stroke='%2392400e' stroke-width='0.8'/%3E%3Ccircle cx='24' cy='24' r='1.5' fill='%2392400e'/%3E%3C/svg%3E");
+      background-size: 44px 44px;
+    }
+
+    /* Authentic Maroon Fade Ribbon */
+    .maroon-ribbon {
+      background: linear-gradient(90deg, rgba(92,16,16,0) 0%, var(--primary) 16%, var(--primary) 84%, rgba(92,16,16,0) 100%);
+      color: #fffdf5;
+      padding: 4px 44px;
+      display: inline-block;
+      min-width: 240px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      line-height: 1.3;
+    }
+
+    /* Preview-Only Diagonal Watermark (Hidden on Download & Print) */
+    .preview-watermark {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      overflow: hidden;
+      padding: 40px 0;
+    }
+    .preview-watermark span {
+      font-family: 'Inter', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: rgba(15, 23, 42, 0.14);
+      transform: rotate(-32deg);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    #preview-scaler {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print, .preview-watermark { display: none !important; }
+      #preview-panel {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      #preview-scaler { transform: none !important; margin: 0 auto !important; }
+      #patrika-card {
+        width: 210mm !important;
+        height: 297mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header Bar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="homepage.html" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold text-red-900 bg-red-50 border border-red-200 hover:bg-red-100 rounded-xl transition shrink-0">
+          <i class="fas fa-arrow-left"></i>
+          <span class="hidden sm:inline">डॅशबोर्ड</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-900 to-amber-800 flex items-center justify-center text-amber-100 shadow-sm font-bold text-lg shrink-0">
+          ॐ
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-bold text-slate-800 leading-tight truncate">हिंदू लग्नपत्रिका (फॉरमॅट ३)</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">पारंपरिक तोरण व शाही रिबन स्टाईल • QuickIDPrint</p>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Switcher -->
+      <div class="flex lg:hidden bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
+        <button id="tab-editor-btn" onclick="switchMobileTab('editor')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-red-900 shadow-sm">माहिती</button>
+        <button id="tab-preview-btn" onclick="switchMobileTab('preview')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600">प्रिव्ह्यू</button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="navDaysBadge" class="hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">तपासत आहे...</span>
+        <button onclick="resetToDefaults()" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          <i class="fas fa-rotate-left"></i><span>रिसेट</span>
+        </button>
+        <button onclick="printCard()" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl shadow-sm transition">
+          <i class="fas fa-print"></i><span>प्रिंट</span>
+        </button>
+        <button id="btn-pdf" onclick="downloadPDF()" class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm transition">
+          <i class="fas fa-file-pdf"></i><span id="pdf-text">PDF</span>
+        </button>
+        <button id="btn-png" onclick="downloadPNG()" class="inline-flex items-center gap-1 px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-red-900 to-amber-800 hover:from-red-950 hover:to-amber-900 rounded-xl shadow-md transition">
+          <i class="fas fa-download"></i><span id="png-text">PNG</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto overflow-hidden">
+
+    <!-- LEFT PANEL: Editor Form -->
+    <aside id="editor-panel" class="no-print w-full lg:w-[450px] xl:w-[480px] bg-white border-r border-slate-200 lg:h-[calc(100vh-4rem)] overflow-y-auto custom-scroll p-4 sm:p-5 space-y-4">
+
+      <!-- 1. Design, Size & Theme -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <button type="button" onclick="toggleSection('sec-design')" class="w-full px-4 py-3 flex items-center justify-between bg-slate-100/80 hover:bg-slate-100 transition text-left">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-red-100 text-red-900 flex items-center justify-center text-xs font-bold">१</span>
+            साईझ, रंग, फॉन्ट व बॅकग्राउंड
+          </span>
+          <svg id="icon-sec-design" class="w-4 h-4 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="sec-design" class="p-4 space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">कार्ड साईझ</label>
+              <select id="cardSize" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-2.5 py-2 bg-white">
+                <option value="whatsapp">WhatsApp / Digital (560×780)</option>
+                <option value="a4">A4 Print Size (210×297mm)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">मुख्य व रिबन रंग</label>
+              <select id="themeColor" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-2.5 py-2 bg-white">
+                <option value="#5c1010">शाही मरून (डिफॉल्ट)</option>
+                <option value="#7f1d1d">रॉयल लाल (Royal Red)</option>
+                <option value="#78350f">ताम्र सुवर्ण (Bronze)</option>
+                <option value="#14532d">गडद हिरवा (Forest)</option>
+                <option value="#1e3a8a">शाही निळा (Navy)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">नावांचा फॉन्ट</label>
+              <select id="nameFont" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-2.5 py-2 bg-white">
+                <option value="'Yatra One', cursive">Yatra One (डिफॉल्ट)</option>
+                <option value="'Rozha One', serif">Rozha One (शाही)</option>
+                <option value="'Amita', cursive">Amita (कॅलिग्राफी)</option>
+                <option value="'Kalam', cursive">Kalam (हस्तलिखित)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-semibold text-slate-600">नावांची साईझ</label>
+                <span id="nameScaleLbl" class="text-[11px] font-bold text-red-900">100%</span>
+              </div>
+              <input type="range" id="nameScale" min="80" max="125" value="100" oninput="updateCard()" class="w-full accent-red-900 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-semibold text-slate-600">एकूण अक्षर आकार</label>
+                <span id="fontScaleLbl" class="text-[11px] font-bold text-red-900">100%</span>
+              </div>
+              <input type="range" id="fontScale" min="85" max="115" value="100" oninput="updateCard()" class="w-full accent-red-900 cursor-pointer" />
+            </div>
+            <label class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
+              <span class="text-xs font-semibold text-slate-700">तोरण व फुले</span>
+              <input type="checkbox" id="showFloralDecor" checked onchange="updateCard()" class="w-4 h-4 accent-red-900" />
+            </label>
+          </div>
+
+          <!-- Custom Background Upload -->
+          <div class="pt-1">
+            <div class="flex items-center gap-2">
+              <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-dashed border-slate-300 hover:border-red-700 rounded-xl transition">
+                <span>स्वतःचे बॅकग्राउंड अपलोड करा</span>
+                <input type="file" id="customBgUpload" accept="image/*" onchange="handleCustomBg(event)" class="hidden" />
+              </label>
+              <button type="button" id="clearCustomBgBtn" onclick="clearCustomBg()" class="hidden px-2.5 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl">काढा</button>
+            </div>
+            <div id="customBgControls" class="hidden mt-2 bg-white p-2.5 rounded-xl border border-slate-200 space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-[11px] font-semibold text-slate-600">Opacity: <span id="bgOpacityLbl" class="text-red-900 font-bold">85%</span></label>
+                <input type="range" id="customBgOpacity" min="15" max="100" value="85" oninput="updateCustomBgStyle()" class="w-36 accent-red-900" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Deity Image Upload -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <button type="button" onclick="toggleSection('sec-deity')" class="w-full px-4 py-3 flex items-center justify-between bg-slate-100/80 hover:bg-slate-100 transition text-left">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-red-100 text-red-900 flex items-center justify-center text-xs font-bold">२</span>
+            श्री गणेश / देवता फोटो अपलोड
+          </span>
+          <svg id="icon-sec-deity" class="w-4 h-4 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="sec-deity" class="p-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-red-900 bg-amber-50 border border-dashed border-amber-500 hover:bg-amber-100 rounded-xl transition">
+              <span>देवता फोटो अपलोड करा (PNG/JPG)</span>
+              <input type="file" id="customDeityUpload" accept="image/*" onchange="handleCustomDeity(event)" class="hidden" />
+            </label>
+            <button type="button" id="removeDeityBtn" onclick="clearCustomDeity()" class="hidden px-3 py-2 text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl">काढा</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div>
+              <div class="flex justify-between items-center mb-0.5">
+                <label class="text-[11px] font-semibold text-slate-600">आकार (Size)</label>
+                <span id="deitySizeLbl" class="text-[11px] font-bold text-red-900">78px</span>
+              </div>
+              <input type="range" id="deitySize" min="45" max="125" value="78" oninput="updateCard()" class="w-full accent-red-900 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">आकारमान (Shape)</label>
+              <select id="deityShape" oninput="updateCard()" class="w-full text-[11px] border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
+                <option value="plain">मूळ आकार (No Border)</option>
+                <option value="circle">गोल (Circle + Gold Ring)</option>
+                <option value="rounded">गोलाकार कोपरे (Rounded)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Groom & Bride (Side-by-Side) -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <button type="button" onclick="toggleSection('sec-couple')" class="w-full px-4 py-3 flex items-center justify-between bg-slate-100/80 hover:bg-slate-100 transition text-left">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-red-100 text-red-900 flex items-center justify-center text-xs font-bold">३</span>
+            वर आणि वधू माहिती (समोरासमोर)
+          </span>
+          <svg id="icon-sec-couple" class="w-4 h-4 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="sec-couple" class="p-4 space-y-3">
+          <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+            <span class="text-xs font-bold text-red-900">वर (Groom - डावी बाजू)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <input type="text" id="groomPrefix" oninput="updateCard()" placeholder="चि." class="text-xs border border-slate-300 rounded-lg px-2 py-1.5" />
+              <input type="text" id="groomName" oninput="updateCard()" placeholder="राजेश" class="col-span-2 text-sm font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <textarea id="groomDesc" rows="2" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-1.5"></textarea>
+          </div>
+
+          <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+            <span class="text-xs font-bold text-red-900">वधू (Bride - उजवी बाजू)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <input type="text" id="bridePrefix" oninput="updateCard()" placeholder="चि.सौ.कां." class="text-xs border border-slate-300 rounded-lg px-2 py-1.5" />
+              <input type="text" id="brideName" oninput="updateCard()" placeholder="सोनाली" class="col-span-2 text-sm font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <textarea id="brideDesc" rows="2" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-1.5"></textarea>
+          </div>
+
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <span class="text-xs font-bold text-slate-700 block">मधली कॅलिग्राफी (Centerpiece)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <input type="text" id="calliTop" oninput="updateCard()" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white" />
+              <input type="text" id="calliMain" oninput="updateCard()" class="text-xs font-semibold border border-slate-300 rounded-lg px-2 py-1.5 bg-white" />
+              <input type="text" id="calliBottom" oninput="updateCard()" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Muhurat, Haldi, Venue & Inviters -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <button type="button" onclick="toggleSection('sec-muhurat')" class="w-full px-4 py-3 flex items-center justify-between bg-slate-100/80 hover:bg-slate-100 transition text-left">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-red-100 text-red-900 flex items-center justify-center text-xs font-bold">४</span>
+            मुहूर्त, हळद, स्थळ व निमंत्रक
+          </span>
+          <svg id="icon-sec-muhurat" class="w-4 h-4 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="sec-muhurat" class="p-4 space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-semibold text-slate-600">शुभ मुहूर्त</label>
+              <button type="button" onclick="convertToMarathiDigits()" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">0-9 → ०-९ करा</button>
+            </div>
+            <input type="text" id="muhuratText" oninput="updateCard()" class="w-full text-xs font-semibold border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">हळदी समारंभ (रिकामे सोडल्यास लपेल)</label>
+            <textarea id="haldiText" rows="2" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white"></textarea>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 space-y-2">
+            <input type="text" id="venueHeading" oninput="updateCard()" class="w-full text-xs font-semibold border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+            <textarea id="venueDetails" rows="2" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white"></textarea>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 space-y-2">
+            <input type="text" id="hostHeading" oninput="updateCard()" class="w-full text-xs font-semibold border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+            <input type="text" id="hostDetails" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT PANEL: Live Preview Canvas -->
+    <section id="preview-panel" class="hidden lg:flex flex-1 bg-slate-300/80 lg:h-[calc(100vh-4rem)] overflow-auto custom-scroll p-4 sm:p-8 flex-col items-center justify-start">
+      <div id="preview-scaler" class="my-auto">
+
+        <!-- THE PATRIKA CARD -->
+        <div id="patrika-card" class="rounded-md shadow-2xl select-none flex flex-col items-center justify-between px-8 pt-2 pb-8">
+
+          <!-- Traditional Damask Texture -->
+          <div class="damask-layer"></div>
+
+          <!-- Custom Background Layer -->
+          <img id="custom-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" style="opacity:0.85;" />
+
+          <!-- Rich Layered Marigold Toran & Bottom Floral Corners (Loaded from Backend) -->
+          <div id="floral-decor-layer" class="absolute inset-0 pointer-events-none z-[1]"></div>
+
+          <!-- Content Layer -->
+          <div id="card-content" class="relative z-10 w-full h-full flex flex-col items-center text-center justify-between pt-[64px] pb-4">
+
+            <!-- 1. Deity Image -->
+            <div id="out-deity" class="mb-1 flex items-center justify-center"></div>
+
+            <!-- 2. Side-by-Side Groom & Bride -->
+            <div class="w-full grid grid-cols-2 gap-5 items-start my-1">
+              <div class="flex flex-col items-center px-1">
+                <h2 id="out-groom-heading" class="leading-tight" style="color: var(--primary);"></h2>
+                <p id="out-groom-desc" class="font-semibold leading-snug mt-1 whitespace-pre-line text-[#2a0a0a]" style="font-size: 0.96em;"></p>
+              </div>
+              <div class="flex flex-col items-center px-1">
+                <h2 id="out-bride-heading" class="leading-tight" style="color: var(--primary);"></h2>
+                <p id="out-bride-desc" class="font-semibold leading-snug mt-1 whitespace-pre-line text-[#2a0a0a]" style="font-size: 0.96em;"></p>
+              </div>
+            </div>
+
+            <!-- 3. Artistic Calligraphy Centerpiece with Tabla-Dagga -->
+            <div id="out-calligraphy" class="w-full flex items-center justify-center my-1"></div>
+
+            <!-- 4. Muhurat & Haldi -->
+            <div class="w-full flex flex-col items-center space-y-2 my-1">
+              <p id="out-muhurat" class="font-extrabold tracking-wide" style="font-size: 1.24em; color: #2a0a0a;"></p>
+              <p id="out-haldi" class="font-semibold leading-snug whitespace-pre-line text-[#3b0d0d]" style="font-size: 0.96em;"></p>
+            </div>
+
+            <!-- 5. Venue Ribbon -->
+            <div class="w-full flex flex-col items-center mt-2">
+              <div id="out-venue-heading" class="maroon-ribbon mb-1.5" style="font-size: 1.15em;"></div>
+              <p id="out-venue-details" class="font-bold leading-snug whitespace-pre-line text-[#2a0a0a] max-w-[380px]" style="font-size: 1.08em;"></p>
+            </div>
+
+            <!-- 6. Inviters Ribbon -->
+            <div class="w-full flex flex-col items-center mt-3 mb-2">
+              <div id="out-host-heading" class="maroon-ribbon mb-1.5" style="font-size: 1.15em;"></div>
+              <p id="out-host-details" class="font-extrabold leading-snug text-[#2a0a0a]" style="font-size: 1.12em;"></p>
+            </div>
+
+          </div>
+
+          <!-- Preview-Only Diagonal Watermark (Hidden on Download & Print) -->
+          <div id="preview-watermark" class="preview-watermark no-print" data-html2canvas-ignore="true" aria-hidden="true">
+            <span>QuickIDPrint</span>
+            <span>QuickIDPrint</span>
+            <span>QuickIDPrint</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const BACKEND_URL = (typeof CONFIG !== 'undefined' && (CONFIG.API_BASE_URL || CONFIG.BACKEND_URL))
+      ? (CONFIG.API_BASE_URL || CONFIG.BACKEND_URL)
+      : "https://quickidprint-backend.onrender.com";
+
+    let currentUser = null;
+    let SERVER_ASSETS = { floralDecorSvg: '', ganeshSvg: '', tablaSvg: '' };
+
+    const DEFAULTS = {
+      cardSize: 'whatsapp',
+      themeColor: '#5c1010',
+      nameFont: "'Yatra One', cursive",
+      nameScale: 100,
+      fontScale: 100,
+      showFloralDecor: true,
+      deitySize: 78,
+      deityShape: 'plain',
+      groomPrefix: 'चि.',
+      groomName: 'राजेश',
+      groomDesc: 'श्री. सुनील रंगनाथ सावंत यांचे\nज्येष्ठ सुपुत्र',
+      bridePrefix: 'चि.सौ.कां.',
+      brideName: 'सोनाली',
+      brideDesc: 'श्री. मोहन बाबुराव मोरे यांची\nकनिष्ठ कन्या',
+      calliTop: 'यांचा',
+      calliMain: 'शुभविवाह',
+      calliBottom: 'सोहळा',
+      muhuratText: 'गुरुवार दि. ११/१२/२०२५ रोजी दु. १:०५ वा.',
+      haldiText: 'हळदी: बुधवार दि. १०/१२/२०२५ रोजी सायं. ६:३० वा\n(विवाहस्थळी)',
+      venueHeading: 'विवाहस्थळ',
+      venueDetails: 'समृद्धी लॉन्स, सातारा रोड, भवानी पेठ, पुणे',
+      hostHeading: 'निमंत्रक',
+      hostDetails: 'समस्त सावंत परिवार'
+    };
+
+    let customDeityDataUrl = null;
+
+    // ================= PORTAL AUTH GUARD =================
+    function calcRemainingDays(expireDateStr) {
+      if (!expireDateStr) return 0;
+      const exp = new Date(expireDateStr);
+      if (isNaN(exp.getTime())) return 0;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      exp.setHours(0, 0, 0, 0);
+      return Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function initAuth() {
+      try {
+        const raw = localStorage.getItem('quickid_user');
+        if (!raw) {
+          window.location.replace('index.html');
+          return false;
+        }
+        currentUser = JSON.parse(raw);
+        if (!currentUser || !currentUser.mobile) {
+          window.location.replace('index.html');
+          return false;
+        }
+        const isAdmin = currentUser.role === 'admin' || currentUser.mobile === '9999999999';
+        const days = isAdmin ? 999 : calcRemainingDays(currentUser.expireDate);
+        const badge = document.getElementById('navDaysBadge');
+        if (badge) {
+          if (isAdmin) {
+            badge.textContent = 'Admin • अमर्यादित';
+            badge.className = 'hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
+          } else if (days <= 0) {
+            badge.textContent = 'प्लॅन संपला';
+            badge.className = 'hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+            alert('तुमचा QuickIDPrint प्लॅन संपला आहे. कृपया रिचार्ज करा.');
+            window.location.replace('homepage.html');
+            return false;
+          } else {
+            badge.textContent = `${days} दिवस बाकी`;
+            badge.className = days <= 3
+              ? 'hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-200'
+              : 'hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          }
+        }
+        return true;
+      } catch (e) {
+        window.location.replace('index.html');
+        return false;
+      }
+    }
+
+    // ================= FETCH HIDDEN ASSETS FROM BACKEND =================
+    async function loadServerAssets() {
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/services/wedding/hindu-3/assets`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mobile: currentUser.mobile })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') {
+          alert(data.error || data.detail || 'डिझाइन लोड करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.');
+          return;
+        }
+        SERVER_ASSETS.floralDecorSvg = data.floralDecorSvg || '';
+        SERVER_ASSETS.ganeshSvg = data.ganeshSvg || '';
+        SERVER_ASSETS.tablaSvg = data.tablaSvg || '';
+        updateCard();
+      } catch (e) {
+        console.error('Asset load error:', e);
+        showToast('सर्व्हरशी संपर्क होऊ शकला नाही.');
+      }
+    }
+
+    // ================= SILENT SERVICE LOGGING =================
+    function logServiceSilently(actionLabel) {
+      if (!currentUser || !currentUser.mobile) return;
+      try {
+        const fd = new FormData();
+        fd.append('mobile', currentUser.mobile);
+        fd.append('serviceCategory', 'लग्न पत्रिका');
+        fd.append('serviceDetails', `हिंदू लग्नपत्रिका - फॉरमॅट ३ (${actionLabel})`);
+        fetch(`${BACKEND_URL}/api/log-service`, { method: 'POST', body: fd }).catch(() => {});
+      } catch (_) {}
+    }
+
+    function getDeityHTML() {
+      const size = document.getElementById('deitySize').value || 78;
+      const shape = document.getElementById('deityShape').value || 'plain';
+      document.getElementById('deitySizeLbl').textContent = size + 'px';
+
+      if (customDeityDataUrl) {
+        let cls = 'object-contain';
+        if (shape === 'circle') cls = 'object-cover rounded-full border-2 border-amber-500 p-0.5 bg-white shadow-md';
+        else if (shape === 'rounded') cls = 'object-cover rounded-xl border-2 border-amber-500/70 bg-white shadow-sm';
+        return `<img src="${customDeityDataUrl}" alt="Deity" class="${cls}" style="width:${size}px; height:${size}px;" />`;
+      }
+
+      if (!SERVER_ASSETS.ganeshSvg) return '';
+      return SERVER_ASSETS.ganeshSvg.replace(/\{size\}/g, size);
+    }
+
+    function getCalligraphyHTML(top, main, bottom, color) {
+      const tabla = SERVER_ASSETS.tablaSvg || '';
+      return `
+        <div class="flex items-center justify-center gap-2 w-full px-2">
+          ${tabla}
+          <svg width="318" height="110" viewBox="0 0 318 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full h-auto">
+            <path d="M159 4 C146 18, 146 28, 159 34 C172 28, 172 18, 159 4 Z" fill="none" stroke="${color}" stroke-width="2.2"/>
+            <text x="114" y="27" text-anchor="middle" fill="${color}" font-family="'Mukta', sans-serif" font-weight="800" font-size="16">${escapeHTML(top)}</text>
+            <text x="159" y="70" text-anchor="middle" fill="${color}" font-family="'Amita', 'Yatra One', cursive" font-weight="700" font-size="45">|| ${escapeHTML(main)} ||</text>
+            <path d="M46 78 C85 90, 122 74, 159 77 C196 80, 232 92, 272 75" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <text x="184" y="102" text-anchor="middle" fill="${color}" font-family="'Mukta', sans-serif" font-weight="800" font-size="16.5">${escapeHTML(bottom)}</text>
+          </svg>
+          <div style="transform: scaleX(-1);">${tabla}</div>
+        </div>
+      `;
+    }
+
+    function updateCard() {
+      const sizeMode = document.getElementById('cardSize').value;
+      const themeColor = document.getElementById('themeColor').value;
+      const nameFont = document.getElementById('nameFont').value;
+      const nameScale = document.getElementById('nameScale').value / 100;
+      const fontScale = document.getElementById('fontScale').value / 100;
+
+      const card = document.getElementById('patrika-card');
+      card.classList.toggle('a4-mode', sizeMode === 'a4');
+
+      document.documentElement.style.setProperty('--primary', themeColor);
+      document.getElementById('nameScaleLbl').textContent = Math.round(nameScale * 100) + '%';
+      document.getElementById('fontScaleLbl').textContent = Math.round(fontScale * 100) + '%';
+
+      const content = document.getElementById('card-content');
+      content.style.fontFamily = "'Mukta', sans-serif";
+      content.style.fontSize = (15 * fontScale) + 'px';
+
+      const decorLayer = document.getElementById('floral-decor-layer');
+      if (document.getElementById('showFloralDecor').checked && SERVER_ASSETS.floralDecorSvg) {
+        decorLayer.innerHTML = SERVER_ASSETS.floralDecorSvg;
+        decorLayer.classList.remove('hidden');
+      } else {
+        decorLayer.classList.add('hidden');
+      }
+
+      document.getElementById('out-deity').innerHTML = getDeityHTML();
+
+      const gp = escapeHTML(document.getElementById('groomPrefix').value);
+      const gn = escapeHTML(document.getElementById('groomName').value);
+      const nameEm = (2.25 * nameScale).toFixed(2);
+      document.getElementById('out-groom-heading').innerHTML =
+        `<span style="font-size:1.05em; font-weight:700; margin-right:5px;">${gp}</span><span style="font-family:${nameFont}; font-size:${nameEm}em;">${gn}</span>`;
+      document.getElementById('out-groom-desc').textContent = document.getElementById('groomDesc').value;
+
+      const bp = escapeHTML(document.getElementById('bridePrefix').value);
+      const bn = escapeHTML(document.getElementById('brideName').value);
+      document.getElementById('out-bride-heading').innerHTML =
+        `<span style="font-size:0.98em; font-weight:700; margin-right:5px;">${bp}</span><span style="font-family:${nameFont}; font-size:${nameEm}em;">${bn}</span>`;
+      document.getElementById('out-bride-desc').textContent = document.getElementById('brideDesc').value;
+
+      document.getElementById('out-calligraphy').innerHTML = getCalligraphyHTML(
+        document.getElementById('calliTop').value,
+        document.getElementById('calliMain').value,
+        document.getElementById('calliBottom').value,
+        themeColor
+      );
+
+      document.getElementById('out-muhurat').textContent = document.getElementById('muhuratText').value;
+      const haldi = document.getElementById('haldiText').value.trim();
+      const haldiEl = document.getElementById('out-haldi');
+      haldiEl.textContent = haldi;
+      haldiEl.classList.toggle('hidden', !haldi);
+
+      document.getElementById('out-venue-heading').textContent = document.getElementById('venueHeading').value;
+      document.getElementById('out-venue-details').textContent = document.getElementById('venueDetails').value;
+      document.getElementById('out-host-heading').textContent = document.getElementById('hostHeading').value;
+      document.getElementById('out-host-details').textContent = document.getElementById('hostDetails').value;
+
+      fitPreviewScale();
+    }
+
+    function handleCustomDeity(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        customDeityDataUrl = e.target.result;
+        document.getElementById('removeDeityBtn').classList.remove('hidden');
+        updateCard();
+        showToast('देवता फोटो यशस्वीरित्या अपलोड झाला!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomDeity() {
+      customDeityDataUrl = null;
+      document.getElementById('customDeityUpload').value = '';
+      document.getElementById('removeDeityBtn').classList.add('hidden');
+      updateCard();
+    }
+
+    function handleCustomBg(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById('custom-bg-img');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('clearCustomBgBtn').classList.remove('hidden');
+        document.getElementById('customBgControls').classList.remove('hidden');
+        updateCustomBgStyle();
+        showToast('तुमचे बॅकग्राउंड सेट झाले आहे.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateCustomBgStyle() {
+      const val = document.getElementById('customBgOpacity').value;
+      document.getElementById('bgOpacityLbl').textContent = val + '%';
+      document.getElementById('custom-bg-img').style.opacity = val / 100;
+    }
+
+    function clearCustomBg() {
+      const img = document.getElementById('custom-bg-img');
+      img.src = '';
+      img.classList.add('hidden');
+      document.getElementById('clearCustomBgBtn').classList.add('hidden');
+      document.getElementById('customBgControls').classList.add('hidden');
+      document.getElementById('customBgUpload').value = '';
+    }
+
+    function convertToMarathiDigits() {
+      const map = { '0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९' };
+      const m = document.getElementById('muhuratText');
+      const h = document.getElementById('haldiText');
+      m.value = m.value.replace(/[0-9]/g, d => map[d]);
+      h.value = h.value.replace(/[0-9]/g, d => map[d]);
+      updateCard();
+      showToast('अंक मराठीत (०-९) बदलले आहेत.');
+    }
+
+    function toggleSection(id) {
+      document.getElementById(id).classList.toggle('hidden');
+      document.getElementById('icon-' + id).classList.toggle('rotate-180');
+    }
+
+    function switchMobileTab(tab) {
+      const ed = document.getElementById('editor-panel');
+      const pr = document.getElementById('preview-panel');
+      const bE = document.getElementById('tab-editor-btn');
+      const bP = document.getElementById('tab-preview-btn');
+      if (tab === 'editor') {
+        ed.classList.remove('hidden'); pr.classList.add('hidden'); pr.classList.remove('flex');
+        bE.classList.add('bg-white', 'text-red-900', 'shadow-sm'); bP.classList.remove('bg-white', 'text-red-900', 'shadow-sm');
+      } else {
+        ed.classList.add('hidden'); pr.classList.remove('hidden'); pr.classList.add('flex');
+        bP.classList.add('bg-white', 'text-red-900', 'shadow-sm'); bE.classList.remove('bg-white', 'text-red-900', 'shadow-sm');
+        setTimeout(fitPreviewScale, 30);
+      }
+    }
+
+    function escapeHTML(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function loadDefaults() {
+      clearCustomDeity();
+      clearCustomBg();
+      Object.keys(DEFAULTS).forEach(k => {
+        const el = document.getElementById(k);
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = DEFAULTS[k];
+        else el.value = DEFAULTS[k];
+      });
+      updateCard();
+    }
+
+    function resetToDefaults() {
+      loadDefaults();
+      showToast('डिफॉल्ट माहिती व डिझाइन रिसेट झाले.');
+    }
+
+    function fitPreviewScale() {
+      const panel = document.getElementById('preview-panel');
+      const card = document.getElementById('patrika-card');
+      const scaler = document.getElementById('preview-scaler');
+      if (!panel || panel.classList.contains('hidden')) return;
+      const available = panel.clientWidth - 36;
+      const cardW = card.offsetWidth || 560;
+      if (available < cardW && available > 100) {
+        const sc = available / cardW;
+        scaler.style.transform = `scale(${sc})`;
+        scaler.style.marginBottom = `-${card.offsetHeight * (1 - sc)}px`;
+      } else {
+        scaler.style.transform = 'scale(1)';
+        scaler.style.marginBottom = '0px';
+      }
+    }
+
+    window.addEventListener('resize', fitPreviewScale);
+
+    async function captureCard() {
+      const panel = document.getElementById('preview-panel');
+      const card = document.getElementById('patrika-card');
+      const scaler = document.getElementById('preview-scaler');
+      const wm = document.getElementById('preview-watermark');
+
+      const wasHidden = panel.classList.contains('hidden');
+      const prevTransform = scaler.style.transform;
+      const prevMargin = scaler.style.marginBottom;
+
+      if (wasHidden) {
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+      }
+      scaler.style.transform = 'scale(1)';
+      scaler.style.marginBottom = '0px';
+      if (wm) wm.style.display = 'none';
+
+      try {
+        await document.fonts.ready;
+        return await html2canvas(card, {
+          scale: 3,
+          useCORS: true,
+          backgroundColor: '#fdf6e3',
+          logging: false
+        });
+      } finally {
+        if (wm) wm.style.display = '';
+        scaler.style.transform = prevTransform;
+        scaler.style.marginBottom = prevMargin;
+        if (wasHidden) {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+        }
+      }
+    }
+
+    async function downloadPNG() {
+      const btn = document.getElementById('btn-png');
+      const txt = document.getElementById('png-text');
+      try {
+        btn.disabled = true;
+        txt.textContent = 'तयार होत आहे...';
+        const canvas = await captureCard();
+        const link = document.createElement('a');
+        const g = document.getElementById('groomName').value.replace(/\s+/g, '_') || 'Lagna';
+        const b = document.getElementById('brideName').value.replace(/\s+/g, '_') || 'Patrika';
+        link.download = `Hindu_Lagna_Patrika_3_${g}_${b}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+        logServiceSilently('PNG डाउनलोड');
+        showToast('हाय-क्वालिटी PNG डाउनलोड झाली!');
+      } catch (e) {
+        console.error(e);
+        showToast('डाउनलोड करताना अडचण आली.');
+      } finally {
+        btn.disabled = false;
+        txt.textContent = 'PNG';
+      }
+    }
+
+    async function downloadPDF() {
+      const btn = document.getElementById('btn-pdf');
+      const txt = document.getElementById('pdf-text');
+      try {
+        btn.disabled = true;
+        txt.textContent = 'PDF...';
+        const isA4 = document.getElementById('cardSize').value === 'a4';
+        const canvas = await captureCard();
+        const imgData = canvas.toDataURL('image/jpeg', 0.98);
+        const { jsPDF } = window.jspdf;
+        const w = isA4 ? 210 : 148;
+        const h = isA4 ? 297 : 206;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: [w, h], compress: true });
+        pdf.addImage(imgData, 'JPEG', 0, 0, w, h, undefined, 'FAST');
+        const g = document.getElementById('groomName').value.replace(/\s+/g, '_') || 'Lagna';
+        pdf.save(`Hindu_Lagna_Patrika_3_${g}.pdf`);
+        logServiceSilently('PDF डाउनलोड');
+        showToast('हाय-क्वालिटी PDF सेव्ह झाली!');
+      } catch (e) {
+        console.error(e);
+        window.print();
+      } finally {
+        btn.disabled = false;
+        txt.textContent = 'PDF';
+      }
+    }
+
+    function printCard() {
+      logServiceSilently('प्रिंट');
+      window.print();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (!initAuth()) return;
+      loadDefaults();
+      await loadServerAssets();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      fitPreviewScale();
+    });
+  </script>
+</body>
+</html>
