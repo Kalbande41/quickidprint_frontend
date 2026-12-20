@@ -1712,6 +1712,12 @@
             renderUserUI(user);
             syncFreshUserStatus(user);
             fetchUserStats(false);
+
+            // शेवटी उघडलेला विभाग (उदा. लग्न पत्रिका) पुन्हा उघडा
+            const savedView = sessionStorage.getItem('quickid_active_view');
+            if (savedView && savedView !== 'home' && categoryMeta[savedView]) {
+                switchView(savedView);
+            }
         });
 
         function handleServiceRedirect(serviceName, targetUrl) {
@@ -1739,6 +1745,7 @@
 
         function switchView(viewName) {
             activeView = viewName;
+            sessionStorage.setItem('quickid_active_view', viewName);
             const searchInput = document.getElementById('serviceSearch');
             if (searchInput.value.trim() !== '') {
                 searchInput.value = '';
