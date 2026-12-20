@@ -524,44 +524,70 @@
 
     let customDeityDataUrl = null;
 
-    // ================= PORTAL AUTH GUARD =================
+    // ================= PORTAL AUTH GUARD (FIXED DD/MM/YYYY PARSING) =================
     function calcRemainingDays(expireDateStr) {
-      if (!expireDateStr) return 0;
-      const exp = new Date(expireDateStr);
-      if (isNaN(exp.getTime())) return 0;
+      if (!expireDateStr || expireDateStr === 'Lifetime' || expireDateStr === 'अमर्यादित ॲक्सेस') {
+        return 9999;
+      }
+      let expDate = null;
+      const cleanStr = String(expireDateStr).trim();
+      if (cleanStr.includes('/')) {
+        const parts = cleanStr.split('/');
+        if (parts.length === 3) {
+          expDate = new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
+        }
+      } else if (cleanStr.includes('-')) {
+        const parts = cleanStr.split('-');
+        if (parts.length === 3) {
+          if (parts[0].length === 4) {
+            expDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+          } else {
+            expDate = new Date(parseInt(parts[2], 10), parseInt(parts[1], 10) - 1, parseInt(parts[0], 10));
+          }
+        }
+      } else {
+        expDate = new Date(cleanStr);
+      }
+      if (!expDate || isNaN(expDate.getTime())) return 0;
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      exp.setHours(0, 0, 0, 0);
-      return Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+      expDate.setHours(0, 0, 0, 0);
+      const diffDays = Math.ceil((expDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      return diffDays > 0 ? diffDays : 0;
     }
 
     function initAuth() {
       try {
         const raw = localStorage.getItem('quickid_user');
         if (!raw) {
-          window.location.replace('index.html');
+          alert('कृपया प्रथम लॉगिन करा!');
+          window.location.replace('login.html');
           return false;
         }
         currentUser = JSON.parse(raw);
         if (!currentUser || !currentUser.mobile) {
-          window.location.replace('index.html');
+          window.location.replace('login.html');
           return false;
         }
         const isAdmin = currentUser.role === 'admin' || currentUser.mobile === '9999999999';
-        const days = isAdmin ? 999 : calcRemainingDays(currentUser.expireDate);
+        let days = isAdmin ? 9999 : (parseInt(currentUser.remainingDays, 10) || 0);
+        if (!isAdmin && currentUser.expireDate) {
+          const parsedDays = calcRemainingDays(currentUser.expireDate);
+          if (parsedDays > 0 || !currentUser.remainingDays) days = parsedDays;
+        }
         const badge = document.getElementById('navDaysBadge');
         if (badge) {
           if (isAdmin) {
-            badge.textContent = 'Admin • अमर्यादित';
+            badge.textContent = 'ॲडमिन (Lifetime)';
             badge.className = 'hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
           } else if (days <= 0) {
             badge.textContent = 'प्लॅन संपला';
             badge.className = 'hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-rose-50 text-rose-700 border border-rose-200';
-            alert('तुमचा QuickIDPrint प्लॅन संपला आहे. कृपया रिचार्ज करा.');
-            window.location.replace('homepage.html');
+            alert('ही सेवा वापरण्यासाठी तुमचा प्लॅन ॲक्टिव्ह असणे आवश्यक आहे. कृपया रिचार्ज करा!');
+            window.location.replace('recharge.html');
             return false;
           } else {
-            badge.textContent = `${days} दिवस बाकी`;
+            badge.textContent = `${days} दिवस शिल्लक`;
             badge.className = days <= 3
               ? 'hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-200'
               : 'hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
@@ -569,7 +595,7 @@
         }
         return true;
       } catch (e) {
-        window.location.replace('index.html');
+        window.location.replace('login.html');
         return false;
       }
     }
