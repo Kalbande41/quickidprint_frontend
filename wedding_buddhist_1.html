@@ -74,10 +74,34 @@
     .bg-lotus-silk    { background: radial-gradient(circle at 50% 42%, #ffffff 38%, #fdf2f6 80%, #f7dfe9 100%); }
     .bg-blue-heritage { background: linear-gradient(180deg, #fafcff 0%, #f0f5fc 50%, #e4edf9 100%); }
 
+    /* Preview-Only Diagonal Watermark (Hidden on Download & Print) */
+    .preview-watermark {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      overflow: hidden;
+      padding: 40px 0;
+    }
+    .preview-watermark span {
+      font-family: 'Inter', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: rgba(15, 23, 42, 0.14);
+      transform: rotate(-32deg);
+      white-space: nowrap;
+      user-select: none;
+    }
+
     @media print {
       @page { size: auto; margin: 0; }
       body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
-      .no-print { display: none !important; }
+      .no-print, .preview-watermark { display: none !important; }
       #preview-panel {
         display: flex !important; justify-content: center !important; align-items: center !important;
         width: 100vw !important; height: 100vh !important; padding: 0 !important; margin: 0 !important;
@@ -384,6 +408,13 @@
               <p id="out-host-details" class="font-semibold leading-snug text-neutral-900 mt-0.5" style="font-size: 0.95em;"></p>
             </div>
 
+          </div>
+
+          <!-- Preview-Only Diagonal Watermark (Hidden on Download & Print) -->
+          <div id="preview-watermark" class="preview-watermark no-print" data-html2canvas-ignore="true" aria-hidden="true">
+            <span>QuickIDPrint</span>
+            <span>QuickIDPrint</span>
+            <span>QuickIDPrint</span>
           </div>
         </div>
       </div>
@@ -729,12 +760,14 @@
       const card = document.getElementById('patrika-card');
       const scaler = document.getElementById('preview-scaler');
       const previewPanel = document.getElementById('preview-panel');
+      const wm = document.getElementById('preview-watermark');
       const wasHidden = previewPanel.classList.contains('hidden');
       const prevTransform = scaler.style.transform;
 
       try {
         btn.disabled = true; btnText.textContent = 'तयार...';
         if (wasHidden) { previewPanel.classList.remove('hidden'); previewPanel.classList.add('flex'); }
+        if (wm) wm.style.display = 'none';
         scaler.style.transform = 'scale(1)';
         await document.fonts.ready;
 
@@ -752,6 +785,7 @@
         console.error(err);
         showToast('डाउनलोड करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.');
       } finally {
+        if (wm) wm.style.display = '';
         scaler.style.transform = prevTransform;
         if (wasHidden) { previewPanel.classList.add('hidden'); previewPanel.classList.remove('flex'); }
         btn.disabled = false; btnText.textContent = 'PNG';
