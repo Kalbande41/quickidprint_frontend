@@ -940,10 +940,10 @@
                     <span class="count-pill">२</span>
                 </button>
 
-                <!-- 🟢 लग्न पत्रिका (३ बौद्ध + ३ हिंदू फॉरमॅट्स) -->
+                <!-- 🟢 लग्न पत्रिका (३ बौद्ध + ३ हिंदू + २ मुस्लीम फॉरमॅट्स) -->
                 <button class="heading-btn" data-view="wedding" onclick="switchView('wedding')">
                     <span class="heading-btn-left"><i class="fas fa-heart"></i> लग्न पत्रिका</span>
-                    <span class="count-pill">६</span>
+                    <span class="count-pill">८</span>
                 </button>
 
                 <button class="heading-btn" data-view="tools" onclick="switchView('tools')">
@@ -993,7 +993,7 @@
 
                     <div class="search-box">
                         <i class="fas fa-search search-icon"></i>
-                        <input type="text" id="serviceSearch" placeholder="कोणतीही सेवा शोधा... (उदा. आधार, नमुना ३, गॅझेट, लग्नपत्रिका)" oninput="handleSearch(this.value)">
+                        <input type="text" id="serviceSearch" placeholder="कोणतीही सेवा शोधा... (उदा. आधार, नमुना ३, गॅझेट, लग्नपत्रिका, निकाह)" oninput="handleSearch(this.value)">
                         <button class="search-clear" id="searchClearBtn" onclick="clearSearch()"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
@@ -1330,9 +1330,10 @@
                         </div>
                     </div>
 
-                    <!-- 🟢 Category 5: Wedding Cards (6: 3 Buddhist + 3 Hindu) -->
+                    <!-- 🟢 Category 5: Wedding Cards (8: 3 Buddhist + 3 Hindu + 2 Muslim) -->
                     <div class="service-category-block" data-category="wedding">
                         <div class="services-grid">
+                            <!-- Buddhist (3) -->
                             <div class="service-card" data-keywords="wedding lagna patrika buddhist bauddh बौद्ध लग्नपत्रिका मंगल परिणय format 1" onclick="handleServiceRedirect('बौद्ध लग्नपत्रिका (फॉरमॅट १)', 'wedding_buddhist_1.html')">
                                 <div class="card-top-row"><div class="service-icon-box ico-blue"><i class="fas fa-dharmachakra"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
                                 <h3>बौद्ध लग्नपत्रिका (फॉरमॅट १)</h3><div class="service-sub">शाही मंडला, बुद्ध प्रतिमा व ३ फोटो लेआउट (HD PNG)</div>
@@ -1349,7 +1350,7 @@
                                 <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
 
-                            <!-- Hindu Wedding Cards (3 Formats) -->
+                            <!-- Hindu (3) -->
                             <div class="service-card" data-keywords="wedding lagna patrika hindu हिंदू लग्नपत्रिका शुभविवाह botanical floral ganesh format 1" onclick="handleServiceRedirect('हिंदू लग्नपत्रिका (फॉरमॅट १)', 'wedding_hindu_1.html')">
                                 <div class="card-top-row"><div class="service-icon-box ico-emerald"><i class="fas fa-om"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
                                 <h3>हिंदू लग्नपत्रिका (फॉरमॅट १)</h3><div class="service-sub">मॉडर्न बोटॅनिकल फ्लोरल, श्री गणेश मेडलियन व हळद (HD PNG)</div>
@@ -1363,6 +1364,18 @@
                             <div class="service-card" data-keywords="wedding lagna patrika hindu हिंदू लग्नपत्रिका पारंपरिक तोरण झेंडू तबला रिबन toran marigold ribbon format 3" onclick="handleServiceRedirect('हिंदू लग्नपत्रिका (फॉरमॅट ३)', 'wedding_hindu_3.html')">
                                 <div class="card-top-row"><div class="service-icon-box ico-orange"><i class="fas fa-fire"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
                                 <h3>हिंदू लग्नपत्रिका (फॉरमॅट ३)</h3><div class="service-sub">झेंडूचे तोरण, तबला-डग्गा व शाही रिबन (PNG &amp; PDF)</div>
+                                <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+
+                            <!-- Muslim (2) -->
+                            <div class="service-card" data-keywords="wedding lagna patrika muslim nikah निकाह जश्ने शादी जश्ने-शादी jashne shadi मुस्लीम format 1" onclick="handleServiceRedirect('मुस्लीम लग्नपत्रिका (फॉरमॅट १)', 'wedding_muslim_1.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-green"><i class="fas fa-moon"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>मुस्लीम लग्नपत्रिका (फॉरमॅट १)</h3><div class="service-sub">जश्ने-शादी, गुलाबाचे गुच्छ व स्मार्ट फील्ड ट्रॅकर (PNG &amp; PDF)</div>
+                                <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                            <div class="service-card" data-keywords="wedding lagna patrika muslim nikah निकाह दावत ए निकाह दावत-ए-निकाह dawat e nikah bismillah मुस्लीम format 2" onclick="handleServiceRedirect('मुस्लीम लग्नपत्रिका (फॉरमॅट २)', 'wedding_muslim_2.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-teal"><i class="fas fa-star-and-crescent"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>मुस्लीम लग्नपत्रिका (फॉरमॅट २)</h3><div class="service-sub">दावत-ए-निकाह, अरबी बिस्मिल्लाह व गुलाब माळा (PNG &amp; Print)</div>
                                 <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
                         </div>
@@ -1446,7 +1459,7 @@
             },
             wedding: {
                 title: "लग्न पत्रिका मेकर (Wedding Cards)",
-                subtitle: "एकूण ६ लग्नपत्रिका फॉरमॅट्स उपलब्ध आहेत (३ बौद्ध + ३ हिंदू)",
+                subtitle: "एकूण ८ लग्नपत्रिका फॉरमॅट्स उपलब्ध आहेत (३ बौद्ध + ३ हिंदू + २ मुस्लीम)",
                 icon: "fas fa-heart"
             },
             tools: {
