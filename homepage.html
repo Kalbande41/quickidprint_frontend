@@ -473,7 +473,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ---------- VIEW 1: OPENING PAGE (SHOP + WELCOME + STATS + TODAY SERVICES) ---------- */
+        /* ---------- VIEW 1: OPENING PAGE ---------- */
         .welcome-hero {
             background: linear-gradient(125deg, #0b132b 0%, #172554 55%, #1e40af 100%);
             border-radius: 22px;
@@ -544,7 +544,7 @@
         }
         .btn-hero-renew:hover { transform: translateY(-1px); }
 
-        /* Stats Heading & 4-Card Grid (आज, काल, मागील आठवडा, मागील महिना) */
+        /* Stats Heading & 4-Card Grid */
         .section-heading {
             display: flex; align-items: center; justify-content: space-between;
             margin-bottom: 14px; gap: 10px;
@@ -729,7 +729,7 @@
         }
         .btn-wa:hover { background: #059669; }
 
-        /* ---------- VIEW 2: SERVICES AREA (SHOWN ON CATEGORY CLICK) ---------- */
+        /* ---------- VIEW 2: SERVICES AREA ---------- */
         .services-view-header {
             background: var(--surface);
             border: 1px solid var(--border-light);
@@ -940,6 +940,12 @@
                     <span class="count-pill">२</span>
                 </button>
 
+                <!-- 🟢 नवीन विभाग: लग्न पत्रिका (सध्या ३ बौद्ध फॉरमॅट्स) -->
+                <button class="heading-btn" data-view="wedding" onclick="switchView('wedding')">
+                    <span class="heading-btn-left"><i class="fas fa-heart"></i> लग्न पत्रिका</span>
+                    <span class="count-pill">३</span>
+                </button>
+
                 <button class="heading-btn" data-view="tools" onclick="switchView('tools')">
                     <span class="heading-btn-left"><i class="fas fa-tools"></i> क्विक व प्रो टूल्स</span>
                     <span class="count-pill">४</span>
@@ -987,7 +993,7 @@
 
                     <div class="search-box">
                         <i class="fas fa-search search-icon"></i>
-                        <input type="text" id="serviceSearch" placeholder="कोणतीही सेवा शोधा... (उदा. आधार, नमुना ३, गॅझेट, उत्पन्न)" oninput="handleSearch(this.value)">
+                        <input type="text" id="serviceSearch" placeholder="कोणतीही सेवा शोधा... (उदा. आधार, नमुना ३, गॅझेट, लग्नपत्रिका)" oninput="handleSearch(this.value)">
                         <button class="search-clear" id="searchClearBtn" onclick="clearSearch()"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
@@ -1021,10 +1027,10 @@
                 </div>
             </header>
 
-            <!-- Main Content Area (Expiry Alert + Opening Page & Selected Service Category) -->
+            <!-- Main Content Area -->
             <main class="workspace-content">
 
-                <!-- 🟢 ३, २, १ दिवसांची प्लॅन एक्सपायरी सूचना पट्टी -->
+                <!-- ३, २, १ दिवसांची प्लॅन एक्सपायरी सूचना पट्टी -->
                 <div class="expiry-alert-banner" id="expiryAlertBanner">
                     <div class="expiry-alert-left">
                         <div class="expiry-alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
@@ -1041,7 +1047,6 @@
                 <!-- ================= VIEW 1: OPENING PAGE (HOME) ================= -->
                 <div id="homeView" class="view-panel">
 
-                    <!-- Shop Name & Welcome Message -->
                     <section class="welcome-hero">
                         <div class="hero-left">
                             <div class="shop-badge">
@@ -1049,7 +1054,7 @@
                             </div>
                             <h1 class="shop-title" id="heroShopName">QuickIDPrint केंद्र</h1>
                             <p class="welcome-msg">
-                                नमस्कार, <strong id="heroWelcomeName">ऑपरेटर</strong>! QuickIDPrint स्मार्ट डॅशबोर्डवर तुमचे हार्दिक स्वागत आहे. डाव्या बाजूच्या सेवा विभागावर (आयडी कार्ड्स, घोषणापत्रे, वैधता, गॅझेट, टूल्स) क्लिक करून त्वरित काम सुरू करा.
+                                नमस्कार, <strong id="heroWelcomeName">ऑपरेटर</strong>! QuickIDPrint स्मार्ट डॅशबोर्डवर तुमचे हार्दिक स्वागत आहे. डाव्या बाजूच्या सेवा विभागावर (आयडी कार्ड्स, घोषणापत्रे, वैधता, गॅझेट, लग्न पत्रिका, टूल्स) क्लिक करून त्वरित काम सुरू करा.
                             </p>
                             <div class="hero-date-chip">
                                 <i class="far fa-calendar-check"></i>
@@ -1067,14 +1072,12 @@
                         </div>
                     </section>
 
-                    <!-- Certificate Statistics (आज, काल, मागील आठवडा, मागील महिना) -->
                     <div class="section-heading">
                         <h2><i class="fas fa-chart-line"></i> एकूण तयार केलेली प्रमाणपत्रे व कार्ड्स</h2>
                         <span class="section-pill">थेट आकडेवारी</span>
                     </div>
 
                     <section class="stats-grid">
-                        <!-- आज (Today) -->
                         <div class="stat-card">
                             <div class="stat-accent-bar bar-orange"></div>
                             <div class="stat-top">
@@ -1090,7 +1093,6 @@
                             </div>
                         </div>
 
-                        <!-- काल (Yesterday) -->
                         <div class="stat-card">
                             <div class="stat-accent-bar bar-blue"></div>
                             <div class="stat-top">
@@ -1106,7 +1108,6 @@
                             </div>
                         </div>
 
-                        <!-- मागील आठवडा (Last Week) -->
                         <div class="stat-card">
                             <div class="stat-accent-bar bar-emerald"></div>
                             <div class="stat-top">
@@ -1122,7 +1123,6 @@
                             </div>
                         </div>
 
-                        <!-- मागील महिना (Last Month) -->
                         <div class="stat-card">
                             <div class="stat-accent-bar bar-purple"></div>
                             <div class="stat-top">
@@ -1139,7 +1139,6 @@
                         </div>
                     </section>
 
-                    <!-- 🟢 आजच्या वापरलेल्या सेवांचा तपशीलवार बॉक्स -->
                     <section class="today-services-box" id="todayServicesBox">
                         <div class="today-box-header">
                             <div class="today-box-title">
@@ -1162,7 +1161,6 @@
                         </div>
                     </section>
 
-                    <!-- WhatsApp Support Strip -->
                     <div class="whatsapp-strip">
                         <div class="wa-left">
                             <div class="wa-icon-box"><i class="fab fa-whatsapp"></i></div>
@@ -1175,7 +1173,7 @@
 
                 </div>
 
-                <!-- ================= VIEW 2: SERVICES AREA (SHOWN ON CATEGORY CLICK) ================= -->
+                <!-- ================= VIEW 2: SERVICES AREA ================= -->
                 <div id="servicesView" class="view-panel" style="display: none;">
 
                     <div class="services-view-header">
@@ -1191,7 +1189,6 @@
                         </button>
                     </div>
 
-                    <!-- Empty Search Result -->
                     <div class="empty-state" id="emptyState">
                         <i class="fas fa-search"></i>
                         <h3>कोणतीही सेवा सापडली नाही!</h3>
@@ -1203,107 +1200,44 @@
                     <div class="service-category-block" data-category="ids">
                         <div class="services-grid">
                             <div class="service-card" data-keywords="aadhaar aadhar आधार कार्ड प्रिंट uid" onclick="handleServiceRedirect('आधार कार्ड प्रिंट', 'aadhaar_print.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-orange"><i class="fas fa-fingerprint"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>आधार कार्ड प्रिंट</h3>
-                                <div class="service-sub">4x6 आणि A4 साईझमध्ये अचूक HD क्रॉपिंग</div>
-                                <div class="card-action-footer">
-                                    <span>कार्ड बनवा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-orange"><i class="fas fa-fingerprint"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>आधार कार्ड प्रिंट</h3><div class="service-sub">4x6 आणि A4 साईझमध्ये अचूक HD क्रॉपिंग</div>
+                                <div class="card-action-footer"><span>कार्ड बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="voter epic election मतदान कार्ड प्रिंट" onclick="handleServiceRedirect('मतदान कार्ड प्रिंट', 'voter_print.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-blue"><i class="fas fa-address-card"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>मतदान कार्ड प्रिंट</h3>
-                                <div class="service-sub">e-EPIC वरून झटपट स्मार्ट कार्ड प्रिंट</div>
-                                <div class="card-action-footer">
-                                    <span>कार्ड बनवा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-blue"><i class="fas fa-address-card"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>मतदान कार्ड प्रिंट</h3><div class="service-sub">e-EPIC वरून झटपट स्मार्ट कार्ड प्रिंट</div>
+                                <div class="card-action-footer"><span>कार्ड बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="pan nsdl uti पॅन कार्ड प्रिंट" onclick="handleServiceRedirect('पॅन कार्ड प्रिंट', 'pan_print.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-red"><i class="fas fa-id-badge"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>पॅन कार्ड प्रिंट</h3>
-                                <div class="service-sub">NSDL व UTI ई-पॅन पीव्हीसी साईझ प्रिंट</div>
-                                <div class="card-action-footer">
-                                    <span>कार्ड बनवा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-red"><i class="fas fa-id-badge"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>पॅन कार्ड प्रिंट</h3><div class="service-sub">NSDL व UTI ई-पॅन पीव्हीसी साईझ प्रिंट</div>
+                                <div class="card-action-footer"><span>कार्ड बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="farmer agristack kisan शेतकरी ओळखपत्र" onclick="handleServiceRedirect('शेतकरी ओळखपत्र', 'farmer_id.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-green"><i class="fas fa-tractor"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>शेतकरी ओळखपत्र</h3>
-                                <div class="service-sub">AgriStack फार्मर आयडी पीव्हीसी प्रिंट</div>
-                                <div class="card-action-footer">
-                                    <span>कार्ड बनवा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-green"><i class="fas fa-tractor"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>शेतकरी ओळखपत्र</h3><div class="service-sub">AgriStack फार्मर आयडी पीव्हीसी प्रिंट</div>
+                                <div class="card-action-footer"><span>कार्ड बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="ayushman pmjay health आयुष्मान कार्ड" onclick="handleServiceRedirect('आयुष्मान कार्ड', 'ayushman.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-purple"><i class="fas fa-heartbeat"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>आयुष्मान कार्ड</h3>
-                                <div class="service-sub">PM-JAY डायरेक्ट ३०० DPI डाउनलोड</div>
-                                <div class="card-action-footer">
-                                    <span>कार्ड बनवा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-purple"><i class="fas fa-heartbeat"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>आयुष्मान कार्ड</h3><div class="service-sub">PM-JAY डायरेक्ट ३०० DPI डाउनलोड</div>
+                                <div class="card-action-footer"><span>कार्ड बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="maha id e-shram महा आयडी प्रिंट" onclick="handleServiceRedirect('महा आयडी प्रिंट', 'maha_id.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-teal"><i class="fas fa-address-book"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>महा आयडी प्रिंट</h3>
-                                <div class="service-sub">अचूक फॉरमॅटमध्ये स्मार्ट ओळखपत्र</div>
-                                <div class="card-action-footer">
-                                    <span>कार्ड बनवा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-teal"><i class="fas fa-address-book"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>महा आयडी प्रिंट</h3><div class="service-sub">अचूक फॉरमॅटमध्ये स्मार्ट ओळखपत्र</div>
+                                <div class="card-action-footer"><span>कार्ड बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="abha health id आभा कार्ड" onclick="handleServiceRedirect('आभा कार्ड प्रिंट', 'abha_print.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-indigo"><i class="fas fa-notes-medical"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>आभा कार्ड (ABHA)</h3>
-                                <div class="service-sub">डिजिटल हेल्थ आयडी अचूक प्रिंट</div>
-                                <div class="card-action-footer">
-                                    <span>कार्ड बनवा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-indigo"><i class="fas fa-notes-medical"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>आभा कार्ड (ABHA)</h3><div class="service-sub">डिजिटल हेल्थ आयडी अचूक प्रिंट</div>
+                                <div class="card-action-footer"><span>कार्ड बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="udid disability divyang दिव्यांग ओळखपत्र" onclick="handleServiceRedirect('UDID दिव्यांग ओळखपत्र', 'udid_print.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-pink"><i class="fas fa-wheelchair"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>UDID दिव्यांग कार्ड</h3>
-                                <div class="service-sub">दिव्यांग स्मार्ट ओळखपत्र प्रिंटिंग</div>
-                                <div class="card-action-footer">
-                                    <span>कार्ड बनवा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-pink"><i class="fas fa-wheelchair"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>UDID दिव्यांग कार्ड</h3><div class="service-sub">दिव्यांग स्मार्ट ओळखपत्र प्रिंटिंग</div>
+                                <div class="card-action-footer"><span>कार्ड बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
                         </div>
                     </div>
@@ -1312,252 +1246,133 @@
                     <div class="service-category-block" data-category="declarations">
                         <div class="services-grid">
                             <div class="service-card" data-keywords="jati caste जात जातीचे घोषणापत्र" onclick="handleServiceRedirect('जातीचे घोषणापत्र', 'jati_ghoshana.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-red"><i class="fas fa-users"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>जातीचे घोषणापत्र</h3>
-                                <div class="service-sub">फोटो व सहीसह थेट प्रिंट करण्यायोग्य PDF</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-red"><i class="fas fa-users"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>जातीचे घोषणापत्र</h3><div class="service-sub">फोटो व सहीसह थेट प्रिंट करण्यायोग्य PDF</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="vanshaval family tree वंशावळ घोषणापत्र" onclick="handleServiceRedirect('वंशावळ घोषणापत्र', 'vanshaval_ghoshana.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-indigo"><i class="fas fa-sitemap"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>वंशावळ घोषणापत्र</h3>
-                                <div class="service-sub">ऑटो-ट्री शपथपत्र व वंशावळ जनरेटर</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-indigo"><i class="fas fa-sitemap"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>वंशावळ घोषणापत्र</h3><div class="service-sub">ऑटो-ट्री शपथपत्र व वंशावळ जनरेटर</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="utpanna income 1 year उत्पन्न घोषणापत्र" onclick="handleServiceRedirect('उत्पन्न घोषणापत्र', 'utpanna_ghoshana.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-blue"><i class="fas fa-file-invoice-dollar"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>उत्पन्न घोषणापत्र</h3>
-                                <div class="service-sub">१ वर्षाचे अधिकृत उत्पन्न स्वयंघोषणापत्र</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-blue"><i class="fas fa-file-invoice-dollar"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>उत्पन्न घोषणापत्र</h3><div class="service-sub">१ वर्षाचे अधिकृत उत्पन्न स्वयंघोषणापत्र</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="3 year income तीन वर्षाचे उत्पन्न" onclick="handleServiceRedirect('३ वर्षाचे उत्पन्न', 'three_year_income.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-green"><i class="fas fa-file-contract"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>३ वर्षाचे उत्पन्न</h3>
-                                <div class="service-sub">३ आर्थिक वर्षांचा अचूक तक्ता व PDF</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-green"><i class="fas fa-file-contract"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>३ वर्षाचे उत्पन्न</h3><div class="service-sub">३ आर्थिक वर्षांचा अचूक तक्ता व PDF</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="rahavasi domicile residence रहिवासी घोषणापत्र" onclick="handleServiceRedirect('रहिवासी घोषणापत्र', 'rahavasi_ghoshana.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-orange"><i class="fas fa-home"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>रहिवासी घोषणापत्र</h3>
-                                <div class="service-sub">अधिवास प्रमाणपत्रासाठी अचूक नमुना</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-orange"><i class="fas fa-home"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>रहिवासी घोषणापत्र</h3><div class="service-sub">अधिवास प्रमाणपत्रासाठी अचूक नमुना</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="rashtriyatva nationality age राष्ट्रीयत्व घोषणापत्र" onclick="handleServiceRedirect('राष्ट्रीयत्व घोषणापत्र', 'rashtriyatva_ghoshana.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-purple"><i class="fas fa-flag"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>राष्ट्रीयत्व घोषणापत्र</h3>
-                                <div class="service-sub">वय व राष्ट्रीयत्व स्वयंघोषणापत्र</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-purple"><i class="fas fa-flag"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>राष्ट्रीयत्व घोषणापत्र</h3><div class="service-sub">वय व राष्ट्रीयत्व स्वयंघोषणापत्र</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="non creamy layer ncl obc नॉन क्रीमीलेअर" onclick="handleServiceRedirect('नॉन-क्रीमीलेअर घोषणापत्र', 'non_creamy_layer.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-teal"><i class="fas fa-file-signature"></i></div>
-                                    <span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span>
-                                </div>
-                                <h3>नॉन-क्रीमीलेअर</h3>
-                                <div class="service-sub">उन्नत व प्रगत गट स्वयंघोषणापत्र</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-teal"><i class="fas fa-file-signature"></i></div><span class="service-cost-badge"><i class="fas fa-infinity"></i> अमर्यादित</span></div>
+                                <h3>नॉन-क्रीमीलेअर</h3><div class="service-sub">उन्नत व प्रगत गट स्वयंघोषणापत्र</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Category 3: Caste Validity Affidavits (5 NEW) -->
+                    <!-- Category 3: Caste Validity Affidavits (5) -->
                     <div class="service-category-block" data-category="validity">
                         <div class="services-grid">
                             <div class="service-card" data-keywords="validity form 3 namuna 3 नमुना ३ वंशावळ दावाकर्त्याचे पालकाचे शपथपत्र" onclick="handleServiceRedirect('नमुना ३ (वंशावळ शपथपत्र)', 'validity_form3.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-indigo"><i class="fas fa-sitemap"></i></div>
-                                    <span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span>
-                                </div>
-                                <h3>नमुना ३ (Form-3)</h3>
-                                <div class="service-sub">दावाकर्त्याचे/पालकाचे वंशावळ शपथपत्र</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-indigo"><i class="fas fa-sitemap"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>नमुना ३ (Form-3)</h3><div class="service-sub">दावाकर्त्याचे/पालकाचे वंशावळ शपथपत्र</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="validity form 16 rule 14 students pdf फॉर्म 16" onclick="handleServiceRedirect('FORM-16 (For Students)', 'validity_form16.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-red"><i class="fas fa-file-pdf"></i></div>
-                                    <span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span>
-                                </div>
-                                <h3>FORM-16 (For Students)</h3>
-                                <div class="service-sub">[Rule 14] रिकामा A4 PDF फॉर्म डाउनलोड</div>
-                                <div class="card-action-footer">
-                                    <span>डाउनलोड करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-red"><i class="fas fa-file-pdf"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>FORM-16 (For Students)</h3><div class="service-sub">[Rule 14] रिकामा A4 PDF फॉर्म डाउनलोड</div>
+                                <div class="card-action-footer"><span>डाउनलोड करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="validity form 17 namuna 17 rule 14 नमुना १७ शपथपत्र" onclick="handleServiceRedirect('नमुना १७ (नियम १४ शपथपत्र)', 'validity_form17.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-blue"><i class="fas fa-file-signature"></i></div>
-                                    <span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span>
-                                </div>
-                                <h3>नमुना १७ (Form-17)</h3>
-                                <div class="service-sub">नियम १४ अर्जासोबतचे अधिकृत शपथपत्र</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-blue"><i class="fas fa-file-signature"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>नमुना १७ (Form-17)</h3><div class="service-sub">नियम १४ अर्जासोबतचे अधिकृत शपथपत्र</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="validity form 15a principal school college pdf फॉर्म 15A" onclick="handleServiceRedirect('FORM-15A (Principal Certificate)', 'validity_form15a.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-amber"><i class="fas fa-school"></i></div>
-                                    <span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span>
-                                </div>
-                                <h3>FORM-15A (Principal)</h3>
-                                <div class="service-sub">शाळा/महाविद्यालय प्राचार्यांचे प्रमाणपत्र PDF</div>
-                                <div class="card-action-footer">
-                                    <span>डाउनलोड करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-amber"><i class="fas fa-school"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>FORM-15A (Principal)</h3><div class="service-sub">शाळा/महाविद्यालय प्राचार्यांचे प्रमाणपत्र PDF</div>
+                                <div class="card-action-footer"><span>डाउनलोड करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="validity holder blood relative जात वैधता धारकाचे शपथपत्र" onclick="handleServiceRedirect('जात वैधता धारकाचे शपथपत्र', 'validity_holder.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-emerald"><i class="fas fa-stamp"></i></div>
-                                    <span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span>
-                                </div>
-                                <h3>जात वैधता धारकाचे शपथपत्र</h3>
-                                <div class="service-sub">रक्ताच्या नातेवाईकांसाठी अधिकृत शपथपत्र</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-emerald"><i class="fas fa-stamp"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>जात वैधता धारकाचे शपथपत्र</h3><div class="service-sub">रक्ताच्या नातेवाईकांसाठी अधिकृत शपथपत्र</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Category 4: Gazette Affidavits (2 NEW) -->
+                    <!-- Category 4: Gazette Affidavits (2) -->
                     <div class="service-category-block" data-category="gazette">
                         <div class="services-grid">
                             <div class="service-card" data-keywords="gazette marathi गॅझेट राजपत्र दोन्ही नावाचा व्यक्ती एकच शपथपत्र name change same person" onclick="handleServiceRedirect('गॅझेट शपथपत्र (मराठी)', 'gazette_marathi.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-purple"><i class="fas fa-file-signature"></i></div>
-                                    <span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span>
-                                </div>
-                                <h3>दोन्ही नावाचा व्यक्ती एकच (मराठी)</h3>
-                                <div class="service-sub">राजपत्र / नाव दुरुस्तीसाठी A4 शपथपत्र व प्रतिज्ञालेख</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-purple"><i class="fas fa-file-signature"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>दोन्ही नावाचा व्यक्ती एकच (मराठी)</h3><div class="service-sub">राजपत्र / नाव दुरुस्तीसाठी A4 शपथपत्र व प्रतिज्ञालेख</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="gazette english one and the same person affidavit name correction mismatch pdf" onclick="handleServiceRedirect('One & Same Person Affidavit (English)', 'gazette_english.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-blue"><i class="fas fa-language"></i></div>
-                                    <span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span>
-                                </div>
-                                <h3>One &amp; Same Person (English)</h3>
-                                <div class="service-sub">Official English A4 Affidavit &amp; Verification PDF</div>
-                                <div class="card-action-footer">
-                                    <span>तयार करा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-blue"><i class="fas fa-language"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>One &amp; Same Person (English)</h3><div class="service-sub">Official English A4 Affidavit &amp; Verification PDF</div>
+                                <div class="card-action-footer"><span>तयार करा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Category 5: Quick & Pro Tools (4) -->
+                    <!-- 🟢 Category 5: Wedding Cards (Currently 3 Buddhist Formats) -->
+                    <div class="service-category-block" data-category="wedding">
+                        <div class="services-grid">
+                            <div class="service-card" data-keywords="wedding lagna patrika buddhist bauddh बौद्ध लग्नपत्रिका मंगल परिणय format 1" onclick="handleServiceRedirect('बौद्ध लग्नपत्रिका (फॉरमॅट १)', 'wedding_buddhist_1.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-blue"><i class="fas fa-dharmachakra"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>बौद्ध लग्नपत्रिका (फॉरमॅट १)</h3><div class="service-sub">शाही मंडला, बुद्ध प्रतिमा व ३ फोटो लेआउट (HD PNG)</div>
+                                <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                            <div class="service-card" data-keywords="wedding lagna patrika buddhist bauddh बौद्ध लग्नपत्रिका मंगल परिणय pro watercolor pdf format 2" onclick="handleServiceRedirect('बौद्ध लग्नपत्रिका (फॉरमॅट २)', 'wedding_buddhist_2.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-indigo"><i class="fas fa-heart"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>बौद्ध लग्नपत्रिका (फॉरमॅट २)</h3><div class="service-sub">वॉटरकलर पाने, कस्टम बॅकग्राउंड (PNG &amp; A4 PDF)</div>
+                                <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                            <div class="service-card" data-keywords="wedding lagna patrika buddhist bauddh बौद्ध लग्नपत्रिका शाही मेहराब कमळ arch royal navy format 3" onclick="handleServiceRedirect('बौद्ध लग्नपत्रिका (फॉरमॅट ३)', 'wedding_buddhist_3.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-amber"><i class="fas fa-crown"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>बौद्ध लग्नपत्रिका (फॉरमॅट ३)</h3><div class="service-sub">शाही मेहराब, जाळी पॅटर्न व कमळ नक्षी (PNG &amp; PDF)</div>
+                                <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 6: Quick & Pro Tools (4) -->
                     <div class="service-category-block" data-category="tools">
                         <div class="services-grid">
                             <div class="service-card" data-keywords="whatsapp print crop scanner doc व्हॉट्सॲप डॉक्युमेंट" onclick="handleServiceRedirect('WhatsApp डॉक्युमेंट प्रिंट', 'whatsapp_print.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-green"><i class="fab fa-whatsapp"></i></div>
-                                    <span class="service-cost-badge badge-pro"><i class="fas fa-crown" style="color: #f59e0b;"></i> प्रो टूल</span>
-                                </div>
-                                <h3>WhatsApp डॉक्युमेंट प्रिंट</h3>
-                                <div class="service-sub">4-Point Crop • थेट A4 PDF व प्रिंट</div>
-                                <div class="card-action-footer">
-                                    <span>टूल वापरा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-green"><i class="fab fa-whatsapp"></i></div><span class="service-cost-badge badge-pro"><i class="fas fa-crown" style="color: #f59e0b;"></i> प्रो टूल</span></div>
+                                <h3>WhatsApp डॉक्युमेंट प्रिंट</h3><div class="service-sub">4-Point Crop • थेट A4 PDF व प्रिंट</div>
+                                <div class="card-action-footer"><span>टूल वापरा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="pdf compressor reduce size kb mb" onclick="handleServiceRedirect('PDF Compressor', 'pdf_compressor.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-amber"><i class="fas fa-file-pdf"></i></div>
-                                    <span class="service-cost-badge badge-tool"><i class="fas fa-bolt"></i> मोफत</span>
-                                </div>
-                                <h3>PDF Compressor</h3>
-                                <div class="service-sub">क्वालिटी न बिघडवता PDF साईझ कमी करा</div>
-                                <div class="card-action-footer">
-                                    <span>टूल वापरा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-amber"><i class="fas fa-file-pdf"></i></div><span class="service-cost-badge badge-tool"><i class="fas fa-bolt"></i> मोफत</span></div>
+                                <h3>PDF Compressor</h3><div class="service-sub">क्वालिटी न बिघडवता PDF साईझ कमी करा</div>
+                                <div class="card-action-footer"><span>टूल वापरा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="photo resizer crop signature फोटो साईझ" onclick="handleServiceRedirect('Photo Resizer', 'photo_resizer.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-pink"><i class="fas fa-image"></i></div>
-                                    <span class="service-cost-badge badge-tool"><i class="fas fa-bolt"></i> मोफत</span>
-                                </div>
-                                <h3>Photo Resizer</h3>
-                                <div class="service-sub">ऑनलाइन फॉर्मसाठी अचूक फोटो व सही</div>
-                                <div class="card-action-footer">
-                                    <span>टूल वापरा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-pink"><i class="fas fa-image"></i></div><span class="service-cost-badge badge-tool"><i class="fas fa-bolt"></i> मोफत</span></div>
+                                <h3>Photo Resizer</h3><div class="service-sub">ऑनलाइन फॉर्मसाठी अचूक फोटो व सही</div>
+                                <div class="card-action-footer"><span>टूल वापरा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
                             <div class="service-card" data-keywords="image to pdf jpg png converter" onclick="handleServiceRedirect('Image to PDF', 'image_to_pdf.html')">
-                                <div class="card-top-row">
-                                    <div class="service-icon-box ico-cyan"><i class="fas fa-images"></i></div>
-                                    <span class="service-cost-badge badge-tool"><i class="fas fa-bolt"></i> मोफत</span>
-                                </div>
-                                <h3>Image to PDF</h3>
-                                <div class="service-sub">अनेक फोटोंची एका क्लिकवर PDF बनवा</div>
-                                <div class="card-action-footer">
-                                    <span>टूल वापरा</span>
-                                    <span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span>
-                                </div>
+                                <div class="card-top-row"><div class="service-icon-box ico-cyan"><i class="fas fa-images"></i></div><span class="service-cost-badge badge-tool"><i class="fas fa-bolt"></i> मोफत</span></div>
+                                <h3>Image to PDF</h3><div class="service-sub">अनेक फोटोंची एका क्लिकवर PDF बनवा</div>
+                                <div class="card-action-footer"><span>टूल वापरा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
                         </div>
                     </div>
@@ -1566,7 +1381,6 @@
 
             </main>
 
-            <!-- Compact Footer -->
             <footer>
                 <div>&copy; 2026 QuickIDPrint Center. सर्व हक्क सुरक्षित.</div>
                 <div class="footer-links">
@@ -1577,7 +1391,6 @@
             </footer>
 
         </div>
-
     </div>
 
     <!-- ================= JAVASCRIPT LOGIC (LIVE PORTAL) ================= -->
@@ -1614,6 +1427,11 @@
                 subtitle: "एकूण २ मराठी व इंग्रजी शपथपत्रे उपलब्ध आहेत",
                 icon: "fas fa-newspaper"
             },
+            wedding: {
+                title: "लग्न पत्रिका मेकर (Wedding Cards)",
+                subtitle: "सध्या ३ बौद्ध लग्नपत्रिका फॉरमॅट्स उपलब्ध आहेत (हिंदू व मुस्लीम लवकरच)",
+                icon: "fas fa-heart"
+            },
             tools: {
                 title: "क्विक व प्रो टूल्स (Utility Tools)",
                 subtitle: "एकूण ४ डॉक्युमेंट व प्रिंटिंग टूल्स उपलब्ध आहेत",
@@ -1621,15 +1439,12 @@
             }
         };
 
-        // १. चालू तारखेनुसार अचूक शिल्लक दिवस मोजणे
         function calculateRemainingDaysFromExpiry(expireDateStr) {
             if (!expireDateStr || expireDateStr === 'Lifetime' || expireDateStr === 'अमर्यादित ॲक्सेस') {
                 return 9999;
             }
-
             let expDate = null;
             const cleanStr = String(expireDateStr).trim();
-
             if (cleanStr.includes('/')) {
                 const parts = cleanStr.split('/');
                 if (parts.length === 3) {
@@ -1645,33 +1460,26 @@
                     }
                 }
             }
-
             if (!expDate || isNaN(expDate.getTime())) return 0;
-
             const today = new Date();
             today.setHours(0, 0, 0, 0);
             expDate.setHours(0, 0, 0, 0);
-
             const diffTime = expDate.getTime() - today.getTime();
             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
             return diffDays > 0 ? diffDays : 0;
         }
 
-        // २. ३, २, १ दिवस शिल्लक असताना (किंवा ० दिवसांवर) एक्सपायरी सूचना दाखवणे
         function updateExpiryAlertBanner(isAdmin, remaining, expStr) {
             const banner = document.getElementById('expiryAlertBanner');
             const titleEl = document.getElementById('expiryAlertTitle');
             const descEl = document.getElementById('expiryAlertDesc');
-
             if (isAdmin || remaining > 3) {
                 banner.style.display = 'none';
                 banner.className = 'expiry-alert-banner';
                 return;
             }
-
             banner.style.display = 'flex';
             const expLabel = expStr ? ` (अंतिम तारीख: ${expStr})` : '';
-
             if (remaining === 3) {
                 banner.className = 'expiry-alert-banner alert-warn';
                 titleEl.innerText = '⚠️ महत्त्वाची सूचना: तुमचा प्लॅन फक्त ३ दिवसांत समाप्त होत आहे!';
@@ -1691,7 +1499,6 @@
             }
         }
 
-        // ३. स्क्रीनवर युझर नाव, शॉप नाव, दिवस व अलर्ट अपडेट करणे
         function renderUserUI(user) {
             const isAdmin = user.role === 'admin' || user.mobile === '9999999999';
             const remaining = isAdmin ? 9999 : (parseInt(user.remainingDays) || 0);
@@ -1743,7 +1550,6 @@
             updateExpiryAlertBanner(isAdmin, remaining, user.expireDate);
         }
 
-        // ४. आजच्या वापरलेल्या सेवांचा बॉक्स रेंडर करणे
         function renderTodayServices(todayList) {
             const container = document.getElementById('todayServicesContainer');
             const countBadge = document.getElementById('todayServicesCountBadge');
@@ -1759,8 +1565,6 @@
             }
 
             countBadge.innerText = `${todayList.length} सेवा`;
-
-            // समान सेवा एकत्र (Group) करून आज किती वेळा वापरली हे दाखवणे
             const grouped = {};
             todayList.forEach(item => {
                 const cat = item.category || 'सेवा';
@@ -1776,37 +1580,28 @@
 
             Object.keys(grouped).forEach(catName => {
                 const info = grouped[catName];
-
                 const chip = document.createElement('div');
                 chip.className = 'today-service-chip';
-
                 const left = document.createElement('div');
                 left.className = 'tsc-left';
-
                 const dot = document.createElement('div');
                 dot.className = 'tsc-dot';
                 dot.innerHTML = '<i class="fas fa-check-double"></i>';
-
                 const meta = document.createElement('div');
                 meta.className = 'tsc-meta';
-
                 const title = document.createElement('div');
                 title.className = 'tsc-name';
                 title.textContent = catName;
-
                 const sub = document.createElement('div');
                 sub.className = 'tsc-detail';
                 sub.textContent = info.latestDetail ? `शेवटची नोंद: ${info.latestDetail}` : 'आज पूर्ण झालेली सेवा';
-
                 meta.appendChild(title);
                 meta.appendChild(sub);
                 left.appendChild(dot);
                 left.appendChild(meta);
-
                 const countPill = document.createElement('span');
                 countPill.className = 'tsc-count';
                 countPill.textContent = `${info.count} वेळा`;
-
                 chip.appendChild(left);
                 chip.appendChild(countPill);
                 grid.appendChild(chip);
@@ -1815,25 +1610,20 @@
             container.appendChild(grid);
         }
 
-        // ५. सर्व्हरवरून आज, काल, ७ दिवस व ३० दिवसांची आकडेवारी आणणे
         async function fetchUserStats(isManualRefresh = false) {
             const userStr = localStorage.getItem('quickid_user');
             if (!userStr) return;
             const user = JSON.parse(userStr);
             if (!user.mobile) return;
-
             const icon = document.getElementById('refreshStatsIcon');
             if (isManualRefresh && icon) icon.classList.add('fa-spin');
-
             try {
                 const formData = new FormData();
                 formData.append('mobile', user.mobile);
-
                 const res = await fetch(`${BACKEND_URL}/api/user-stats`, {
                     method: 'POST',
                     body: formData
                 }).catch(() => null);
-
                 if (res && res.ok) {
                     const data = await res.json();
                     if (data.status === 'success') {
@@ -1854,19 +1644,15 @@
             }
         }
 
-        // ६. सर्व्हरवरून फ्रेश स्टेटस बॅकग्राउंड सिंक करणे
         async function syncFreshUserStatus(user) {
             if (!user || !user.mobile || user.role === 'admin' || user.mobile === '9999999999') return;
-
             try {
                 const formData = new FormData();
                 formData.append('mobile', user.mobile);
-
                 let res = await fetch(`${BACKEND_URL}/api/user-status`, { method: 'POST', body: formData }).catch(() => null);
                 if (!res || !res.ok) {
                     res = await fetch(`${BACKEND_URL}/api/statement`, { method: 'POST', body: formData }).catch(() => null);
                 }
-
                 if (res && res.ok) {
                     const data = await res.json();
                     if (data.status === 'blocked' || data.userStatus === 'Blocked') {
@@ -1875,16 +1661,13 @@
                         window.location.replace("login.html");
                         return;
                     }
-
                     if (data.status === 'success') {
                         const freshDays = (data.remainingDays !== undefined) ? data.remainingDays : data.currentRemainingDays;
                         const freshExp = data.expireDate || user.expireDate;
-
                         if (freshDays !== undefined) user.remainingDays = freshDays;
                         if (freshExp) user.expireDate = freshExp;
                         if (data.name) user.name = data.name;
                         if (data.shop) user.shop = data.shop;
-
                         localStorage.setItem('quickid_user', JSON.stringify(user));
                         renderUserUI(user);
                     }
@@ -1894,117 +1677,93 @@
             }
         }
 
-        // ७. पेज लोड होताच लॉगिन चेक व थेट दिवस मोजणे
         document.addEventListener("DOMContentLoaded", () => {
             const userStr = localStorage.getItem('quickid_user');
             if (!userStr) {
                 window.location.replace("login.html");
                 return;
             }
-
             const user = JSON.parse(userStr);
-
             if (user.role !== 'admin' && user.mobile !== '9999999999' && user.expireDate) {
                 user.remainingDays = calculateRemainingDaysFromExpiry(user.expireDate);
                 localStorage.setItem('quickid_user', JSON.stringify(user));
             }
-
             const today = new Date();
             document.getElementById('liveDateText').innerText = today.toLocaleDateString('mr-IN', {
                 weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
             });
-
             renderUserUI(user);
             syncFreshUserStatus(user);
             fetchUserStats(false);
         });
 
-        // ८. सेवा उघडण्यापूर्वी प्लॅन व्हॅलिडेशन
         function handleServiceRedirect(serviceName, targetUrl) {
             const userStr = localStorage.getItem('quickid_user');
             if (!userStr) {
                 window.location.replace("login.html");
                 return;
             }
-
             const currentUser = JSON.parse(userStr);
             const isUserAdmin = currentUser.role === 'admin' || currentUser.mobile === '9999999999';
-
-            // केवळ ३ युटिलिटी टूल्स मोफत आहेत
             const freeTools = ['PDF Compressor', 'Photo Resizer', 'Image to PDF'];
             const isFreeTool = freeTools.includes(serviceName);
-
             let remaining = parseInt(currentUser.remainingDays) || 0;
             if (!isUserAdmin && currentUser.expireDate) {
                 remaining = calculateRemainingDaysFromExpiry(currentUser.expireDate);
             }
-
             if (!isFreeTool && !isUserAdmin && remaining <= 0) {
                 if (confirm(`'${serviceName}' वापरण्यासाठी तुमचा प्लॅन ॲक्टिव्ह असणे आवश्यक आहे (० दिवस बाकी).\n\nकृपया त्वरित रिचार्ज करा!`)) {
                     window.location.href = "recharge.html";
                 }
                 return;
             }
-
             window.location.href = targetUrl;
         }
 
-        // ९. व्ह्यू स्विचिंग (Opening Page <-> Services View)
         function switchView(viewName) {
             activeView = viewName;
-
             const searchInput = document.getElementById('serviceSearch');
             if (searchInput.value.trim() !== '') {
                 searchInput.value = '';
                 document.getElementById('searchClearBtn').style.display = 'none';
             }
-
             document.querySelectorAll('.left-sidebar .heading-btn[data-view]').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.view === viewName);
             });
-
             const homeView = document.getElementById('homeView');
             const servicesView = document.getElementById('servicesView');
             document.getElementById('emptyState').style.display = 'none';
-
             if (viewName === 'home') {
                 homeView.style.display = 'block';
                 servicesView.style.display = 'none';
             } else {
                 homeView.style.display = 'none';
                 servicesView.style.display = 'block';
-
                 const meta = categoryMeta[viewName];
                 if (meta) {
                     document.getElementById('svTitle').innerText = meta.title;
                     document.getElementById('svSubtitle').innerText = meta.subtitle;
                     document.getElementById('svIconBadge').innerHTML = `<i class="${meta.icon}"></i>`;
                 }
-
                 document.querySelectorAll('.service-category-block').forEach(block => {
                     const isMatch = block.dataset.category === viewName;
                     block.style.display = isMatch ? 'block' : 'none';
                     block.querySelectorAll('.service-card').forEach(card => card.style.display = 'flex');
                 });
             }
-
             closeLeftSidebar();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // १०. Live Global Search
         function handleSearch(query) {
             const q = query.trim().toLowerCase();
             document.getElementById('searchClearBtn').style.display = q ? 'flex' : 'none';
-
             if (!q) {
                 switchView(activeView);
                 return;
             }
-
             document.getElementById('homeView').style.display = 'none';
             document.getElementById('servicesView').style.display = 'block';
-
             let totalMatches = 0;
             document.querySelectorAll('.service-category-block').forEach(block => {
                 let blockMatches = 0;
@@ -2017,7 +1776,6 @@
                 block.style.display = blockMatches > 0 ? 'block' : 'none';
                 totalMatches += blockMatches;
             });
-
             document.getElementById('svTitle').innerText = `शोध निकाल: "${query.trim()}"`;
             document.getElementById('svSubtitle').innerText = `एकूण ${totalMatches} सेवा सापडल्या`;
             document.getElementById('svIconBadge').innerHTML = `<i class="fas fa-search"></i>`;
