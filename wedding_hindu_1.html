@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ================= STRONG SEO META TAGS ================= -->
+  <title>मराठी हिंदू लग्नपत्रिका मेकर (फॉरमॅट १) | श्री गणेश शुभविवाह HD PNG</title>
+  <meta name="description" content="श्री गणेश प्रसन्न — सुंदर फ्लोरल, गुलाबी, सुवर्ण व शाही क्रीम डिझाईनसह मराठी हिंदू लग्नपत्रिका ऑनलाइन तयार करा. स्वतःचा बॅकग्राउंड व देवता फोटो अपलोड करून HD PNG व Print/PDF डाउनलोड करा." />
+  <meta name="keywords" content="marathi wedding invitation maker, hindu lagna patrika maker marathi, shubh vivah patrika png online, ganesh lagna patrika format, मराठी हिंदू लग्नपत्रिका मेकर, शुभविवाह निमंत्रण, quickidprint" />
+  <meta name="author" content="QuickIDPrint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://quickidprint.netlify.app/wedding_hindu_1.html" />
+  <meta name="theme-color" content="#047857" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quickidprint.netlify.app/wedding_hindu_1.html" />
+  <meta property="og:title" content="मराठी हिंदू लग्नपत्रिका मेकर | मॉडर्न फ्लोरल शुभविवाह निमंत्रण" />
+  <meta property="og:description" content="श्री गणेश मेडलियन, कॅलिग्राफी, सुंदर बॅकग्राउंड व हळदी कार्यक्रमासह HD हिंदू लग्नपत्रिका काही सेकंदात तयार करा." />
+  <meta property="og:image" content="https://quickidprint.netlify.app/logo.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="मराठी हिंदू लग्नपत्रिका मेकर | QuickIDPrint" />
+  <meta name="twitter:description" content="मराठी हिंदू विवाह निमंत्रण पत्रिका काही सेकंदात डिझाईन करून HD PNG डाउनलोड करा." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "मराठी हिंदू लग्नपत्रिका मेकर (फॉरमॅट १) - QuickIDPrint",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "All Web Browsers",
+    "url": "https://quickidprint.netlify.app/wedding_hindu_1.html",
+    "description": "श्री गणेश, ॐ, कलश आणि मराठी कॅलिग्राफीसह हिंदू विवाह निमंत्रण पत्रिका ऑनलाइन तयार व डाउनलोड करण्याचे टूल."
+  }
+  </script>
+
+  <!-- Portal Config -->
+  <script src="config.js"></script>
+
+  <!-- Tailwind CSS & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- html2canvas for High-Res PNG Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --ui-font: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+    body { font-family: var(--ui-font); background-color: #f3f4f6; color: #1f2937; }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    #patrika-card {
+      width: 560px; min-height: 780px; position: relative; overflow: hidden;
+      background-color: #ffffff; color: #111111; box-sizing: border-box;
+      -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease;
+    }
+    #preview-scaler { transform-origin: top center; transition: transform 0.2s ease; }
+
+    .bg-botanical-green { background-color: #ffffff; }
+    .bg-soft-pink { background: radial-gradient(circle at 50% 50%, #ffffff 42%, #fff1f5 100%); }
+    .bg-light-gold { background: radial-gradient(circle at 50% 50%, #ffffff 45%, #fcf7e8 100%); }
+    .bg-minimal-cream { background: linear-gradient(180deg, #fffdf8 0%, #f7ebd7 100%); }
+
+    .ornament-line {
+      height: 1.5px; width: 110px;
+      background: linear-gradient(90deg, transparent, #c59b27, transparent);
+      margin: 4px auto;
+    }
+
+    /* Preview-Only Diagonal Watermark (Hidden on Download & Print) */
+    .preview-watermark {
+      position: absolute; inset: 0; z-index: 40; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-around;
+      overflow: hidden; padding: 40px 0;
+    }
+    .preview-watermark span {
+      font-family: 'Inter', sans-serif; font-size: 46px; font-weight: 800; letter-spacing: 4px;
+      color: rgba(15, 23, 42, 0.14); transform: rotate(-32deg); white-space: nowrap; user-select: none;
+    }
+
+    @media print {
+      @page { size: auto; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print, .preview-watermark { display: none !important; }
+      #preview-panel {
+        display: flex !important; justify-content: center !important; align-items: center !important;
+        width: 100vw !important; height: 100vh !important; padding: 0 !important; margin: 0 !important;
+        background: #ffffff !important; overflow: visible !important;
+      }
+      #preview-scaler { transform: none !important; margin: 0 auto !important; }
+      #patrika-card {
+        box-shadow: none !important; border-radius: 0 !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header Bar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="homepage.html" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-xl transition shrink-0">
+          <i class="fas fa-arrow-left"></i>
+          <span class="hidden sm:inline">डॅशबोर्ड</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-900 flex items-center justify-center text-white shadow-sm shrink-0">
+          <i class="fas fa-om"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-lg font-bold text-slate-800 leading-tight truncate">हिंदू लग्नपत्रिका (फॉरमॅट १)</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">मॉडर्न फ्लोरल शुभविवाह निमंत्रण • QuickIDPrint</p>
+        </div>
+      </div>
+
+      <div class="flex lg:hidden bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
+        <button id="tab-editor-btn" onclick="switchMobileTab('editor')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-emerald-800 shadow-sm">माहिती</button>
+        <button id="tab-preview-btn" onclick="switchMobileTab('preview')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600">प्रिव्ह्यू</button>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="navDaysBadge" class="hidden md:inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">तपासत आहे...</span>
+        <button onclick="resetToDefaults()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          <i class="fas fa-rotate-left"></i><span>रिसेट</span>
+        </button>
+        <button onclick="printCard()" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl shadow-sm transition">
+          <i class="fas fa-print"></i><span class="hidden sm:inline">प्रिंट / PDF</span>
+        </button>
+        <button id="download-btn" onclick="downloadPNG()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-700 to-teal-800 hover:from-emerald-800 hover:to-teal-900 rounded-xl shadow-md transition">
+          <i class="fas fa-download"></i><span id="download-text">PNG</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto overflow-hidden">
+
+    <!-- LEFT PANEL: Editor Form -->
+    <aside id="editor-panel" class="no-print w-full lg:w-[460px] xl:w-[500px] bg-white border-r border-slate-200 lg:h-[calc(100vh-4rem)] overflow-y-auto custom-scroll p-4 sm:p-5 space-y-4">
+
+      <!-- 1. Background & Design -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <button type="button" onclick="toggleSection('sec-design')" class="w-full px-4 py-3 flex items-center justify-between bg-slate-100/80 hover:bg-slate-100 transition text-left">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">१</span>
+            बॅकग्राउंड, फॉन्ट व रंग (Design)
+          </span>
+          <svg id="icon-sec-design" class="w-4 h-4 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="sec-design" class="p-4 space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-2">बॅकग्राउंड निवडा</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="bg-preset-grid"></div>
+            <div class="mt-2.5 flex items-center gap-2">
+              <label class="flex-1 cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-dashed border-slate-300 hover:border-emerald-500 rounded-xl transition">
+                <span>स्वतःचे बॅकग्राउंड अपलोड करा</span>
+                <input type="file" id="customBgUpload" accept="image/*" onchange="handleCustomBg(event)" class="hidden" />
+              </label>
+              <button type="button" id="clearCustomBgBtn" onclick="clearCustomBg()" class="hidden px-2.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl">काढा</button>
+            </div>
+            <div id="customBgOpacityWrap" class="hidden mt-2.5 bg-white p-2.5 rounded-xl border border-slate-200">
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-semibold text-slate-600">बॅकग्राउंड पारदर्शकता (Opacity)</label>
+                <span id="bgOpacityLabel" class="text-[11px] font-bold text-emerald-700">90%</span>
+              </div>
+              <input type="range" id="customBgOpacity" min="15" max="100" value="90" oninput="updateCustomBgOpacity()" class="w-full accent-emerald-700 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">नावांचा फॉन्ट (Names)</label>
+              <select id="nameFont" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                <option value="'Yatra One', cursive">Yatra One (डिफॉल्ट)</option>
+                <option value="'Rozha One', serif">Rozha One (शाही)</option>
+                <option value="'Amita', cursive">Amita (कॅलिग्राफी)</option>
+                <option value="'Kalam', cursive">Kalam (हस्तलिखित)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">मजकूर फॉन्ट (Body)</label>
+              <select id="bodyFont" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 bg-white">
+                <option value="'Noto Sans Devanagari', sans-serif">Noto Sans (स्वच्छ)</option>
+                <option value="'Tiro Devanagari Marathi', serif">Tiro Marathi (पारंपरिक)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">शुभविवाह कॅलिग्राफी रंग</label>
+              <select id="calligraphyColor" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-2.5 py-2 bg-white">
+                <option value="maroon-indigo">मरून-जांभळा ग्रेडियंट</option>
+                <option value="royal-red">रॉयल लाल (Royal Red)</option>
+                <option value="deep-gold">गडद सुवर्ण (Deep Gold)</option>
+                <option value="forest-green">गडद हिरवा (Forest Green)</option>
+                <option value="classic-black">क्लासिक काळा (Black)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-semibold text-slate-600">अक्षर आकार</label>
+                <span id="fontScaleLabel" class="text-[11px] font-bold text-emerald-700">100%</span>
+              </div>
+              <input type="range" id="fontScale" min="85" max="115" value="100" oninput="updateCard()" class="w-full accent-emerald-700 cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200">
+            <span class="text-xs font-semibold text-slate-700">आकर्षक सुवर्ण बॉर्डर दाखवा:</span>
+            <input type="checkbox" id="showInnerBorder" checked onchange="updateCard()" class="w-4 h-4 accent-emerald-700 cursor-pointer" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Top Emblem & Deity Image Upload -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <button type="button" onclick="toggleSection('sec-header')" class="w-full px-4 py-3 flex items-center justify-between bg-slate-100/80 hover:bg-slate-100 transition text-left">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">२</span>
+            देवता फोटो व वंदना (Top Emblem)
+          </span>
+          <svg id="icon-sec-header" class="w-4 h-4 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="sec-header" class="p-4 space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">वरचे मंगल चिन्ह</label>
+              <select id="deityIcon" oninput="clearCustomDeity(false); updateCard();" class="w-full text-xs border border-slate-300 rounded-xl px-2.5 py-2 bg-white">
+                <option value="ganesh-medallion">श्री गणेश मेडलियन (डिफॉल्ट)</option>
+                <option value="ganesh-minimal">मिनिमल गणेश</option>
+                <option value="om">ॐ चिन्ह</option>
+                <option value="kalash">मंगल कलश</option>
+                <option value="none">काही नाही</option>
+              </select>
+            </div>
+            <div class="flex flex-col justify-end">
+              <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-bold text-emerald-800 bg-emerald-50 border border-dashed border-emerald-400 hover:bg-emerald-100 rounded-xl transition">
+                <span>देवता फोटो अपलोड</span>
+                <input type="file" id="customDeityUpload" accept="image/*" onchange="handleCustomDeity(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-amber-900">देवता फोटो आकार व रूप</span>
+              <button type="button" id="removeDeityBtn" onclick="clearCustomDeity(true)" class="hidden text-[11px] font-bold text-rose-600 hover:underline">फोटो काढा</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div>
+                <div class="flex justify-between items-center mb-0.5">
+                  <label class="text-[11px] font-semibold text-slate-600">आकार (Size)</label>
+                  <span id="deitySizeLbl" class="text-[11px] font-bold text-emerald-800">72px</span>
+                </div>
+                <input type="range" id="deitySize" min="40" max="125" value="72" oninput="updateCard()" class="w-full accent-emerald-700 cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">आकारमान (Shape)</label>
+                <select id="deityShape" oninput="updateCard()" class="w-full text-[11px] border border-slate-300 rounded-lg px-2 py-1 bg-white">
+                  <option value="circle">गोल (Circle + Gold Ring)</option>
+                  <option value="rounded">गोलाकार कोपरे (Rounded)</option>
+                  <option value="plain">मूळ आकार (No Border)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">मंत्र ओळ १</label>
+            <input type="text" id="mantraLine1" oninput="updateCard()" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">स.न.वि.वि ओळ २</label>
+            <input type="text" id="mantraLine2" oninput="updateCard()" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Bride & Groom -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <button type="button" onclick="toggleSection('sec-couple')" class="w-full px-4 py-3 flex items-center justify-between bg-slate-100/80 hover:bg-slate-100 transition text-left">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">३</span>
+            वधू-वर माहिती (Bride &amp; Groom)
+          </span>
+          <svg id="icon-sec-couple" class="w-4 h-4 text-slate-500 transform rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="sec-couple" class="p-4 space-y-3.5">
+          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200">
+            <span class="text-xs font-semibold text-slate-700">वधू-वर क्रम:</span>
+            <button type="button" onclick="toggleCoupleOrder()" id="swapOrderBtn" class="px-3 py-1 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">
+              वर आधी / वधू नंतर ⇄
+            </button>
+          </div>
+
+          <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+            <span class="text-xs font-bold text-emerald-800">वर (Groom)</span>
+            <input type="text" id="groomName" oninput="updateCard()" class="w-full text-sm font-semibold border border-slate-300 rounded-xl px-3 py-1.5" />
+            <input type="text" id="groomFather" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5" />
+            <input type="text" id="groomAddress" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5" />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-semibold text-slate-600 shrink-0">जोडणारा शब्द:</label>
+            <input type="text" id="connectorWord" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+          </div>
+
+          <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+            <span class="text-xs font-bold text-emerald-800">वधू (Bride)</span>
+            <input type="text" id="brideName" oninput="updateCard()" class="w-full text-sm font-semibold border border-slate-300 rounded-xl px-3 py-1.5" />
+            <input type="text" id="brideFather" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5" />
+            <input type="text" id="brideAddress" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5" />
+          </div>
+
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <span class="text-xs font-bold text-slate-700 block">मधली कॅलिग्राफी (Centerpiece Text)</span>
+            <div class="grid grid-cols-3 gap-2">
+              <input type="text" id="calliTop" oninput="updateCard()" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white" />
+              <input type="text" id="calliMain" oninput="updateCard()" class="text-xs font-semibold border border-slate-300 rounded-lg px-2 py-1.5 bg-white" />
+              <input type="text" id="calliBottom" oninput="updateCard()" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Muhurat, Venue & Hosts -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <button type="button" onclick="toggleSection('sec-muhurat')" class="w-full px-4 py-3 flex items-center justify-between bg-slate-100/80 hover:bg-slate-100 transition text-left">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">४</span>
+            मुहूर्त, स्थळ व निमंत्रक
+          </span>
+          <svg id="icon-sec-muhurat" class="w-4 h-4 text-slate-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="sec-muhurat" class="p-4 space-y-3 hidden">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-semibold text-slate-600">मुहूर्त ओळ १ (दिनांक व वेळ)</label>
+              <button type="button" onclick="convertMuhuratToMarathiDigits()" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">0-9 → ०-९ करा</button>
+            </div>
+            <input type="text" id="muhuratLine1" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">मुहूर्त ओळ २</label>
+            <input type="text" id="muhuratLine2" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">विनंती ओळ ३</label>
+            <input type="text" id="muhuratLine3" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 space-y-2">
+            <label class="block text-xs font-semibold text-slate-600">स्थळ (Venue)</label>
+            <input type="text" id="venueHeading" oninput="updateCard()" class="w-full text-xs font-semibold border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+            <textarea id="venueDetails" rows="3" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white"></textarea>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 space-y-2">
+            <label class="block text-xs font-semibold text-slate-600">निमंत्रक (Hosts)</label>
+            <input type="text" id="hostHeading" oninput="updateCard()" class="w-full text-xs font-semibold border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+            <input type="text" id="hostDetails" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Optional Extra Event (Haldi) -->
+      <section class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40">
+        <div class="px-4 py-3 flex items-center justify-between bg-slate-100/80">
+          <span class="font-semibold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">५</span>
+            अतिरिक्त कार्यक्रम (हळद)
+          </span>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="enableExtraEvents" onchange="toggleExtraEventsPanel()" class="sr-only peer" />
+            <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all relative peer-checked:bg-emerald-700"></div>
+          </label>
+        </div>
+        <div id="sec-extra-events" class="p-4 space-y-2.5 hidden">
+          <input type="text" id="extraEvent1" oninput="updateCard()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT PANEL: Live Preview Canvas -->
+    <section id="preview-panel" class="hidden lg:flex flex-1 bg-slate-200/80 lg:h-[calc(100vh-4rem)] overflow-auto custom-scroll p-4 sm:p-8 flex-col items-center justify-start">
+      <div id="preview-scaler" class="my-auto">
+        <div id="patrika-card" class="bg-botanical-green rounded-md shadow-2xl select-none flex flex-col items-center justify-between px-9 py-6">
+          <img id="custom-bg-img" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" style="opacity:0.9;" />
+          <div id="card-bg-svg" class="absolute inset-0 pointer-events-none z-0"></div>
+          <div id="inner-border-frame" class="absolute inset-3.5 border border-amber-600/45 rounded-lg pointer-events-none z-[1]"></div>
+
+          <div id="card-content" class="relative z-10 w-full h-full flex flex-col items-center text-center justify-between py-2">
+            <div class="flex flex-col items-center">
+              <div id="out-deity" class="mb-2 flex items-center justify-center"></div>
+              <p id="out-mantra-1" class="font-bold leading-snug tracking-wide text-rose-950" style="font-size:0.98em;"></p>
+              <div class="ornament-line"></div>
+              <p id="out-mantra-2" class="font-medium leading-snug mt-0.5 text-slate-800" style="font-size:0.92em;"></p>
+            </div>
+
+            <div id="out-couple-block" class="w-full flex flex-col items-center my-1"></div>
+            <div id="out-calligraphy" class="w-full flex items-center justify-center my-0.5"></div>
+
+            <div class="w-full flex flex-col items-center my-1 leading-relaxed text-slate-900" style="font-size:0.93em;">
+              <p id="out-muhurat-1" class="font-bold text-rose-950"></p>
+              <p id="out-muhurat-2" class="font-medium"></p>
+              <p id="out-muhurat-3" class="font-medium"></p>
+            </div>
+
+            <div id="out-extra-events" class="hidden w-full my-1 px-4 py-1.5 rounded-lg bg-amber-50/70 border border-amber-600/25 text-center space-y-0.5 text-rose-950" style="font-size:0.84em;"></div>
+
+            <div class="w-full flex flex-col items-center mt-1.5">
+              <h3 id="out-venue-heading" class="font-bold tracking-wide text-rose-950 flex items-center justify-center gap-1.5" style="font-size:1.16em;"></h3>
+              <div class="ornament-line"></div>
+              <div id="out-venue-details" class="font-medium leading-snug whitespace-pre-line text-slate-900" style="font-size:0.92em;"></div>
+            </div>
+
+            <div class="w-full flex flex-col items-center mt-2 mb-1">
+              <h3 id="out-host-heading" class="font-bold tracking-wide text-rose-950 flex items-center justify-center gap-1.5" style="font-size:1.16em;"></h3>
+              <div class="ornament-line"></div>
+              <p id="out-host-details" class="font-semibold leading-snug text-slate-900" style="font-size:0.95em;"></p>
+            </div>
+          </div>
+
+          <!-- Preview-Only Diagonal Watermark (Hidden on Download & Print) -->
+          <div id="preview-watermark" class="preview-watermark no-print" data-html2canvas-ignore="true" aria-hidden="true">
+            <span>QuickIDPrint</span>
+            <span>QuickIDPrint</span>
+            <span>QuickIDPrint</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const BACKEND_URL = (typeof CONFIG !== 'undefined' && (CONFIG.API_BASE_URL || CONFIG.BACKEND_URL))
+      ? (CONFIG.API_BASE_URL || CONFIG.BACKEND_URL)
+      : "https://quickidprint-backend.onrender.com";
+
+    let currentUser = null;
+    let SERVER_ASSETS = { backgrounds: {}, deities: {}, calliStops: {} };
+
+    const DEFAULTS = {
+      bgPreset: 'botanical-green',
+      nameFont: "'Yatra One', cursive",
+      bodyFont: "'Noto Sans Devanagari', sans-serif",
+      calligraphyColor: 'maroon-indigo',
+      fontScale: 100,
+      deityIcon: 'ganesh-medallion',
+      deitySize: 72,
+      deityShape: 'circle',
+      showInnerBorder: true,
+      mantraLine1: '|| श्री गणेश प्रसन्न ||',
+      mantraLine2: 'स.न.वि.वि आमचे येथे श्री कृपेकरून',
+      brideFirst: false,
+      groomName: 'चि. राजवर्धन',
+      groomFather: 'श्री आनंदराव रामचंद्र निकम',
+      groomAddress: 'रा. सांगली ता. मिरज जि. सांगली यांचे ज्येष्ठ चिरंजीव',
+      connectorWord: 'आणि',
+      brideName: 'चि. सौ. कां. राजनंदिनी',
+      brideFather: 'श्री सदाशिव आनंदराव पाटील',
+      brideAddress: 'रा. सांगली ता. मिरज जि. सांगली यांची कन्या यांचा',
+      calliTop: 'यांचा',
+      calliMain: 'शुभविवाह',
+      calliBottom: 'सोहळा',
+      muhuratLine1: 'रविवार दि. ११ / ०२ / २०२६ रोजी दुपारी ०१ : ३५ वा.',
+      muhuratLine2: 'या शुभमुहूर्तावर करण्याचे योजिले आहे.',
+      muhuratLine3: 'तरी आपण सर्वांनी सहकुटुंब सहपरिवार उपस्थित रहावे हि विनंती...',
+      venueHeading: 'स्थळ',
+      venueDetails: 'श्री गणेश मल्टिपर्पज हॉल\nमलकापूर सातारा रोड,\nकराड',
+      hostHeading: 'निमंत्रक',
+      hostDetails: 'समस्त निकम व पाटील परिवार',
+      enableExtraEvents: false,
+      extraEvent1: 'हळदी समारंभ : शनिवार दि. १० / ०२ / २०२६ रोजी सायं. ५:०० वा.'
+    };
+
+    const BG_PRESETS = [
+      { id: 'botanical-green', name: 'बोटॅनिकल हिरवा', cls: 'bg-botanical-green', dot: '#5b8c85', bg: '#ffffff' },
+      { id: 'soft-pink', name: 'गुलाबी फुले', cls: 'bg-soft-pink', dot: '#d47a92', bg: '#fff5f8' },
+      { id: 'light-gold', name: 'सुवर्ण पाने', cls: 'bg-light-gold', dot: '#c59b27', bg: '#fdfaf0' },
+      { id: 'minimal-cream', name: 'शाही क्रीम', cls: 'bg-minimal-cream', dot: '#a67c52', bg: '#faf3e6' }
+    ];
+
+    let currentBgPreset = DEFAULTS.bgPreset;
+    let isBrideFirst = DEFAULTS.brideFirst;
+    let customDeityDataUrl = null;
+
+    function calcRemainingDays(expireDateStr) {
+      if (!expireDateStr || expireDateStr === 'Lifetime' || expireDateStr === 'अमर्यादित ॲक्सेस') return 9999;
+      const s = String(expireDateStr).trim();
+      let d = null;
+      if (s.includes('/')) {
+        const p = s.split('/');
+        if (p.length === 3) d = new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+      } else if (s.includes('-')) {
+        const p = s.split('-');
+        if (p.length === 3) {
+          d = p[0].length === 4
+            ? new Date(parseInt(p[0]), parseInt(p[1]) - 1, parseInt(p[2]))
+            : new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+        }
+      }
+      if (!d || isNaN(d.getTime())) return 0;
+      const today = new Date(); today.setHours(0,0,0,0); d.setHours(0,0,0,0);
+      const diff = Math.ceil((d.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 0;
+    }
+
+    function logServiceSilent(detailLabel) {
+      try {
+        if (!currentUser || !currentUser.mobile) return;
+        const fd = new FormData();
+        fd.append('mobile', currentUser.mobile);
+        fd.append('serviceCategory', 'लग्न पत्रिका');
+        fd.append('serviceDetails', detailLabel);
+        fetch(`${BACKEND_URL}/api/log-service`, { method: 'POST', body: fd }).catch(() => {});
+      } catch (e) {}
+    }
+
+    async function fetchHiddenAssets() {
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/services/wedding/hindu-1/assets`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mobile: currentUser.mobile })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') {
+          alert(data.error || data.detail || 'डिझाइन अ‍ॅसेट्स लोड होऊ शकले नाहीत.');
+          if (res.status === 403) window.location.replace('recharge.html');
+          return false;
+        }
+        SERVER_ASSETS = data;
+        return true;
+      } catch (e) {
+        alert('सर्व्हरशी संपर्क होऊ शकला नाही. कृपया इंटरनेट तपासून पेज रिफ्रेश करा.');
+        return false;
+      }
+    }
+
+    function getDeitySVG(type) {
+      const size = document.getElementById('deitySize').value || 72;
+      const shape = document.getElementById('deityShape').value || 'circle';
+      document.getElementById('deitySizeLbl').textContent = size + 'px';
+
+      if (customDeityDataUrl) {
+        let shapeClasses = 'object-cover shadow-md';
+        if (shape === 'circle') shapeClasses += ' rounded-full border-2 border-amber-500 p-0.5 bg-white';
+        else if (shape === 'rounded') shapeClasses += ' rounded-xl border-2 border-amber-500/70 bg-white';
+        else shapeClasses = 'object-contain';
+        return `<img src="${customDeityDataUrl}" alt="Deity" class="${shapeClasses}" style="width:${size}px; height:${size}px;" />`;
+      }
+      if (type === 'none') return '';
+      if (type === 'om') {
+        return `<div class="rounded-full border-2 border-amber-600/70 bg-amber-50/60 flex items-center justify-center font-bold text-rose-900" style="width:${size}px; height:${size}px; font-size:${Math.round(size*0.48)}px; font-family:'Yatra One', cursive;">ॐ</div>`;
+      }
+      const svg = (SERVER_ASSETS.deities && SERVER_ASSETS.deities[type]) || '';
+      return svg.replaceAll('{size}', size);
+    }
+
+    function getCalligraphySVG(topText, mainText, bottomText, colorKey) {
+      const stops = (SERVER_ASSETS.calliStops && SERVER_ASSETS.calliStops[colorKey])
+        || '<stop offset="0%" stop-color="#8b2942"/><stop offset="52%" stop-color="#6b2d5c"/><stop offset="100%" stop-color="#2f2958"/>';
+
+      return `<svg width="340" height="114" viewBox="0 0 340 114" fill="none" xmlns="http://www.w3.org/2000/svg" class="max-w-full h-auto">
+        <defs><linearGradient id="calliGradH1" x1="0%" y1="0%" x2="100%" y2="85%">${stops}</linearGradient></defs>
+        <path d="M126 24 C138 6, 178 4, 212 22 C228 30, 245 30, 260 22" stroke="url(#calliGradH1)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <text x="115" y="27" text-anchor="middle" fill="url(#calliGradH1)" font-family="'Amita', 'Yatra One', cursive" font-weight="700" font-size="18">${escapeHTML(topText)}</text>
+        <text x="170" y="70" text-anchor="middle" fill="url(#calliGradH1)" font-family="'Amita', 'Yatra One', cursive" font-weight="700" font-size="48" letter-spacing="1">${escapeHTML(mainText)}</text>
+        <path d="M68 78 C58 92, 85 102, 118 88 C148 76, 172 78, 160 95 C150 108, 176 112, 194 98 C206 88, 224 84, 250 84" stroke="url(#calliGradH1)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M262 74 C272 80, 270 92, 256 96" stroke="url(#calliGradH1)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <text x="226" y="106" text-anchor="middle" fill="url(#calliGradH1)" font-family="'Yatra One', 'Amita', cursive" font-weight="700" font-size="19">${escapeHTML(bottomText)}</text>
+      </svg>`;
+    }
+
+    function escapeHTML(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function renderBgPresets() {
+      document.getElementById('bg-preset-grid').innerHTML = BG_PRESETS.map(p => `
+        <button type="button" onclick="selectBgPreset('${p.id}')"
+          class="flex flex-col items-center p-2 rounded-xl border-2 transition text-center ${currentBgPreset === p.id ? 'border-emerald-700 bg-emerald-50/40 shadow-sm' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+          <div class="w-full h-7 rounded-lg mb-1 border border-slate-200 flex items-center justify-center" style="background:${p.bg};">
+            <span class="w-3 h-3 rounded-full" style="background:${p.dot};"></span>
+          </div>
+          <span class="text-[10px] font-semibold text-slate-700 leading-tight">${p.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectBgPreset(presetId) {
+      currentBgPreset = presetId;
+      const card = document.getElementById('patrika-card');
+      BG_PRESETS.forEach(p => card.classList.remove(p.cls));
+      const found = BG_PRESETS.find(p => p.id === presetId);
+      if (found) card.classList.add(found.cls);
+      renderBgPresets();
+      updateCard();
+    }
+
+    function handleCustomBg(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.getElementById('custom-bg-img');
+        img.src = e.target.result; img.classList.remove('hidden');
+        document.getElementById('card-bg-svg').classList.add('hidden');
+        document.getElementById('clearCustomBgBtn').classList.remove('hidden');
+        document.getElementById('customBgOpacityWrap').classList.remove('hidden');
+        updateCustomBgOpacity(); showToast('तुमचे बॅकग्राउंड सेट झाले आहे.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateCustomBgOpacity() {
+      const val = document.getElementById('customBgOpacity').value;
+      document.getElementById('bgOpacityLabel').textContent = val + '%';
+      document.getElementById('custom-bg-img').style.opacity = val / 100;
+    }
+
+    function clearCustomBg() {
+      const img = document.getElementById('custom-bg-img');
+      img.src = ''; img.classList.add('hidden');
+      document.getElementById('card-bg-svg').classList.remove('hidden');
+      document.getElementById('clearCustomBgBtn').classList.add('hidden');
+      document.getElementById('customBgOpacityWrap').classList.add('hidden');
+      document.getElementById('customBgUpload').value = '';
+    }
+
+    function handleCustomDeity(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        customDeityDataUrl = e.target.result;
+        document.getElementById('removeDeityBtn').classList.remove('hidden');
+        updateCard(); showToast('देवता फोटो यशस्वीरित्या अपलोड झाला!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomDeity(showMsg) {
+      customDeityDataUrl = null;
+      document.getElementById('customDeityUpload').value = '';
+      document.getElementById('removeDeityBtn').classList.add('hidden');
+      if (showMsg) { updateCard(); showToast('देवता फोटो काढला आहे.'); }
+    }
+
+    function toggleCoupleOrder() {
+      isBrideFirst = !isBrideFirst;
+      document.getElementById('swapOrderBtn').textContent = isBrideFirst ? 'वधू आधी / वर नंतर ⇄' : 'वर आधी / वधू नंतर ⇄';
+      updateCard();
+    }
+
+    function convertMuhuratToMarathiDigits() {
+      const map = { '0':'०','1':'१','2':'२','3':'३','4':'४','5':'५','6':'६','7':'७','8':'८','9':'९' };
+      const el = document.getElementById('muhuratLine1');
+      el.value = el.value.replace(/[0-9]/g, d => map[d]);
+      updateCard(); showToast('अंक मराठीत (०-९) बदलले आहेत.');
+    }
+
+    function toggleExtraEventsPanel() {
+      document.getElementById('sec-extra-events').classList.toggle('hidden', !document.getElementById('enableExtraEvents').checked);
+      updateCard();
+    }
+
+    function toggleSection(id) {
+      document.getElementById(id).classList.toggle('hidden');
+      document.getElementById('icon-' + id).classList.toggle('rotate-180');
+    }
+
+    function switchMobileTab(tab) {
+      const editor = document.getElementById('editor-panel');
+      const preview = document.getElementById('preview-panel');
+      const btnE = document.getElementById('tab-editor-btn');
+      const btnP = document.getElementById('tab-preview-btn');
+      if (tab === 'editor') {
+        editor.classList.remove('hidden'); preview.classList.add('hidden'); preview.classList.remove('flex');
+        btnE.classList.add('bg-white', 'text-emerald-800', 'shadow-sm'); btnP.classList.remove('bg-white', 'text-emerald-800', 'shadow-sm');
+      } else {
+        editor.classList.add('hidden'); preview.classList.remove('hidden'); preview.classList.add('flex');
+        btnP.classList.add('bg-white', 'text-emerald-800', 'shadow-sm'); btnE.classList.remove('bg-white', 'text-emerald-800', 'shadow-sm');
+        setTimeout(fitPreviewScale, 30);
+      }
+    }
+
+    function updateCard() {
+      const nameFont = document.getElementById('nameFont').value;
+      const bodyFont = document.getElementById('bodyFont').value;
+      const calliColor = document.getElementById('calligraphyColor').value;
+      const fontScale = document.getElementById('fontScale').value;
+      document.getElementById('fontScaleLabel').textContent = fontScale + '%';
+
+      const content = document.getElementById('card-content');
+      content.style.fontFamily = bodyFont;
+      content.style.fontSize = (15 * (fontScale / 100)) + 'px';
+
+      document.getElementById('inner-border-frame').classList.toggle('hidden', !document.getElementById('showInnerBorder').checked);
+      document.getElementById('card-bg-svg').innerHTML = (SERVER_ASSETS.backgrounds && SERVER_ASSETS.backgrounds[currentBgPreset]) || '';
+      document.getElementById('out-deity').innerHTML = getDeitySVG(document.getElementById('deityIcon').value);
+      document.getElementById('out-mantra-1').textContent = document.getElementById('mantraLine1').value;
+      document.getElementById('out-mantra-2').textContent = document.getElementById('mantraLine2').value;
+
+      const groomBlock = `
+        <div class="flex flex-col items-center">
+          <h2 class="font-bold tracking-wide leading-tight text-rose-950" style="font-family:${nameFont}; font-size:2.08em;">${escapeHTML(document.getElementById('groomName').value)}</h2>
+          <p class="font-semibold leading-snug mt-0.5 text-slate-900" style="font-size:0.94em;">${escapeHTML(document.getElementById('groomFather').value)}</p>
+          <p class="font-medium leading-snug text-slate-800" style="font-size:0.90em;">${escapeHTML(document.getElementById('groomAddress').value)}</p>
+        </div>`;
+      const brideBlock = `
+        <div class="flex flex-col items-center">
+          <h2 class="font-bold tracking-wide leading-tight text-rose-950" style="font-family:${nameFont}; font-size:2.08em;">${escapeHTML(document.getElementById('brideName').value)}</h2>
+          <p class="font-semibold leading-snug mt-0.5 text-slate-900" style="font-size:0.94em;">${escapeHTML(document.getElementById('brideFather').value)}</p>
+          <p class="font-medium leading-snug text-slate-800" style="font-size:0.90em;">${escapeHTML(document.getElementById('brideAddress').value)}</p>
+        </div>`;
+      const connector = `<p class="font-bold my-1 text-amber-800" style="font-size:0.92em;">— ${escapeHTML(document.getElementById('connectorWord').value)} —</p>`;
+
+      document.getElementById('out-couple-block').innerHTML = isBrideFirst ? `${brideBlock}${connector}${groomBlock}` : `${groomBlock}${connector}${brideBlock}`;
+      document.getElementById('out-calligraphy').innerHTML = getCalligraphySVG(
+        document.getElementById('calliTop').value,
+        document.getElementById('calliMain').value,
+        document.getElementById('calliBottom').value,
+        calliColor
+      );
+
+      document.getElementById('out-muhurat-1').textContent = document.getElementById('muhuratLine1').value;
+      document.getElementById('out-muhurat-2').textContent = document.getElementById('muhuratLine2').value;
+      document.getElementById('out-muhurat-3').textContent = document.getElementById('muhuratLine3').value;
+
+      const extraContainer = document.getElementById('out-extra-events');
+      if (document.getElementById('enableExtraEvents').checked) {
+        const e1 = document.getElementById('extraEvent1').value.trim();
+        extraContainer.innerHTML = e1 ? `<p class="font-semibold">${escapeHTML(e1)}</p>` : '';
+        extraContainer.classList.toggle('hidden', !e1);
+      } else {
+        extraContainer.classList.add('hidden');
+      }
+
+      const vHead = document.getElementById('venueHeading').value.trim();
+      const vHeadEl = document.getElementById('out-venue-heading');
+      vHeadEl.style.fontFamily = nameFont;
+      vHeadEl.innerHTML = vHead ? `<span>✽</span><span>${escapeHTML(vHead)}</span><span>✽</span>` : '';
+      document.getElementById('out-venue-details').textContent = document.getElementById('venueDetails').value;
+
+      const hHead = document.getElementById('hostHeading').value.trim();
+      const hHeadEl = document.getElementById('out-host-heading');
+      hHeadEl.style.fontFamily = nameFont;
+      hHeadEl.innerHTML = hHead ? `<span>✽</span><span>${escapeHTML(hHead)}</span><span>✽</span>` : '';
+      document.getElementById('out-host-details').textContent = document.getElementById('hostDetails').value;
+    }
+
+    function loadDefaults() {
+      clearCustomDeity(false); clearCustomBg();
+      isBrideFirst = DEFAULTS.brideFirst;
+      document.getElementById('swapOrderBtn').textContent = 'वर आधी / वधू नंतर ⇄';
+      Object.keys(DEFAULTS).forEach(k => {
+        if (k === 'bgPreset' || k === 'brideFirst') return;
+        const el = document.getElementById(k); if (!el) return;
+        if (el.type === 'checkbox') el.checked = DEFAULTS[k]; else el.value = DEFAULTS[k];
+      });
+      document.getElementById('sec-extra-events').classList.add('hidden');
+      selectBgPreset(DEFAULTS.bgPreset);
+      updateCard();
+    }
+
+    function resetToDefaults() { loadDefaults(); showToast('डिफॉल्ट डिझाइन व माहिती रिसेट झाली आहे.'); }
+
+    function fitPreviewScale() {
+      const panel = document.getElementById('preview-panel');
+      const card = document.getElementById('patrika-card');
+      const scaler = document.getElementById('preview-scaler');
+      if (!panel || panel.classList.contains('hidden')) return;
+      const availableWidth = panel.clientWidth - 32;
+      const cardWidth = card.offsetWidth || 560;
+      if (availableWidth < cardWidth && availableWidth > 100) {
+        const scale = availableWidth / cardWidth;
+        scaler.style.transform = `scale(${scale})`;
+        scaler.style.marginBottom = `-${card.offsetHeight * (1 - scale)}px`;
+      } else {
+        scaler.style.transform = 'scale(1)';
+        scaler.style.marginBottom = '0px';
+      }
+    }
+
+    window.addEventListener('resize', fitPreviewScale);
+
+    async function downloadPNG() {
+      const btn = document.getElementById('download-btn');
+      const btnText = document.getElementById('download-text');
+      const card = document.getElementById('patrika-card');
+      const scaler = document.getElementById('preview-scaler');
+      const previewPanel = document.getElementById('preview-panel');
+      const wm = document.getElementById('preview-watermark');
+      const wasHidden = previewPanel.classList.contains('hidden');
+      const prevTransform = scaler.style.transform;
+
+      try {
+        btn.disabled = true; btnText.textContent = 'तयार...';
+        if (wasHidden) { previewPanel.classList.remove('hidden'); previewPanel.classList.add('flex'); }
+        if (wm) wm.style.display = 'none';
+        scaler.style.transform = 'scale(1)';
+        await document.fonts.ready;
+
+        const canvas = await html2canvas(card, { scale: 3, useCORS: true, backgroundColor: '#ffffff', logging: false });
+        const link = document.createElement('a');
+        const groom = document.getElementById('groomName').value.replace(/\s+/g, '_') || 'Lagna';
+        const bride = document.getElementById('brideName').value.replace(/\s+/g, '_') || 'Patrika';
+        link.download = `QuickIDPrint_Hindu_Patrika_1_${groom}_${bride}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+
+        logServiceSilent('हिंदू लग्नपत्रिका - फॉरमॅट १ (PNG)');
+        showToast('लग्नपत्रिका HD PNG मध्ये डाउनलोड झाली!');
+      } catch (err) {
+        console.error(err);
+        showToast('डाउनलोड करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.');
+      } finally {
+        if (wm) wm.style.display = '';
+        scaler.style.transform = prevTransform;
+        if (wasHidden) { previewPanel.classList.add('hidden'); previewPanel.classList.remove('flex'); }
+        btn.disabled = false; btnText.textContent = 'PNG';
+      }
+    }
+
+    function printCard() {
+      logServiceSilent('हिंदू लग्नपत्रिका - फॉरमॅट १ (प्रिंट / PDF)');
+      window.print();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const uStr = localStorage.getItem('quickid_user');
+      if (!uStr) {
+        alert('कृपया प्रथम लॉगिन करा!');
+        window.location.replace('login.html');
+        return;
+      }
+      currentUser = JSON.parse(uStr);
+      const isAdmin = currentUser.role === 'admin' || currentUser.mobile === '9999999999';
+      const daysLeft = isAdmin ? 9999 : calcRemainingDays(currentUser.expireDate);
+      if (!isAdmin && daysLeft <= 0) {
+        alert('ही सेवा वापरण्यासाठी तुमचा प्लॅन ॲक्टिव्ह असणे आवश्यक आहे. कृपया रिचार्ज करा!');
+        window.location.replace('recharge.html');
+        return;
+      }
+      document.getElementById('navDaysBadge').innerText = isAdmin ? 'ॲडमिन (Lifetime)' : `${daysLeft} दिवस शिल्लक`;
+
+      renderBgPresets();
+      const loaded = await fetchHiddenAssets();
+      if (!loaded) return;
+      loadDefaults();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      fitPreviewScale();
+    });
+  </script>
+</body>
+</html>
