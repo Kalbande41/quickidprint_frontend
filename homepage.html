@@ -1126,15 +1126,15 @@
                         <div class="stat-card">
                             <div class="stat-accent-bar bar-purple"></div>
                             <div class="stat-top">
-                                <span class="stat-label">मागील ३० दिवस</span>
+                                <span class="stat-label">रिचार्जपासून</span>
                                 <div class="stat-icon ico-purple"><i class="fas fa-calendar-alt"></i></div>
                             </div>
                             <div class="stat-value-row">
                                 <span class="stat-number" id="statLastMonth">0</span>
                                 <span class="stat-unit">सेवा</span>
                             </div>
-                            <div class="stat-footer">
-                                <i class="fas fa-check-circle"></i> गेल्या ३० दिवसांतील एकूण कामकाज
+                            <div class="stat-footer" id="statRechargeLabel">
+                                <i class="fas fa-check-circle"></i> रिचार्ज तारखेपासून एकूण कामकाज
                             </div>
                         </div>
                     </section>
@@ -1661,6 +1661,9 @@
                         document.getElementById('statYesterday').innerText = data.yesterday ?? 0;
                         document.getElementById('statLastWeek').innerText = data.lastWeek ?? 0;
                         document.getElementById('statLastMonth').innerText = data.lastMonth ?? 0;
+                        if (data.rechargeStartDate && data.rechargeStartDate !== '-') {
+                            document.getElementById('statRechargeLabel').innerHTML = `<i class="fas fa-check-circle"></i> ${data.rechargeStartDate} पासून एकूण कामकाज`;
+                        }
                         renderTodayServices(data.todayServices || []);
                         return;
                     }
