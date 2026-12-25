@@ -616,11 +616,11 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label>वडील / आई / पालकाचे पूर्ण नाव *</label>
-                    <input type="text" id="parent_name" placeholder="उदा. बाळू रामराव साळवे">
+                    <input type="text" id="parent_name">
                 </div>
                 <div class="form-group">
                     <label>पालकाच्या वडिलांचे / पतीचे नाव (श्री.)</label>
-                    <input type="text" id="parent_father_name" placeholder="उदा. रामराव साळवे">
+                    <input type="text" id="parent_father_name">
                 </div>
                 <div class="form-group">
                     <label>पालकाचे त्यांच्या वडिलांशी / पतीशी नाते</label>
@@ -632,11 +632,11 @@
                 </div>
                 <div class="form-group">
                     <label>वडील / पालकाचे वय (वर्षे) *</label>
-                    <input type="text" id="parent_age" placeholder="उदा. ४५">
+                    <input type="text" id="parent_age">
                 </div>
                 <div class="form-group">
                     <label>वडील / पालकाचा व्यवसाय *</label>
-                    <input type="text" id="parent_occ" placeholder="उदा. शेती / नोकरी">
+                    <input type="text" id="parent_occ">
                 </div>
                 <div class="form-group">
                     <label>अर्जदाराशी नाते (अर्जदार कोण आहे?) *</label>
@@ -650,8 +650,8 @@
         </div>
 
         <div class="form-grid">
-            <div class="form-group"><label>अर्जदाराचे नाव</label><input type="text" id="app_name" placeholder="उदा. नेहा बाळू साळवे"></div>
-            <div class="form-group" id="fg_guardian_name"><label>वडिलांचे / पतीचे नाव (श्री.)</label><input type="text" id="guardian_name" placeholder="उदा. बाळू साळवे"></div>
+            <div class="form-group"><label>अर्जदाराचे नाव</label><input type="text" id="app_name"></div>
+            <div class="form-group" id="fg_guardian_name"><label>वडिलांचे / पतीचे नाव (श्री.)</label><input type="text" id="guardian_name"></div>
             <div class="form-group" id="fg_guardian_rel">
                 <label>नाते (यांचा मुलगा / यांची मुलगी)</label>
                 <select id="guardian_relation">
@@ -660,12 +660,11 @@
                     <option value="यांची पत्नी">यांची पत्नी</option>
                 </select>
             </div>
-            <div class="form-group"><label>अर्जदाराचे वय (वर्षे)</label><input type="text" id="app_age" placeholder="उदा. १८" oninput="checkAgeAutoMinor()"></div>
-            <div class="form-group" id="fg_app_occ"><label>व्यवसाय</label><input type="text" id="app_occupation" placeholder="उदा. शिक्षण"></div>
-            <div class="form-group"><label>रहिवासी (गाव/शहर)</label><input type="text" id="app_village" placeholder="उदा. शेंदुर"></div>
-            <div class="form-group"><label>तालुका</label><input type="text" id="app_taluka" placeholder="उदा. हदगाव"></div>
-            <div class="form-group"><label>जिल्हा</label><input type="text" id="app_district" placeholder="उदा. नांदेड"></div>
-            <div class="form-group"><label>राज्य</label><input type="text" id="app_state" placeholder="उदा. महाराष्ट्र"></div>
+            <div class="form-group"><label>अर्जदाराचे वय (वर्षे)</label><input type="text" id="app_age" oninput="checkAgeAutoMinor()"></div>
+            <div class="form-group" id="fg_app_occ"><label>व्यवसाय</label><input type="text" id="app_occupation"></div>
+            <div class="form-group"><label>रहिवासी (गाव/शहर)</label><input type="text" id="app_village"></div>
+            <div class="form-group"><label>तालुका</label><input type="text" id="app_taluka"></div>
+            <div class="form-group"><label>जिल्हा</label><input type="text" id="app_district"></div>
 
             <div class="form-group" id="fg_relation_dd">
                 <label>प्रमाणपत्र कोणाचे काढायचे आहे?</label>
@@ -685,7 +684,7 @@
                 </select>
             </div>
 
-            <div class="form-group"><label>स्थळ (ठिकाण)</label><input type="text" id="sign_place" placeholder="उदा. हदगाव"></div>
+            <div class="form-group"><label>स्थळ (ठिकाण)</label><input type="text" id="sign_place"></div>
             <div class="form-group"><label>दिनांक</label><input type="date" id="sign_date"></div>
         </div>
     </div>
@@ -733,7 +732,7 @@
             </select>
             <select id="parentSelect" style="display: none; border-color: #1d4ed8; font-weight: 700;"></select>
             <input type="text" id="personName" placeholder="व्यक्तीचे नाव">
-            <input type="text" id="personDoc" placeholder="डॉक्युमेंट (उदा. जा.प्र/आधार)">
+            <input type="text" id="personDoc" placeholder="डॉक्युमेंट">
             <button type="button" class="btn btn-add" id="submitBtn" onclick="handleAddOrUpdate()"><i class="fas fa-plus"></i> जोडा</button>
             <button type="button" class="btn btn-cancel-edit" id="cancelBtn" onclick="cancelEdit()" style="display:none;">रद्द करा</button>
         </div>
@@ -943,7 +942,7 @@
         const village = val('app_village', '_______');
         const taluka = val('app_taluka', '_______');
         const district = val('app_district', '_______');
-        const state = val('app_state', 'महाराष्ट्र');
+        const state = 'महाराष्ट्र';
         const purpose = escapeHTML(document.getElementById('cert_purpose').value);
 
         if (!isMinor) {
