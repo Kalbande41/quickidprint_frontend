@@ -6,24 +6,24 @@
 
     <!-- ================= STRONG SEO META TAGS ================= -->
     <title>जात पडताळणी नमुना ३ (Form-3) शपथपत्र व वंशावळ ऑनलाइन | QuickIDPrint</title>
-    <meta name="description" content="महाराष्ट्र जात पडताळणी समितीसाठी अधिकृत नमुना ३ (Form-3) दावाकर्त्याचे / पालकाचे शपथपत्र आणि वंशावळ ट्री काही सेकंदांत ऑनलाइन तयार करा व A4 PDF डाउनलोड करा.">
+    <meta name="description" content="महाराष्ट्र जात पडताळणी समितीसाठी अधिकृत नमुना ३ (Form-3) दावाकर्त्याचे / पालकाचे शपथपत्र आणि वंशावळ ट्री काही सेकंदांत ऑनलाइन तयार करा. १८ वर्षांवरील व १८ वर्षांखालील (वडील / आई / पालक) पर्यायासह A4 Print, JPG व PDF डाउनलोड करा.">
     <meta name="keywords" content="caste validity form 3 marathi pdf, namuna 3 affidavit marathi, जात पडताळणी नमुना 3, दावाकर्त्याचे शपथपत्र, पालकाचे शपथपत्र, वंशावळ शपथपत्र, rule 4(1) and 14 affidavit, bartie validity form 3, quickidprint">
     <meta name="author" content="QuickIDPrint">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://quickidprint.netlify.app/validity_form3.html">
     <meta name="theme-color" content="#123a8f">
 
-    <!-- Open Graph (WhatsApp & Social Preview) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://quickidprint.netlify.app/validity_form3.html">
     <meta property="og:title" content="जात पडताळणी नमुना ३ (Form-3) शपथपत्र व वंशावळ | QuickIDPrint">
-    <meta property="og:description" content="नियम ४(१) व १४ अंतर्गत दावाकर्त्याचे/पालकाचे अधिकृत शपथपत्र व ऑटो-वंशावळ A4 PDF त्वरित तयार करा.">
+    <meta property="og:description" content="नियम ४(१) व १४ अंतर्गत दावाकर्त्याचे/पालकाचे अधिकृत शपथपत्र व ऑटो-वंशावळ A4 PDF / JPG त्वरित तयार करा.">
     <meta property="og:image" content="https://quickidprint.netlify.app/logo.png">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="जात पडताळणी नमुना ३ (Form-3) शपथपत्र | QuickIDPrint">
-    <meta name="twitter:description" content="अधिकृत नमुना ३ वंशावळ शपथपत्र काही सेकंदांत A4 PDF मध्ये डाउनलोड करा.">
+    <meta name="twitter:description" content="अधिकृत नमुना ३ वंशावळ शपथपत्र काही सेकंदांत A4 PDF व JPG मध्ये डाउनलोड करा.">
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -38,12 +38,13 @@
     }
     </script>
 
-    <!-- Fonts, Icons & PDF Library -->
+    <!-- Fonts, Icons & Export Libraries -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <!-- Portal Config -->
     <script src="config.js"></script>
@@ -81,6 +82,7 @@
             background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
             padding: 5px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 800;
         }
+        .badge-days.warn { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
 
         .container { max-width: 1080px; margin: 22px auto 40px; padding: 0 16px; }
         .card {
@@ -94,6 +96,37 @@
             border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; color: var(--primary);
             display: flex; align-items: center; gap: 8px;
         }
+
+        /* Under 18 / Guardian Box */
+        .minor-toggle {
+            display: flex; align-items: flex-start; gap: 10px;
+            background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 10px;
+            padding: 12px 14px; margin: 0 0 14px; cursor: pointer;
+        }
+        .minor-toggle input[type="checkbox"] {
+            width: 18px; height: 18px; margin-top: 3px; accent-color: var(--primary);
+            cursor: pointer; flex-shrink: 0;
+        }
+        .minor-toggle-text { font-size: 14px; font-weight: 800; color: #1e3a8a; line-height: 1.4; }
+        .minor-toggle-sub { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-top: 2px; }
+
+        .guardian-box {
+            display: none; background: #f8fafc; border: 1.5px solid #cbd5e1;
+            border-radius: 10px; padding: 14px 16px 16px; margin: 0 0 16px;
+        }
+        .guardian-box.show { display: block; }
+        .guardian-title {
+            font-size: 14.5px; font-weight: 800; color: var(--primary);
+            margin: 0 0 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;
+        }
+        .role-selector { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+        .role-pill {
+            flex: 1; min-width: 110px; display: flex; align-items: center; justify-content: center; gap: 7px;
+            padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff;
+            font-size: 14px; font-weight: 700; color: #334155; cursor: pointer; transition: 0.15s;
+        }
+        .role-pill input { width: auto; margin: 0; accent-color: var(--primary); cursor: pointer; }
+        .role-pill.active { background: #eff6ff; border-color: var(--primary); color: #1e3a8a; }
 
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
         .form-group { display: flex; flex-direction: column; }
@@ -171,38 +204,65 @@
         }
         .modal-content {
             background-color: #475569; margin: 2% auto; padding: 20px; border-radius: 12px;
-            width: 96%; max-width: 900px;
+            width: 96%; max-width: 900px; overflow-x: auto;
         }
-        .modal-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-        .btn-cancel { background: #ef4444; color: white; padding: 10px 20px; }
-        .btn-print { background: #2563eb; color: white; padding: 10px 20px; }
-        .btn-download { background: #16a34a; color: white; padding: 10px 20px; }
+        .modal-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .btn-cancel { background: #ef4444; color: white; padding: 10px 18px; }
+        .btn-print { background: #2563eb; color: white; padding: 10px 18px; }
+        .btn-jpg { background: #0d9488; color: white; padding: 10px 18px; }
+        .btn-download { background: #16a34a; color: white; padding: 10px 18px; }
 
-        /* Official A4 Sheet */
+        /* ================= OFFICIAL A4 SHEET ================= */
         #a4-document {
             background: #fff; width: 210mm; height: 297mm;
-            margin: 0 auto; padding: 15mm 20mm; box-sizing: border-box;
+            margin: 0 auto; padding: 16mm 18mm 16mm 18mm; box-sizing: border-box;
             box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-align: left;
             display: flex; flex-direction: column; overflow: hidden; color: #000;
         }
-        .doc-header-center { text-align: center; margin-bottom: 18px; line-height: 1.45; }
+        .doc-header-center { text-align: center; margin-bottom: 16px; line-height: 1.45; }
         .doc-title { font-size: 19px; font-weight: bold; }
         .doc-subtitle { font-size: 15px; font-weight: bold; }
-        .doc-text { font-size: 14.5px; line-height: 1.75; margin-bottom: 12px; text-align: justify; }
-        #docTreeWrapper { display: flex; justify-content: center; align-items: flex-start; margin: 8px 0 14px 0; }
+        .doc-text { font-size: 14.5px; line-height: 1.72; margin-bottom: 10px; text-align: justify; }
+        #docTreeWrapper { display: flex; justify-content: center; align-items: flex-start; margin: 8px 0 12px 0; }
+
+        /* ✅ Footer: ठिकाण व दिनांक एकत्रित डावीकडे, सहीसाठी वर मोकळी जागा उजवीकडे */
         .doc-footer {
-            display: flex; justify-content: space-between;
-            margin-top: auto; padding-bottom: 10px; font-size: 14.5px; line-height: 1.6;
+            display: flex; justify-content: space-between; align-items: flex-end;
+            margin-top: auto; padding-bottom: 8px; font-size: 14.5px; line-height: 1.65;
+            gap: 20px;
         }
+        .footer-left {
+            width: 44%; text-align: left; line-height: 1.95; padding-bottom: 2px;
+        }
+        .footer-left div { margin: 0; }
+        .footer-right {
+            width: 52%; text-align: center; line-height: 1.6;
+        }
+        .sign-space { height: 64px; }
+        .sign-title { margin-bottom: 2px; }
         .bold-val { font-weight: bold; padding: 0 3px; }
+
+        /* Force exact A4 capture during JPG/PDF export */
+        #a4-document.exporting-a4 {
+            width: 794px !important;
+            height: 1123px !important;
+            min-height: 1123px !important;
+            padding: 60px 68px 60px 68px !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+        }
 
         @page { size: A4 portrait; margin: 0; }
         @media print {
+            html, body { width: 210mm; height: 297mm; margin: 0 !important; padding: 0 !important; background: #fff !important; }
             body * { visibility: hidden; }
             #a4-document, #a4-document * { visibility: visible; }
             #a4-document {
-                position: absolute; left: 0; top: 0; width: 210mm; height: 297mm;
-                padding: 15mm 20mm; margin: 0; box-shadow: none; border: none;
+                position: absolute; left: 0; top: 0;
+                width: 210mm !important; height: 297mm !important;
+                padding: 16mm 18mm 16mm 18mm !important;
+                margin: 0 !important; box-shadow: none !important; border: none !important;
+                page-break-after: avoid; break-after: avoid;
             }
             .print-hide { display: none !important; }
         }
@@ -224,6 +284,54 @@
         <!-- १. शपथपत्राची माहिती -->
         <div class="card">
             <div class="card-title"><i class="fas fa-pen-to-square"></i> १. शपथपत्राचा मजकूर (माहिती भरा)</div>
+
+            <!-- Under 18 Toggle -->
+            <label class="minor-toggle" for="isMinor">
+                <input type="checkbox" id="isMinor">
+                <span class="minor-toggle-text">
+                    अर्जदार १८ वर्षांखालील आहे का?
+                    <span class="minor-toggle-sub">ऑन केल्यास वडील / आई / पालक निवडून त्यांच्या नावाने व सहीने अधिकृत शपथपत्र तयार होईल.</span>
+                </span>
+            </label>
+
+            <!-- Guardian Box (Only when Under 18) -->
+            <div id="guardianBox" class="guardian-box">
+                <div class="guardian-title">शपथपत्र कोण देत आहे? (वडील / आई / पालक)</div>
+                <div class="role-selector" id="roleSelector">
+                    <label class="role-pill active">
+                        <input type="radio" name="guardianRole" value="वडील" checked> वडील
+                    </label>
+                    <label class="role-pill">
+                        <input type="radio" name="guardianRole" value="आई"> आई
+                    </label>
+                    <label class="role-pill">
+                        <input type="radio" name="guardianRole" value="पालक"> पालक
+                    </label>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label id="lblGName" for="guardian_deponent_name">वडिलांचे पूर्ण नाव *</label>
+                        <input type="text" id="guardian_deponent_name" placeholder="उदा. बाळु रामराव साळवे">
+                    </div>
+                    <div class="form-group">
+                        <label id="lblGAge" for="guardian_deponent_age">वडिलांचे वय (वर्षे) *</label>
+                        <input type="text" id="guardian_deponent_age" placeholder="उदा. ४५">
+                    </div>
+                    <div class="form-group">
+                        <label id="lblGOcc" for="guardian_deponent_occ">वडिलांचा व्यवसाय *</label>
+                        <input type="text" id="guardian_deponent_occ" placeholder="उदा. शेती / नोकरी">
+                    </div>
+                    <div class="form-group">
+                        <label for="minor_relation">अर्जदाराशी नाते *</label>
+                        <select id="minor_relation">
+                            <option value="मुलगी" selected>मुलगी</option>
+                            <option value="मुलगा">मुलगा</option>
+                            <option value="पाल्य">पाल्य</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-grid">
                 <div class="form-group"><label>अर्जदाराचे नाव</label><input type="text" id="app_name" placeholder="उदा. नेहा बाळु साळवे"></div>
                 <div class="form-group"><label>वडिलांचे / पतीचे नाव (श्री.)</label><input type="text" id="guardian_name" placeholder="उदा. बाळु साळवे"></div>
@@ -240,7 +348,7 @@
                 <div class="form-group"><label>रहिवासी (गाव/शहर)</label><input type="text" id="app_village" placeholder="उदा. शेंदुन"></div>
                 <div class="form-group"><label>तालुका</label><input type="text" id="app_taluka" placeholder="उदा. हदगाव"></div>
                 <div class="form-group"><label>जिल्हा</label><input type="text" id="app_district" placeholder="उदा. नांदेड"></div>
-                <div class="form-group"><label>राज्य</label><input type="text" id="app_state" value="महाराष्ट्र"></div>
+                <div class="form-group"><label>राज्य</label><input type="text" id="app_state" placeholder="उदा. महाराष्ट्र"></div>
 
                 <div class="form-group">
                     <label>प्रमाणपत्र कोणाचे काढायचे आहे?</label>
@@ -310,7 +418,7 @@
         </div>
 
         <button class="btn btn-preview" id="btnPreview" onclick="openPreviewModal()">
-            <i class="fas fa-eye"></i> फॉर्म पूर्ण झाला — सुरक्षित प्रीव्ह्यू पहा
+            <i class="fas fa-eye"></i> फॉर्म पूर्ण झाला — सुरक्षित A4 प्रीव्ह्यू पहा
         </button>
     </div>
 
@@ -320,8 +428,9 @@
             <div id="a4-document"></div>
             <div class="modal-actions print-hide">
                 <button class="btn btn-cancel" onclick="closePreviewModal()">❌ रद्द करा (Edit)</button>
-                <button class="btn btn-print" onclick="printAffidavit()">🖨️ प्रिंट काढा</button>
-                <button class="btn btn-download" onclick="downloadPDF()">📄 PDF सेव्ह करा</button>
+                <button class="btn btn-print" onclick="printAffidavit()">🖨️ A4 Print / PDF</button>
+                <button class="btn btn-jpg" id="btnJpg" onclick="downloadJPG()">🖼️ A4 JPG डाउनलोड</button>
+                <button class="btn btn-download" id="btnPdf" onclick="downloadPDF()">📄 A4 PDF डाउनलोड</button>
             </div>
         </div>
     </div>
@@ -339,13 +448,13 @@
             let d = null;
             if (s.includes('/')) {
                 const p = s.split('/');
-                if (p.length === 3) d = new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+                if (p.length === 3) d = new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
             } else if (s.includes('-')) {
                 const p = s.split('-');
                 if (p.length === 3) {
                     d = p[0].length === 4
-                        ? new Date(parseInt(p[0]), parseInt(p[1]) - 1, parseInt(p[2]))
-                        : new Date(parseInt(p[2]), parseInt(p[1]) - 1, parseInt(p[0]));
+                        ? new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10))
+                        : new Date(parseInt(p[2], 10), parseInt(p[1], 10) - 1, parseInt(p[0], 10));
                 }
             }
             if (!d || isNaN(d.getTime())) return 0;
@@ -354,7 +463,6 @@
             return diff > 0 ? diff : 0;
         }
 
-        // Silent Supabase Service Logging (No flash/toast shown)
         function logServiceSilent(detailLabel) {
             try {
                 if (!currentUser || !currentUser.mobile) return;
@@ -366,6 +474,47 @@
             } catch (e) {}
         }
 
+        function getGuardianRole() {
+            const checked = document.querySelector('input[name="guardianRole"]:checked');
+            return checked ? checked.value : 'वडील';
+        }
+
+        function parseMarathiAge(str) {
+            const map = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
+            const normalized = (str || '').replace(/[०-९]/g, d => map[d]).replace(/[^0-9]/g, '');
+            return normalized ? parseInt(normalized, 10) : null;
+        }
+
+        function updateGuardianLabels() {
+            const role = getGuardianRole();
+            document.querySelectorAll('#roleSelector .role-pill').forEach(pill => {
+                const r = pill.querySelector('input[type="radio"]');
+                pill.classList.toggle('active', r && r.checked);
+            });
+            if (role === 'आई') {
+                document.getElementById('lblGName').textContent = 'आईचे पूर्ण नाव *';
+                document.getElementById('lblGAge').textContent = 'आईचे वय (वर्षे) *';
+                document.getElementById('lblGOcc').textContent = 'आईचा व्यवसाय *';
+                document.getElementById('guardian_deponent_name').placeholder = 'उदा. सुनीता बाळु साळवे';
+            } else if (role === 'वडील') {
+                document.getElementById('lblGName').textContent = 'वडिलांचे पूर्ण नाव *';
+                document.getElementById('lblGAge').textContent = 'वडिलांचे वय (वर्षे) *';
+                document.getElementById('lblGOcc').textContent = 'वडिलांचा व्यवसाय *';
+                document.getElementById('guardian_deponent_name').placeholder = 'उदा. बाळु रामराव साळवे';
+            } else {
+                document.getElementById('lblGName').textContent = 'पालकाचे पूर्ण नाव *';
+                document.getElementById('lblGAge').textContent = 'पालकाचे वय (वर्षे) *';
+                document.getElementById('lblGOcc').textContent = 'पालकाचा व्यवसाय *';
+                document.getElementById('guardian_deponent_name').placeholder = 'उदा. बाळु रामराव साळवे';
+            }
+        }
+
+        function toggleMinorUI() {
+            const isMinor = document.getElementById('isMinor').checked;
+            document.getElementById('guardianBox').classList.toggle('show', isMinor);
+            updateGuardianLabels();
+        }
+
         window.onload = function() {
             const uStr = localStorage.getItem('quickid_user');
             if (!uStr) {
@@ -375,7 +524,11 @@
             }
             currentUser = JSON.parse(uStr);
             const isAdmin = currentUser.role === 'admin' || currentUser.mobile === '9999999999';
-            const daysLeft = isAdmin ? 9999 : calcRemainingDays(currentUser.expireDate);
+            let daysLeft = isAdmin ? 9999 : (parseInt(currentUser.remainingDays, 10) || 0);
+            if (!isAdmin && currentUser.expireDate) {
+                const parsed = calcRemainingDays(currentUser.expireDate);
+                if (parsed > 0 || !currentUser.remainingDays) daysLeft = parsed;
+            }
 
             if (!isAdmin && daysLeft <= 0) {
                 alert("ही सेवा वापरण्यासाठी तुमचा प्लॅन ॲक्टिव्ह असणे आवश्यक आहे. कृपया रिचार्ज करा!");
@@ -385,11 +538,21 @@
 
             const badge = document.getElementById('navDaysBadge');
             badge.innerText = isAdmin ? 'ॲडमिन (Lifetime)' : `${daysLeft} दिवस शिल्लक`;
+            if (!isAdmin && daysLeft <= 3) badge.classList.add('warn');
 
-            const today = new Date();
-            const dd = String(today.getDate()).padStart(2, '0');
-            const mm = String(today.getMonth() + 1).padStart(2, '0');
-            document.getElementById('sign_date').value = `${today.getFullYear()}-${mm}-${dd}`;
+            document.getElementById('isMinor').addEventListener('change', toggleMinorUI);
+            document.querySelectorAll('input[name="guardianRole"]').forEach(r => {
+                r.addEventListener('change', updateGuardianLabels);
+            });
+            document.getElementById('app_age').addEventListener('input', e => {
+                const n = parseMarathiAge(e.target.value);
+                const chk = document.getElementById('isMinor');
+                if (n !== null && n > 0 && n < 18 && !chk.checked) {
+                    chk.checked = true;
+                    toggleMinorUI();
+                }
+            });
+
             drawBuilderTree();
         };
 
@@ -401,8 +564,15 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> अधिकृत A4 फॉर्म तयार होत आहे...';
 
             try {
+                const isMinor = document.getElementById('isMinor').checked;
                 const payload = {
                     mobile: currentUser ? currentUser.mobile : '',
+                    is_minor: isMinor,
+                    guardian_role: getGuardianRole(),
+                    guardian_deponent_name: document.getElementById('guardian_deponent_name').value,
+                    guardian_deponent_age: document.getElementById('guardian_deponent_age').value,
+                    guardian_deponent_occ: document.getElementById('guardian_deponent_occ').value,
+                    minor_relation: document.getElementById('minor_relation').value,
                     app_name: document.getElementById('app_name').value,
                     guardian_name: document.getElementById('guardian_name').value,
                     guardian_relation: document.getElementById('guardian_relation').value,
@@ -411,7 +581,7 @@
                     app_village: document.getElementById('app_village').value,
                     app_taluka: document.getElementById('app_taluka').value,
                     app_district: document.getElementById('app_district').value,
-                    app_state: document.getElementById('app_state').value,
+                    app_state: document.getElementById('app_state').value || 'महाराष्ट्र',
                     relation_dropdown: document.getElementById('relation_dropdown').value,
                     cert_purpose: document.getElementById('cert_purpose').value,
                     sign_place: document.getElementById('sign_place').value,
@@ -427,7 +597,7 @@
                 const data = await res.json();
 
                 if (!res.ok || data.status !== 'success') {
-                    alert(data.error || 'फॉर्म तयार करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.');
+                    alert(data.error || data.detail || 'फॉर्म तयार करताना त्रुटी आली. कृपया पुन्हा प्रयत्न करा.');
                     return;
                 }
 
@@ -440,13 +610,13 @@
                     if (!treeWrap) return;
                     treeWrap.style.zoom = '1';
                     const actualTreeWidth = document.getElementById('docTreeRoot').scrollWidth;
-                    let zoomFactor = actualTreeWidth > 710 ? (710 / actualTreeWidth) : 1;
+                    let zoomFactor = actualTreeWidth > 700 ? (700 / actualTreeWidth) : 1;
                     treeWrap.style.zoom = zoomFactor;
 
                     setTimeout(() => {
                         if (docObj.scrollHeight > docObj.clientHeight) {
                             const safeRatio = docObj.clientHeight / docObj.scrollHeight;
-                            treeWrap.style.zoom = (zoomFactor * safeRatio * 0.95).toFixed(3);
+                            treeWrap.style.zoom = (zoomFactor * safeRatio * 0.94).toFixed(3);
                         }
                     }, 50);
                 }, 100);
@@ -463,27 +633,69 @@
         }
 
         function printAffidavit() {
-            logServiceSilent('नमुना ३ - दावाकर्त्याचे/पालकाचे शपथपत्र (प्रिंट)');
+            logServiceSilent('नमुना ३ - दावाकर्त्याचे/पालकाचे शपथपत्र (A4 प्रिंट)');
             window.print();
         }
 
-        function downloadPDF() {
+        async function captureA4Canvas() {
             const element = document.getElementById('a4-document');
-            const originalShadow = element.style.boxShadow;
-            element.style.boxShadow = 'none';
+            await document.fonts.ready;
+            element.classList.add('exporting-a4');
+            try {
+                return await html2canvas(element, {
+                    scale: 2.5,
+                    width: 794,
+                    height: 1123,
+                    windowWidth: 794,
+                    windowHeight: 1123,
+                    backgroundColor: '#ffffff',
+                    useCORS: true,
+                    logging: false
+                });
+            } finally {
+                element.classList.remove('exporting-a4');
+            }
+        }
 
-            const opt = {
-                margin: 0,
-                filename: `QuickIDPrint_Validity_Form3_${Date.now()}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
+        async function downloadJPG() {
+            const btn = document.getElementById('btnJpg');
+            const orig = btn.innerHTML;
+            try {
+                btn.disabled = true;
+                btn.innerHTML = 'JPG तयार होत आहे...';
+                const canvas = await captureA4Canvas();
+                const link = document.createElement('a');
+                link.download = `QuickIDPrint_Validity_Form3_${Date.now()}.jpg`;
+                link.href = canvas.toDataURL('image/jpeg', 0.96);
+                link.click();
+                logServiceSilent('नमुना ३ - दावाकर्त्याचे/पालकाचे शपथपत्र (A4 JPG)');
+            } catch (e) {
+                alert('JPG तयार करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+        }
 
-            html2pdf().set(opt).from(element).save().then(() => {
-                element.style.boxShadow = originalShadow;
-                logServiceSilent('नमुना ३ - दावाकर्त्याचे/पालकाचे शपथपत्र (PDF)');
-            });
+        async function downloadPDF() {
+            const btn = document.getElementById('btnPdf');
+            const orig = btn.innerHTML;
+            try {
+                btn.disabled = true;
+                btn.innerHTML = 'PDF तयार होत आहे...';
+                const canvas = await captureA4Canvas();
+                const imgData = canvas.toDataURL('image/jpeg', 0.96);
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+                pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+                pdf.save(`QuickIDPrint_Validity_Form3_${Date.now()}.pdf`);
+                logServiceSilent('नमुना ३ - दावाकर्त्याचे/पालकाचे शपथपत्र (A4 PDF)');
+            } catch (e) {
+                alert('PDF तयार करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
         }
 
         /* ---------------- INTERACTIVE TREE BUILDER ---------------- */
@@ -638,8 +850,7 @@
             } else if (rel === 'chulatAjoba') { panjobaNode().children[0].members.push({ uid, role: 'चुलत आजोबा', name, doc, children: [{ id: 'chulatKakaBranch_' + uid, virtual: true, members: [] }] }); }
             else if (rel === 'chulatChulatKaka') {
                 let cas = panjobaNode().children[0].members;
-                if (cas.length === 0) { const caUid = 'entry_' + (nextId++); cas.push({ uid: caUid, role: 'चुलत आजोबा', name: '', doc: '', children: [{ id: 'chulatKakaBranch_' + caUid, virtual: true, members: [] }] }); }
-                const targetCA = parentId ? (cas.find(c => c.uid === parentId) || cas[0]) : cas[cas.length - 1];
+                if (cas.length === 0) { const caUid = 'entry_' + (nextId++); cas.push({ uid: caUid, role: 'चुलत आजोबा', name: '', doc: '', children: [{ id: 'chulatKakaBranch_' + caUid, virtual: true, members: [] }] }); }\n                const targetCA = parentId ? (cas.find(c => c.uid === parentId) || cas[0]) : cas[cas.length - 1];
                 targetCA.children[0].members.push({ uid, role: 'चुलत चुलत काका', name, doc, children: [{ id: 'chulatChulatBranch_' + uid, virtual: true, members: [] }] });
             } else if (rel === 'chulatChulatBhau') {
                 let cas = panjobaNode().children[0].members;
