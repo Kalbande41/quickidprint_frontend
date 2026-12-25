@@ -150,7 +150,7 @@
   .sign-title { font-weight:700; margin-bottom:2px; }
   .editable { font-weight:700; }
 
-  /* Force exact A4 pixel capture during JPG export */
+  /* Force exact A4 pixel capture during JPG/PDF export */
   #document.exporting-a4 {
     width:794px !important;
     height:1123px !important;
@@ -281,6 +281,7 @@
     <button class="secondary" type="button" onclick="goBack()">← Back</button>
     <button class="primary" type="button" onclick="printAffidavit()"><i class="fas fa-print"></i> A4 Print / PDF</button>
     <button class="primary" type="button" onclick="downloadJPG()"><i class="fas fa-image"></i> A4 JPG डाउनलोड</button>
+    <button class="primary" id="btnPdfDownload" type="button" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> A4 PDF डाउनलोड</button>
   </div>
   <div class="paper-wrap">
     <article id="document">
@@ -314,6 +315,7 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const BACKEND_URL = (typeof CONFIG !== 'undefined' && (CONFIG.API_BASE_URL || CONFIG.BACKEND_URL))
   ? (CONFIG.API_BASE_URL || CONFIG.BACKEND_URL)
@@ -650,6 +652,44 @@ async function downloadJPG() {
     alert('JPG तयार करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.');
   } finally {
     doc.classList.remove('exporting-a4');
+  }
+}
+
+async function downloadPDF() {
+  if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+    alert('PDF तयार करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे. कृपया इंटरनेट सुरू करून पुन्हा प्रयत्न करा.');
+    return;
+  }
+  const doc = document.getElementById('document');
+  const btn = document.getElementById('btnPdfDownload');
+  const oldHtml = btn.innerHTML;
+  try {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PDF तयार होत आहे...';
+    await document.fonts.ready;
+    doc.classList.add('exporting-a4');
+    const canvas = await html2canvas(doc, {
+      scale: 2.5,
+      width: 794,
+      height: 1123,
+      windowWidth: 794,
+      windowHeight: 1123,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      logging: false
+    });
+    const imgData = canvas.toDataURL('image/jpeg', 0.96);
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    pdf.save('namuna-17-official-A4-shapathpatra.pdf');
+    logServiceSilently('A4 PDF डाउनलोड');
+  } catch (e) {
+    alert('PDF तयार करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.');
+  } finally {
+    doc.classList.remove('exporting-a4');
+    btn.disabled = false;
+    btn.innerHTML = oldHtml;
   }
 }
 
