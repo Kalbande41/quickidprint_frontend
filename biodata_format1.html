@@ -58,6 +58,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
+    <!-- Server-delivered Biodata CSS will be injected here -->
+    <style id="serverBiodataCss"></style>
+
     <style>
         :root {
             --primary: #7f1d1d;
@@ -79,7 +82,7 @@
             display: flex;
         }
 
-        /* ================= LEFT SIDEBAR MENU ================= */
+        /* ================= LEFT SIDEBAR (EDITOR UI ONLY) ================= */
         .sidebar {
             width: 415px;
             min-width: 340px;
@@ -126,10 +129,7 @@
             align-items: center;
             gap: 4px;
         }
-        .days-badge.warn {
-            background: #b45309;
-            color: #fffbeb;
-        }
+        .days-badge.warn { background: #b45309; color: #fffbeb; }
 
         .sidebar-header {
             padding: 12px 16px;
@@ -184,16 +184,8 @@
         }
         .section-label:first-child { margin-top: 0; }
 
-        .form-grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 8px;
-        }
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 8px; }
         .form-group label {
             font-size: 12.5px;
             font-weight: 700;
@@ -215,9 +207,7 @@
             width: 100%;
         }
         .form-group textarea { resize: vertical; min-height: 48px; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--primary);
-        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
         .form-group input[type="file"] {
             font-size: 12px;
             background: #f8fafc;
@@ -227,7 +217,6 @@
             cursor: pointer;
         }
 
-        /* Photo Optional Toggle Banner */
         .photo-toggle-row {
             display: flex;
             align-items: center;
@@ -249,21 +238,14 @@
             cursor: pointer;
             margin: 0;
         }
-        .photo-toggle-row input[type="checkbox"] {
-            width: 15px;
-            height: 15px;
-            accent-color: var(--primary);
-            cursor: pointer;
-        }
+        .photo-toggle-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
 
-        /* Sibling & Custom Field Cards */
         .sibling-box {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             padding: 9px;
             margin-bottom: 8px;
-            position: relative;
         }
         .sibling-header {
             display: flex;
@@ -330,7 +312,6 @@
             width: 100%;
         }
 
-        /* Theme Swatches */
         .theme-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
         .swatch {
             padding: 5px 10px;
@@ -342,7 +323,6 @@
             cursor: pointer;
         }
 
-        /* Adjust Boxes (Photo & Background) */
         .photo-adjust-box {
             background: #fff7ed;
             border: 1px solid #fed7aa;
@@ -350,7 +330,6 @@
             padding: 10px 12px;
             margin-bottom: 10px;
         }
-        .photo-adjust-box.hidden { display: none; }
         .bg-adjust-box {
             background: #f0f9ff;
             border: 1px solid #bae6fd;
@@ -381,7 +360,6 @@
         }
         .btn-mini.danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
 
-        /* Optional Checkboxes */
         .options-list {
             display: flex;
             flex-direction: column;
@@ -460,13 +438,20 @@
             cursor: pointer;
             font-weight: 700;
         }
+        .sync-dot {
+            font-size: 11.5px;
+            color: #16a34a;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .sync-dot.loading { color: #d97706; }
 
         #preview-scale-wrapper {
             transform-origin: top center;
             transition: transform 0.15s ease;
         }
 
-        /* ================= A4 BIODATA PAGE ================= */
         .a4-page {
             width: 210mm;
             height: 297mm;
@@ -479,187 +464,22 @@
             flex-direction: column;
         }
 
-        .biodata-border-outer {
-            flex: 1;
-            border: 3.5px solid var(--primary);
-            padding: 4px;
-            display: flex;
-            flex-direction: column;
-            border-radius: 4px;
-            background: #ffffff;
-            overflow: hidden;
-        }
-        .biodata-border-inner {
-            flex: 1;
-            border: 1.5px solid var(--accent);
-            padding: 14px 18px;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Background Image Layer */
-        #bio-bg-layer {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        #bio-bg-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.2;
-            transform-origin: center center;
-        }
-
-        /* Auto-fit inner wrapper */
-        #bio-fit-container {
-            width: 100%;
-            transform-origin: top center;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Top Heading */
-        .bio-top-header {
+        .loading-box {
+            margin: auto;
             text-align: center;
-            margin-bottom: 10px;
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 8px;
-        }
-        .bio-deity {
+            color: #475569;
             font-size: 16px;
-            font-weight: 800;
-            color: var(--primary);
-            letter-spacing: 0.5px;
-        }
-        .bio-main-title {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 2px;
-        }
-
-        /* Content Area */
-        .bio-body {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        /* Continuous Personal Block */
-        .bio-personal-wrap {
-            display: block;
-            overflow: hidden;
-        }
-        .bio-personal-wrap::after {
-            content: "";
-            display: table;
-            clear: both;
-        }
-
-        /* Draggable Photo Box */
-        .bio-photo-box {
-            float: right;
-            margin: 0 0 8px 16px;
-            width: 44mm;
-            height: 54mm;
-            border: 2.5px solid var(--primary);
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-            border-radius: 6px;
-            overflow: hidden;
-            background: #f8fafc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            user-select: none;
-            touch-action: none;
-        }
-        .bio-photo-box.standing {
-            width: 48mm;
-            height: 76mm;
-        }
-        .bio-photo-box.has-img { cursor: grab; }
-        .bio-photo-box.has-img:active { cursor: grabbing; }
-        .bio-photo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transform-origin: center center;
-            pointer-events: none;
-        }
-        .photo-placeholder {
-            text-align: center;
-            font-size: 12px;
-            color: #64748b;
             font-weight: 700;
-            padding: 8px;
+            padding: 40px 20px;
         }
 
-        /* Hide empty photo placeholder during export so blank box never prints */
-        .exporting .bio-photo-box.empty-placeholder {
-            display: none !important;
-        }
-
-        /* Section Titles & Uniform Rows */
-        .bio-sec-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: #fff;
-            background: var(--primary);
-            padding: 3px 10px;
-            border-radius: 4px;
-            margin: 6px 0 5px;
-            border-left: 5px solid var(--accent);
-            display: inline-block;
-            min-width: 190px;
-        }
-
-        .bio-row {
-            display: flex;
-            align-items: flex-start;
-            padding: 3px 4px;
-            font-size: 14.5px;
-            line-height: 1.42;
-            color: #1e293b;
-        }
-        .bio-row .lbl {
-            width: 165px;
-            flex-shrink: 0;
-            font-weight: 700;
-            color: #334155;
-        }
-        .bio-row .sep {
-            width: 14px;
-            flex-shrink: 0;
-            font-weight: 700;
-            text-align: center;
-        }
-        .bio-row .val {
-            flex: 1;
-            font-weight: 600;
-            color: #0f172a;
-        }
-
-        /* Responsive Mobile View */
         @media (max-width: 860px) {
             body { flex-direction: column; height: auto; overflow-y: auto; }
-            .sidebar { width: 100%; min-width: 0; height: auto; max-height: none; }
+            .sidebar { width: 100%; min-width: 0; height: auto; }
             .sidebar-body { overflow-y: visible; }
             .preview-area { height: auto; min-height: 520px; }
         }
 
-        /* ================= PRINT CSS ================= */
         @page { size: A4 portrait; margin: 0; }
         @media print {
             body { display: block !important; height: auto !important; overflow: visible !important; background: #fff !important; padding: 0 !important; }
@@ -667,7 +487,6 @@
             .preview-area { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; background: #fff !important; }
             #preview-scale-wrapper { transform: none !important; }
             .a4-page { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 296mm !important; }
-            .bio-photo-box.empty-placeholder { display: none !important; }
         }
     </style>
 </head>
@@ -690,7 +509,7 @@
         <div class="form-grid-2">
             <div class="form-group">
                 <label>Language (भाषा)</label>
-                <select id="bioLang" onchange="renderBiodata()">
+                <select id="bioLang" onchange="scheduleRender(0)">
                     <option value="mr">मराठी</option>
                     <option value="en">English</option>
                 </select>
@@ -711,7 +530,7 @@
         <div class="section-label">2. Header & Photo (Optional)</div>
         <div class="form-group">
             <label>Heading / देवतेचे नाव</label>
-            <input type="text" id="deityText" value="|| श्री गणेशाय नमः ||" oninput="renderBiodata()">
+            <input type="text" id="deityText" value="|| श्री गणेशाय नमः ||" oninput="scheduleRender()">
         </div>
 
         <div class="photo-toggle-row">
@@ -732,7 +551,7 @@
             <div class="photo-adjust-box">
                 <div class="form-group" style="margin-bottom:6px;">
                     <label>Photo Mode (प्रकार)</label>
-                    <select id="pMode" onchange="updatePhotoStyle()">
+                    <select id="pMode" onchange="updatePhotoStyle(); scheduleRender(0);">
                         <option value="passport">Passport Size (44 × 54 mm)</option>
                         <option value="standing">Standing / Full Photo (48 × 76 mm)</option>
                     </select>
@@ -802,59 +621,59 @@
         <div class="section-label">3. Personal Details (वैयक्तिक माहिती)</div>
         <div class="form-group">
             <label>Full Name (संपूर्ण नाव)</label>
-            <input type="text" id="fullName" value="चि. रोहन राजेश पाटील" oninput="renderBiodata()">
+            <input type="text" id="fullName" value="चि. रोहन राजेश पाटील" oninput="scheduleRender()">
         </div>
         <div class="form-grid-2">
             <div class="form-group">
                 <label>Date of Birth (जन्मतारीख)</label>
-                <input type="text" id="dob" value="१५/०८/१९९९" oninput="renderBiodata()">
+                <input type="text" id="dob" value="१५/०८/१९९९" oninput="scheduleRender()">
             </div>
             <div class="form-group">
                 <label>Birth Time (जन्मवेळ)</label>
-                <input type="text" id="birthTime" value="सकाळी ०८:३० वा." oninput="renderBiodata()">
+                <input type="text" id="birthTime" value="सकाळी ०८:३० वा." oninput="scheduleRender()">
             </div>
         </div>
         <div class="form-group">
             <label>Birth Place (जन्मस्थळ)</label>
-            <input type="text" id="birthPlace" value="नांदेड" oninput="renderBiodata()">
+            <input type="text" id="birthPlace" value="नांदेड" oninput="scheduleRender()">
         </div>
         <div class="form-grid-2">
             <div class="form-group">
                 <label>Height (उंची)</label>
-                <input type="text" id="height" value="५ फूट ९ इंच" oninput="renderBiodata()">
+                <input type="text" id="height" value="५ फूट ९ इंच" oninput="scheduleRender()">
             </div>
             <div class="form-group">
                 <label>Blood Group (रक्तगट)</label>
-                <input type="text" id="bloodGroup" value="O+" oninput="renderBiodata()">
+                <input type="text" id="bloodGroup" value="O+" oninput="scheduleRender()">
             </div>
         </div>
         <div class="form-grid-2">
             <div class="form-group">
                 <label>Complexion (वर्ण)</label>
-                <input type="text" id="complexion" value="गोरा" oninput="renderBiodata()">
+                <input type="text" id="complexion" value="गोरा" oninput="scheduleRender()">
             </div>
             <div class="form-group">
                 <label>Rashi / Nakshatra (रास)</label>
-                <input type="text" id="rashi" value="मेष / अश्विनी" oninput="renderBiodata()">
+                <input type="text" id="rashi" value="मेष / अश्विनी" oninput="scheduleRender()">
             </div>
         </div>
         <div class="form-grid-2">
             <div class="form-group">
                 <label>Caste / Sub-Caste (जात)</label>
-                <input type="text" id="caste" value="मराठा" oninput="renderBiodata()">
+                <input type="text" id="caste" value="मराठा" oninput="scheduleRender()">
             </div>
             <div class="form-group">
                 <label>Gotra / Devak (गोत्र/देवक)</label>
-                <input type="text" id="gotra" value="कश्यप" oninput="renderBiodata()">
+                <input type="text" id="gotra" value="कश्यप" oninput="scheduleRender()">
             </div>
         </div>
         <div class="form-group">
             <label>Education (शिक्षण)</label>
-            <input type="text" id="education" value="B.E. (Computer Engineering)" oninput="renderBiodata()">
+            <input type="text" id="education" value="B.E. (Computer Engineering)" oninput="scheduleRender()">
         </div>
         <div class="form-group">
             <label>Occupation & Income (नोकरी/व्यवसाय व उत्पन्न)</label>
-            <input type="text" id="occupation" value="Software Engineer (TCS, Pune) — वार्षिक १२ लाख" oninput="renderBiodata()">
+            <input type="text" id="occupation" value="Software Engineer (TCS, Pune) — वार्षिक १२ लाख" oninput="scheduleRender()">
         </div>
         <div id="customPersonalContainer"></div>
         <button type="button" class="btn-add-custom" onclick="addCustomField('personal')"><i class="fas fa-plus"></i> वैयक्तिक माहितीमध्ये नवीन रकाना जोडा</button>
@@ -862,34 +681,32 @@
         <div class="section-label">4. Family Details (कौटुंबिक माहिती)</div>
         <div class="form-group">
             <label>Father's Name (वडिलांचे नाव)</label>
-            <input type="text" id="fatherName" value="श्री. राजेश शंकरराव पाटील" oninput="renderBiodata()">
+            <input type="text" id="fatherName" value="श्री. राजेश शंकरराव पाटील" oninput="scheduleRender()">
         </div>
         <div class="form-group">
             <label>Father's Occupation (वडिलांचा व्यवसाय)</label>
-            <input type="text" id="fatherOcc" value="शेती व व्यवसाय" oninput="renderBiodata()">
+            <input type="text" id="fatherOcc" value="शेती व व्यवसाय" oninput="scheduleRender()">
         </div>
         <div class="form-group">
             <label>Mother's Name (आईचे नाव)</label>
-            <input type="text" id="motherName" value="सौ. सुनीता राजेश पाटील (गृहिणी)" oninput="renderBiodata()">
+            <input type="text" id="motherName" value="सौ. सुनीता राजेश पाटील (गृहिणी)" oninput="scheduleRender()">
         </div>
 
-        <!-- Dynamic Brothers -->
         <div class="section-label">भाऊ (Brothers)</div>
         <div id="brothersContainer"></div>
         <button type="button" class="btn-add-sib" onclick="addBrother()"><i class="fas fa-plus"></i> आणखी भाऊ जोडा (Add Brother)</button>
 
-        <!-- Dynamic Sisters -->
         <div class="section-label">बहीण (Sisters)</div>
         <div id="sistersContainer"></div>
         <button type="button" class="btn-add-sib" onclick="addSister()"><i class="fas fa-plus"></i> आणखी बहीण जोडा (Add Sister)</button>
 
         <div class="form-group">
             <label>Mama's Name (मामाचे नाव व गाव)</label>
-            <input type="text" id="mamaName" value="श्री. विजयराव देशमुख, रा. परभणी" oninput="renderBiodata()">
+            <input type="text" id="mamaName" value="श्री. विजयराव देशमुख, रा. परभणी" oninput="scheduleRender()">
         </div>
         <div class="form-group">
             <label>Relative Surnames (नातेवाईक आडनावे)</label>
-            <input type="text" id="relatives" value="देशमुख, जाधव, शिंदे, कदम" oninput="renderBiodata()">
+            <input type="text" id="relatives" value="देशमुख, जाधव, शिंदे, कदम" oninput="scheduleRender()">
         </div>
         <div id="customFamilyContainer"></div>
         <button type="button" class="btn-add-custom" onclick="addCustomField('family')"><i class="fas fa-plus"></i> कौटुंबिक माहितीमध्ये नवीन रकाना जोडा</button>
@@ -897,11 +714,11 @@
         <div class="section-label">5. Contact Details (संपर्क पत्ता)</div>
         <div class="form-group">
             <label>Full Address (संपूर्ण पत्ता)</label>
-            <textarea id="address" oninput="renderBiodata()">मेन रोड, हदगाव, जि. नांदेड - ४३१७१२</textarea>
+            <textarea id="address" oninput="scheduleRender()">मेन रोड, हदगाव, जि. नांदेड - ४३१७१२</textarea>
         </div>
         <div class="form-group">
             <label>Mobile Number (मोबाईल नंबर)</label>
-            <input type="text" id="mobile" value="9876543210 / 9123456780" oninput="renderBiodata()">
+            <input type="text" id="mobile" value="9876543210 / 9123456780" oninput="scheduleRender()">
         </div>
         <div id="customContactContainer"></div>
         <button type="button" class="btn-add-custom" onclick="addCustomField('contact')"><i class="fas fa-plus"></i> संपर्क पत्ता मध्ये नवीन रकाना जोडा</button>
@@ -909,9 +726,9 @@
         <div class="section-label">6. Optional Settings</div>
         <div class="options-list">
             <label class="check-item"><input type="checkbox" id="optPhoto" checked onchange="syncPhotoToggle(this.checked)"> प्रोफाईल फोटो दाखवा (Optional)</label>
-            <label class="check-item"><input type="checkbox" id="optDeity" checked onchange="renderBiodata()"> देवतेचे नाव दाखवा (|| श्री गणेशाय नमः ||)</label>
-            <label class="check-item"><input type="checkbox" id="optKundali" checked onchange="renderBiodata()"> रास / गोत्र माहिती दाखवा</label>
-            <label class="check-item"><input type="checkbox" id="optMama" checked onchange="renderBiodata()"> मामाचे नाव व नातेवाईक दाखवा</label>
+            <label class="check-item"><input type="checkbox" id="optDeity" checked onchange="scheduleRender(0)"> देवतेचे नाव दाखवा (|| श्री गणेशाय नमः ||)</label>
+            <label class="check-item"><input type="checkbox" id="optKundali" checked onchange="scheduleRender(0)"> रास / गोत्र माहिती दाखवा</label>
+            <label class="check-item"><input type="checkbox" id="optMama" checked onchange="scheduleRender(0)"> मामाचे नाव व नातेवाईक दाखवा</label>
         </div>
     </div>
 
@@ -926,6 +743,7 @@
 <main class="preview-area">
     <div class="preview-toolbar">
         <span><i class="fas fa-eye" style="color:var(--primary);"></i> A4 Live Preview (210 × 297 mm)</span>
+        <span class="sync-dot" id="syncStatus"><i class="fas fa-circle-check"></i> Ready</span>
         <button type="button" onclick="changePreviewZoom(-0.1)">-</button>
         <span id="previewZoomLabel">75%</span>
         <button type="button" onclick="changePreviewZoom(0.1)">+</button>
@@ -934,12 +752,7 @@
 
     <div id="preview-scale-wrapper">
         <div class="a4-page" id="biodata-page">
-            <div class="biodata-border-outer">
-                <div class="biodata-border-inner" id="biodata-border-inner">
-                    <div id="bio-bg-layer"></div>
-                    <div id="bio-fit-container"></div>
-                </div>
-            </div>
+            <div class="loading-box"><i class="fas fa-spinner fa-spin"></i> बायोडाटा लोड होत आहे...</div>
         </div>
     </div>
 </main>
@@ -950,8 +763,23 @@
         : 'https://quickidprint-backend.onrender.com';
 
     let currentUser = null;
+    let photoData = '';
+    let photoPos = { x: 0, y: 0 };
+    let bgData = '';
+    let dragState = { active: false, startX: 0, startY: 0, origX: 0, origY: 0 };
+    let previewScale = 0.75;
+    let renderTimer = null;
+    let cssLoaded = false;
 
-    /* ================= DD/MM/YYYY & YYYY-MM-DD SAFE AUTH GUARD ================= */
+    let brothers = [
+        { name: 'कु. आकाश राजेश पाटील', status: 'अविवाहित', info: 'शिक्षण सुरू' }
+    ];
+    let sisters = [
+        { name: 'सौ. पूजा अमर देशमुख', status: 'विवाहित', husband: 'श्री. अमर देशमुख', address: 'रा. पुणे' }
+    ];
+    let customFields = { personal: [], family: [], contact: [] };
+
+    /* ================= DD/MM/YYYY SAFE AUTH GUARD ================= */
     function calcRemainingDays(expireDateStr, fallbackDays) {
         if (expireDateStr && typeof expireDateStr === 'string') {
             let expDate = null;
@@ -1010,7 +838,7 @@
         return true;
     }
 
-    /* ================= SILENT SERVICE LOGGING (NO FLASH MSG) ================= */
+    /* ================= SILENT SERVICE LOGGING ================= */
     function logServiceSilently(actionLabel) {
         if (!currentUser || !currentUser.mobile) return;
         try {
@@ -1022,195 +850,75 @@
         } catch (e) {}
     }
 
-    function escapeHTML(str) {
+    function escapeAttr(str) {
         return (str || '').toString().replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    /* ================= BIODATA STATE ================= */
-    let photoData = '';
-    let photoPos = { x: 0, y: 0 };
-    let bgData = '';
-    let dragState = { active: false, startX: 0, startY: 0, origX: 0, origY: 0 };
-    let previewScale = 0.75;
-
-    // Dynamic Siblings Data
-    let brothers = [
-        { name: 'कु. आकाश राजेश पाटील', status: 'अविवाहित', info: 'शिक्षण सुरू' }
-    ];
-    let sisters = [
-        { name: 'सौ. पूजा अमर देशमुख', status: 'विवाहित', husband: 'श्री. अमर देशमुख', address: 'रा. पुणे' }
-    ];
-
-    // Additional Manual Custom Fields per Section
-    let customFields = {
-        personal: [],
-        family: [],
-        contact: []
-    };
-
-    const labels = {
-        mr: {
-            title: 'वैयक्तिक परिचयपत्र (बायोडाटा)',
-            secPersonal: 'वैयक्तिक माहिती',
-            secFamily: 'कौटुंबिक माहिती',
-            secContact: 'संपर्क पत्ता',
-            name: 'संपूर्ण नाव',
-            dob: 'जन्मतारीख',
-            bTime: 'जन्मवेळ',
-            bPlace: 'जन्मस्थळ',
-            height: 'उंची',
-            blood: 'रक्तगट',
-            complexion: 'वर्ण',
-            rashi: 'रास / नक्षत्र',
-            caste: 'जात',
-            gotra: 'गोत्र / देवक',
-            edu: 'शिक्षण',
-            occ: 'नोकरी / व्यवसाय',
-            father: 'वडिलांचे नाव',
-            fatherOcc: 'वडिलांचा व्यवसाय',
-            mother: 'आईचे नाव',
-            brothers: 'भाऊ',
-            sisters: 'बहीण',
-            mama: 'मामाचे नाव',
-            relatives: 'नातेवाईक',
-            address: 'पत्ता',
-            mobile: 'मोबाईल नंबर',
-            husbandLbl: 'पती',
-            married: 'विवाहित',
-            unmarried: 'अविवाहित'
-        },
-        en: {
-            title: 'MARRIAGE BIODATA',
-            secPersonal: 'PERSONAL DETAILS',
-            secFamily: 'FAMILY DETAILS',
-            secContact: 'CONTACT DETAILS',
-            name: 'Full Name',
-            dob: 'Date of Birth',
-            bTime: 'Birth Time',
-            bPlace: 'Birth Place',
-            height: 'Height',
-            blood: 'Blood Group',
-            complexion: 'Complexion',
-            rashi: 'Rashi / Nakshatra',
-            caste: 'Caste',
-            gotra: 'Gotra / Devak',
-            edu: 'Education',
-            occ: 'Occupation & Income',
-            father: "Father's Name",
-            fatherOcc: "Father's Occupation",
-            mother: "Mother's Name",
-            brothers: 'Brother(s)',
-            sisters: 'Sister(s)',
-            mama: 'Maternal Uncle (Mama)',
-            relatives: 'Relatives Surnames',
-            address: 'Address',
-            mobile: 'Mobile Number',
-            husbandLbl: 'Husband',
-            married: 'Married',
-            unmarried: 'Unmarried'
-        }
-    };
-
-    /* ================= CUSTOM FIELDS UI ================= */
+    /* ================= CUSTOM FIELDS & SIBLINGS UI ================= */
     function renderCustomFieldsInputs(section) {
         const containerId = section === 'personal' ? 'customPersonalContainer'
             : section === 'family' ? 'customFamilyContainer' : 'customContactContainer';
-        const cont = document.getElementById(containerId);
-        cont.innerHTML = customFields[section].map((cf, i) => `
+        document.getElementById(containerId).innerHTML = customFields[section].map((cf, i) => `
             <div class="custom-field-row">
-                <input type="text" placeholder="रकान्याचे नाव" value="${escapeHTML(cf.label)}" oninput="customFields['${section}'][${i}].label=this.value; renderBiodata();">
-                <input type="text" placeholder="माहिती" value="${escapeHTML(cf.value)}" oninput="customFields['${section}'][${i}].value=this.value; renderBiodata();">
+                <input type="text" placeholder="रकान्याचे नाव" value="${escapeAttr(cf.label)}" oninput="customFields['${section}'][${i}].label=this.value; scheduleRender();">
+                <input type="text" placeholder="माहिती" value="${escapeAttr(cf.value)}" oninput="customFields['${section}'][${i}].value=this.value; scheduleRender();">
                 <button type="button" class="btn-remove-sib" onclick="removeCustomField('${section}', ${i})"><i class="fas fa-times"></i></button>
             </div>
         `).join('');
     }
-    function addCustomField(section) {
-        customFields[section].push({ label: '', value: '' });
-        renderCustomFieldsInputs(section);
-    }
-    function removeCustomField(section, i) {
-        customFields[section].splice(i, 1);
-        renderCustomFieldsInputs(section);
-        renderBiodata();
-    }
+    function addCustomField(section) { customFields[section].push({ label: '', value: '' }); renderCustomFieldsInputs(section); }
+    function removeCustomField(section, i) { customFields[section].splice(i, 1); renderCustomFieldsInputs(section); scheduleRender(0); }
 
-    /* ================= SIBLINGS UI ================= */
     function renderSiblingsInputs() {
-        const bCont = document.getElementById('brothersContainer');
-        bCont.innerHTML = brothers.map((b, i) => `
+        document.getElementById('brothersContainer').innerHTML = brothers.map((b, i) => `
             <div class="sibling-box">
                 <div class="sibling-header">
                     <span>भाऊ #${i + 1}</span>
                     <button type="button" class="btn-remove-sib" onclick="removeBrother(${i})"><i class="fas fa-trash"></i> काढा</button>
                 </div>
                 <div class="form-group" style="margin-bottom:5px;">
-                    <input type="text" placeholder="भावाचे नाव" value="${escapeHTML(b.name)}" oninput="brothers[${i}].name=this.value; renderBiodata();">
+                    <input type="text" placeholder="भावाचे नाव" value="${escapeAttr(b.name)}" oninput="brothers[${i}].name=this.value; scheduleRender();">
                 </div>
                 <div class="form-grid-2">
-                    <select onchange="brothers[${i}].status=this.value; renderBiodata();">
+                    <select onchange="brothers[${i}].status=this.value; scheduleRender(0);">
                         <option value="अविवाहित" ${b.status === 'अविवाहित' ? 'selected' : ''}>अविवाहित</option>
                         <option value="विवाहित" ${b.status === 'विवाहित' ? 'selected' : ''}>विवाहित</option>
                     </select>
-                    <input type="text" placeholder="शिक्षण / व्यवसाय" value="${escapeHTML(b.info)}" oninput="brothers[${i}].info=this.value; renderBiodata();">
+                    <input type="text" placeholder="शिक्षण / व्यवसाय" value="${escapeAttr(b.info)}" oninput="brothers[${i}].info=this.value; scheduleRender();">
                 </div>
             </div>
         `).join('');
 
-        const sCont = document.getElementById('sistersContainer');
-        sCont.innerHTML = sisters.map((s, i) => `
+        document.getElementById('sistersContainer').innerHTML = sisters.map((s, i) => `
             <div class="sibling-box">
                 <div class="sibling-header">
                     <span>बहीण #${i + 1}</span>
                     <button type="button" class="btn-remove-sib" onclick="removeSister(${i})"><i class="fas fa-trash"></i> काढा</button>
                 </div>
                 <div class="form-grid-2" style="margin-bottom:5px;">
-                    <input type="text" placeholder="बहिणीचे नाव" value="${escapeHTML(s.name)}" oninput="sisters[${i}].name=this.value; renderBiodata();">
-                    <select onchange="sisters[${i}].status=this.value; renderSiblingsInputs(); renderBiodata();">
+                    <input type="text" placeholder="बहिणीचे नाव" value="${escapeAttr(s.name)}" oninput="sisters[${i}].name=this.value; scheduleRender();">
+                    <select onchange="sisters[${i}].status=this.value; renderSiblingsInputs(); scheduleRender(0);">
                         <option value="अविवाहित" ${s.status === 'अविवाहित' ? 'selected' : ''}>अविवाहित</option>
                         <option value="विवाहित" ${s.status === 'विवाहित' ? 'selected' : ''}>विवाहित</option>
                     </select>
                 </div>
                 ${s.status === 'विवाहित' ? `
                 <div class="form-grid-2">
-                    <input type="text" placeholder="पतीचे नाव" value="${escapeHTML(s.husband || '')}" oninput="sisters[${i}].husband=this.value; renderBiodata();">
-                    <input type="text" placeholder="पत्ता / गाव" value="${escapeHTML(s.address || '')}" oninput="sisters[${i}].address=this.value; renderBiodata();">
+                    <input type="text" placeholder="पतीचे नाव" value="${escapeAttr(s.husband || '')}" oninput="sisters[${i}].husband=this.value; scheduleRender();">
+                    <input type="text" placeholder="पत्ता / गाव" value="${escapeAttr(s.address || '')}" oninput="sisters[${i}].address=this.value; scheduleRender();">
                 </div>` : ''}
             </div>
         `).join('');
     }
-    function addBrother() {
-        brothers.push({ name: '', status: 'अविवाहित', info: '' });
-        renderSiblingsInputs();
-        renderBiodata();
-    }
-    function removeBrother(i) {
-        brothers.splice(i, 1);
-        renderSiblingsInputs();
-        renderBiodata();
-    }
-    function addSister() {
-        sisters.push({ name: '', status: 'अविवाहित', husband: '', address: '' });
-        renderSiblingsInputs();
-        renderBiodata();
-    }
-    function removeSister(i) {
-        sisters.splice(i, 1);
-        renderSiblingsInputs();
-        renderBiodata();
-    }
+    function addBrother() { brothers.push({ name: '', status: 'अविवाहित', info: '' }); renderSiblingsInputs(); scheduleRender(0); }
+    function removeBrother(i) { brothers.splice(i, 1); renderSiblingsInputs(); scheduleRender(0); }
+    function addSister() { sisters.push({ name: '', status: 'अविवाहित', husband: '', address: '' }); renderSiblingsInputs(); scheduleRender(0); }
+    function removeSister(i) { sisters.splice(i, 1); renderSiblingsInputs(); scheduleRender(0); }
 
-    /* ================= THEME & PREVIEW ================= */
-    function setTheme(color) {
-        document.getElementById('themeColor').value = color;
-        applyThemeColor();
-    }
-    function applyThemeColor() {
-        document.documentElement.style.setProperty('--primary', document.getElementById('themeColor').value);
-    }
-    function changePreviewZoom(delta) {
-        previewScale = Math.min(1.2, Math.max(0.4, +(previewScale + delta).toFixed(2)));
-        applyPreviewZoom();
-    }
+    /* ================= THEME & PREVIEW ZOOM ================= */
+    function setTheme(color) { document.getElementById('themeColor').value = color; applyThemeColor(); }
+    function applyThemeColor() { document.documentElement.style.setProperty('--primary', document.getElementById('themeColor').value); }
+    function changePreviewZoom(delta) { previewScale = Math.min(1.2, Math.max(0.4, +(previewScale + delta).toFixed(2))); applyPreviewZoom(); }
     function fitPreviewToScreen() {
         const areaWidth = document.querySelector('.preview-area').clientWidth - 40;
         previewScale = Math.min(0.95, Math.max(0.42, +(areaWidth / 794).toFixed(2)));
@@ -1221,12 +929,12 @@
         document.getElementById('previewZoomLabel').innerText = Math.round(previewScale * 100) + '%';
     }
 
-    /* ================= OPTIONAL PHOTO TOGGLE, UPLOAD, MODE & DRAG ================= */
+    /* ================= CLIENT-SIDE PHOTO & BG CONTROLS ================= */
     function syncPhotoToggle(isChecked) {
         document.getElementById('optPhotoTop').checked = isChecked;
         document.getElementById('optPhoto').checked = isChecked;
         document.getElementById('photoControlsWrap').style.display = isChecked ? 'block' : 'none';
-        renderBiodata();
+        scheduleRender(0);
     }
 
     function handlePhotoUpload(e) {
@@ -1249,7 +957,38 @@
         document.getElementById('photoFileInput').value = '';
         document.getElementById('pZoom').value = 100;
         document.getElementById('btnRemovePhoto').style.display = 'none';
-        renderBiodata();
+        applyLocalMediaToPreview();
+    }
+
+    function applyLocalMediaToPreview() {
+        // Inject local photo (never sent to backend)
+        const slot = document.getElementById('bioPhotoBox');
+        const mode = document.getElementById('pMode').value;
+        if (slot) {
+            slot.classList.toggle('standing', mode === 'standing');
+            if (photoData) {
+                slot.classList.add('has-img');
+                slot.classList.remove('empty-placeholder');
+                slot.innerHTML = `<img id="bioPhotoImg" src="${photoData}" alt="Profile Photo">`;
+                slot.onmousedown = startPhotoDrag;
+                slot.ontouchstart = startPhotoDrag;
+            } else {
+                slot.classList.remove('has-img');
+                slot.classList.add('empty-placeholder');
+                slot.innerHTML = `<div class="photo-placeholder"><i class="fas fa-user" style="font-size:28px; display:block; margin-bottom:6px; opacity:0.5;"></i>Upload Photo<br><span style="font-size:10px; font-weight:500;">(Optional)</span></div>`;
+                slot.onmousedown = null;
+                slot.ontouchstart = null;
+            }
+        }
+        updatePhotoStyle();
+
+        // Inject local background image (never sent to backend)
+        const bgLayer = document.getElementById('bio-bg-layer');
+        if (bgLayer) {
+            bgLayer.innerHTML = bgData ? `<img id="bio-bg-img" src="${bgData}" alt="Background">` : '';
+            updateBgStyle();
+        }
+        autoFitToA4();
     }
 
     function updatePhotoStyle() {
@@ -1291,21 +1030,12 @@
     }, { passive: true });
     window.addEventListener('touchend', () => { dragState.active = false; });
 
-    /* ================= BACKGROUND IMAGE CONTROLS ================= */
     function handleBgUpload(e) {
         const f = e.target.files[0];
         if (!f) return;
         const r = new FileReader();
-        r.onload = ev => {
-            bgData = ev.target.result;
-            renderBgLayer();
-        };
+        r.onload = ev => { bgData = ev.target.result; applyLocalMediaToPreview(); };
         r.readAsDataURL(f);
-    }
-    function renderBgLayer() {
-        const layer = document.getElementById('bio-bg-layer');
-        layer.innerHTML = bgData ? `<img id="bio-bg-img" src="${bgData}" alt="Background">` : '';
-        updateBgStyle();
     }
     function updateBgStyle() {
         const opacity = document.getElementById('bgOpacity').value;
@@ -1337,15 +1067,7 @@
     function removeBg() {
         bgData = '';
         document.getElementById('bgFileInput').value = '';
-        renderBgLayer();
-    }
-
-    /* ================= RENDER BIODATA (ZERO BLANK GAPS + AUTO-FIT A4) ================= */
-    function bioRow(lbl, val, isRawHtml = false) {
-        if (!val || !val.toString().trim()) return '';
-        const safeLbl = escapeHTML(lbl);
-        const safeVal = isRawHtml ? val : escapeHTML(val);
-        return `<div class="bio-row"><div class="lbl">${safeLbl}</div><div class="sep">:</div><div class="val">${safeVal}</div></div>`;
+        applyLocalMediaToPreview();
     }
 
     function autoFitToA4() {
@@ -1368,119 +1090,84 @@
         }
     }
 
-    function renderBiodata() {
-        const lang = document.getElementById('bioLang').value;
-        const L = labels[lang];
-        const optPhoto = document.getElementById('optPhoto').checked;
-        const optDeity = document.getElementById('optDeity').checked;
-        const optKundali = document.getElementById('optKundali').checked;
-        const optMama = document.getElementById('optMama').checked;
-        const val = id => document.getElementById(id).value.trim();
-
-        const mode = document.getElementById('pMode').value;
-        const standingClass = mode === 'standing' ? 'standing' : '';
-
-        // Flexible Optional Photo HTML
-        let photoHTML = '';
-        if (optPhoto) {
-            photoHTML = photoData
-                ? `<div class="bio-photo-box has-img ${standingClass}" id="bioPhotoBox" onmousedown="startPhotoDrag(event)" ontouchstart="startPhotoDrag(event)"><img id="bioPhotoImg" src="${photoData}" alt="Profile Photo"></div>`
-                : `<div class="bio-photo-box empty-placeholder ${standingClass}" id="bioPhotoBox"><div class="photo-placeholder"><i class="fas fa-user" style="font-size:28px; display:block; margin-bottom:6px; opacity:0.5;"></i>Upload Photo<br><span style="font-size:10px; font-weight:500;">(Optional)</span></div></div>`;
-        }
-
-        // Single continuous list of Personal Details
-        const personalRowsHTML = [
-            bioRow(L.name, val('fullName')),
-            bioRow(L.dob, val('dob')),
-            bioRow(L.bTime, val('birthTime')),
-            bioRow(L.bPlace, val('birthPlace')),
-            bioRow(L.height, val('height')),
-            bioRow(L.blood, val('bloodGroup')),
-            bioRow(L.complexion, val('complexion')),
-            optKundali ? bioRow(L.rashi, val('rashi')) : '',
-            bioRow(L.caste, val('caste')),
-            optKundali ? bioRow(L.gotra, val('gotra')) : '',
-            bioRow(L.edu, val('education')),
-            bioRow(L.occ, val('occupation')),
-            ...customFields.personal.map(cf => bioRow(cf.label, cf.value))
-        ].join('');
-
-        // Format Brothers
-        const broLines = brothers
-            .filter(b => b.name.trim())
-            .map(b => {
-                const st = b.status === 'विवाहित' ? L.married : L.unmarried;
-                const extra = b.info.trim() ? `, ${escapeHTML(b.info.trim())}` : '';
-                return `${escapeHTML(b.name.trim())} (${st}${extra})`;
-            });
-        const brothersHTML = broLines.join('<br>');
-
-        // Format Sisters
-        const sisLines = sisters
-            .filter(s => s.name.trim())
-            .map(s => {
-                const st = s.status === 'विवाहित' ? L.married : L.unmarried;
-                if (s.status === 'विवाहित') {
-                    const details = [];
-                    if (s.husband && s.husband.trim()) details.push(`${L.husbandLbl}: ${escapeHTML(s.husband.trim())}`);
-                    if (s.address && s.address.trim()) details.push(escapeHTML(s.address.trim()));
-                    return `${escapeHTML(s.name.trim())} (${st})${details.length ? ' — ' + details.join(', ') : ''}`;
-                }
-                return `${escapeHTML(s.name.trim())} (${st})`;
-            });
-        const sistersHTML = sisLines.join('<br>');
-
-        const familyRowsHTML = [
-            bioRow(L.father, val('fatherName')),
-            bioRow(L.fatherOcc, val('fatherOcc')),
-            bioRow(L.mother, val('motherName')),
-            bioRow(L.brothers, brothersHTML, true),
-            bioRow(L.sisters, sistersHTML, true),
-            optMama ? bioRow(L.mama, val('mamaName')) : '',
-            optMama ? bioRow(L.relatives, val('relatives')) : '',
-            ...customFields.family.map(cf => bioRow(cf.label, cf.value))
-        ].join('');
-
-        const contactRowsHTML = [
-            bioRow(L.address, escapeHTML(val('address')).replace(/\n/g, '<br>'), true),
-            bioRow(L.mobile, val('mobile')),
-            ...customFields.contact.map(cf => bioRow(cf.label, cf.value))
-        ].join('');
-
-        document.getElementById('bio-fit-container').innerHTML = `
-            <div class="bio-top-header">
-                ${optDeity && val('deityText') ? `<div class="bio-deity">${escapeHTML(val('deityText'))}</div>` : ''}
-                <div class="bio-main-title">${L.title}</div>
-            </div>
-
-            <div class="bio-body">
-                <div>
-                    <div class="bio-sec-title">${L.secPersonal}</div>
-                    <div class="bio-personal-wrap">
-                        ${photoHTML}
-                        ${personalRowsHTML}
-                    </div>
-                </div>
-
-                ${familyRowsHTML ? `
-                <div>
-                    <div class="bio-sec-title">${L.secFamily}</div>
-                    ${familyRowsHTML}
-                </div>` : ''}
-
-                ${contactRowsHTML ? `
-                <div>
-                    <div class="bio-sec-title">${L.secContact}</div>
-                    ${contactRowsHTML}
-                </div>` : ''}
-            </div>
-        `;
-
-        updatePhotoStyle();
-        autoFitToA4();
+    /* ================= BACKEND SECURE RENDER (HIDDEN LOGIC) ================= */
+    function scheduleRender(delay = 300) {
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(fetchRenderedBiodata, delay);
     }
 
-    /* ================= SHARED HIGH-RES A4 CAPTURE ================= */
+    function collectPayload() {
+        const val = id => (document.getElementById(id)?.value || '').trim();
+        return {
+            mobile: currentUser ? currentUser.mobile : '',
+            lang: val('bioLang') || 'mr',
+            deityText: val('deityText'),
+            fullName: val('fullName'),
+            dob: val('dob'),
+            birthTime: val('birthTime'),
+            birthPlace: val('birthPlace'),
+            height: val('height'),
+            bloodGroup: val('bloodGroup'),
+            complexion: val('complexion'),
+            rashi: val('rashi'),
+            caste: val('caste'),
+            gotra: val('gotra'),
+            education: val('education'),
+            occupation: val('occupation'),
+            fatherName: val('fatherName'),
+            fatherOcc: val('fatherOcc'),
+            motherName: val('motherName'),
+            brothers: brothers,
+            sisters: sisters,
+            mamaName: val('mamaName'),
+            relatives: val('relatives'),
+            address: val('address'),
+            mobileNumber: val('mobile'),
+            customFields: customFields,
+            optPhoto: document.getElementById('optPhoto').checked,
+            optDeity: document.getElementById('optDeity').checked,
+            optKundali: document.getElementById('optKundali').checked,
+            optMama: document.getElementById('optMama').checked,
+            pMode: val('pMode') || 'passport'
+        };
+    }
+
+    async function fetchRenderedBiodata() {
+        const syncEl = document.getElementById('syncStatus');
+        syncEl.classList.add('loading');
+        syncEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> अपडेट...';
+
+        try {
+            const res = await fetch(`${PORTAL_BACKEND_URL}/api/services/biodata/format-1`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(collectPayload())
+            });
+            const data = await res.json();
+
+            if (!res.ok || data.status !== 'success') {
+                document.getElementById('biodata-page').innerHTML =
+                    `<div class="loading-box" style="color:#b91c1c;"><i class="fas fa-triangle-exclamation"></i> ${data.error || 'बायोडाटा तयार करताना त्रुटी आली.'}</div>`;
+                syncEl.innerHTML = '<i class="fas fa-triangle-exclamation" style="color:#dc2626;"></i> त्रुटी';
+                return;
+            }
+
+            if (!cssLoaded && data.css) {
+                document.getElementById('serverBiodataCss').textContent = data.css;
+                cssLoaded = true;
+            }
+
+            document.getElementById('biodata-page').innerHTML = data.html;
+            applyLocalMediaToPreview();
+            syncEl.classList.remove('loading');
+            syncEl.innerHTML = '<i class="fas fa-circle-check"></i> Ready';
+        } catch (err) {
+            console.error(err);
+            syncEl.innerHTML = '<i class="fas fa-wifi" style="color:#dc2626;"></i> नेटवर्क एरर';
+        }
+    }
+
+    /* ================= HIGH-QUALITY EXPORT (PRINT / PNG / PDF) ================= */
     async function captureBiodataCanvas() {
         const pageEl = document.getElementById('biodata-page');
         const wrapper = document.getElementById('preview-scale-wrapper');
@@ -1514,17 +1201,12 @@
         window.print();
     }
 
-    /* ================= HIGH-QUALITY PNG DOWNLOAD ================= */
     async function downloadPNG() {
-        if (typeof html2canvas === 'undefined') {
-            alert('PNG तयार करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.');
-            return;
-        }
+        if (typeof html2canvas === 'undefined') { alert('PNG तयार करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.'); return; }
         const btn = document.getElementById('btnPng');
         const origText = btn.innerHTML;
         btn.disabled = true;
         btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> PNG...`;
-
         try {
             const canvas = await captureBiodataCanvas();
             const link = document.createElement('a');
@@ -1541,17 +1223,12 @@
         }
     }
 
-    /* ================= HIGH-QUALITY PDF DOWNLOAD ================= */
     async function downloadPDF() {
-        if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
-            alert('PDF तयार करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.');
-            return;
-        }
+        if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') { alert('PDF तयार करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.'); return; }
         const btn = document.getElementById('btnPdf');
         const origText = btn.innerHTML;
         btn.disabled = true;
         btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> PDF...`;
-
         try {
             const canvas = await captureBiodataCanvas();
             const imgData = canvas.toDataURL('image/jpeg', 0.98);
@@ -1562,7 +1239,6 @@
             logServiceSilently('A4 PDF डाउनलोड');
         } catch (err) {
             console.error(err);
-            alert("Print window madhe 'Save as PDF' nivdun save kara.");
             window.print();
         } finally {
             btn.innerHTML = origText;
@@ -1574,8 +1250,8 @@
     window.addEventListener('DOMContentLoaded', () => {
         if (!initAuth()) return;
         renderSiblingsInputs();
-        renderBiodata();
         fitPreviewToScreen();
+        fetchRenderedBiodata();
     });
 </script>
 </body>
