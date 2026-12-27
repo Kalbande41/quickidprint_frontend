@@ -316,9 +316,7 @@
             justify-content: center;
         }
 
-        .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-
-        .token-badge {
+        .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }\n\n        .token-badge {
             background: #ecfdf5; color: #065f46; padding: 6px 13px; border-radius: 30px;
             font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 7px;
             border: 1px solid #a7f3d0; white-space: nowrap; transition: 0.2s;
@@ -573,8 +571,7 @@
         }
         .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #bfdbfe; }
         .stat-accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
-        .bar-orange { background: linear-gradient(90deg, #f97316, #ea580c); }
-        .bar-blue { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+        .bar-orange { background: linear-gradient(90deg, #f97316, #ea580c); }\n        .bar-blue { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
         .bar-emerald { background: linear-gradient(90deg, #10b981, #059669); }
         .bar-purple { background: linear-gradient(90deg, #8b5cf6, #6d28d9); }
 
@@ -940,10 +937,16 @@
                     <span class="count-pill">२</span>
                 </button>
 
-                <!-- 🟢 लग्न पत्रिका (३ बौद्ध + ३ हिंदू + २ मुस्लीम फॉरमॅट्स) -->
+                <!-- लग्न पत्रिका (३ बौद्ध + ३ हिंदू + २ मुस्लीम फॉरमॅट्स) -->
                 <button class="heading-btn" data-view="wedding" onclick="switchView('wedding')">
                     <span class="heading-btn-left"><i class="fas fa-heart"></i> लग्न पत्रिका</span>
                     <span class="count-pill">८</span>
+                </button>
+
+                <!-- 🟢 लग्न बायोडाटा (३ फॉरमॅट्स) -->
+                <button class="heading-btn" data-view="biodata" onclick="switchView('biodata')">
+                    <span class="heading-btn-left"><i class="fas fa-id-card-clip"></i> लग्न बायोडाटा</span>
+                    <span class="count-pill">३</span>
                 </button>
 
                 <button class="heading-btn" data-view="tools" onclick="switchView('tools')">
@@ -993,7 +996,7 @@
 
                     <div class="search-box">
                         <i class="fas fa-search search-icon"></i>
-                        <input type="text" id="serviceSearch" placeholder="कोणतीही सेवा शोधा... (उदा. आधार, नमुना ३, गॅझेट, लग्नपत्रिका, निकाह)" oninput="handleSearch(this.value)">
+                        <input type="text" id="serviceSearch" placeholder="कोणतीही सेवा शोधा... (उदा. आधार, नमुना ३, गॅझेट, लग्नपत्रिका, बायोडाटा)" oninput="handleSearch(this.value)">
                         <button class="search-clear" id="searchClearBtn" onclick="clearSearch()"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
@@ -1054,7 +1057,7 @@
                             </div>
                             <h1 class="shop-title" id="heroShopName">QuickIDPrint केंद्र</h1>
                             <p class="welcome-msg">
-                                नमस्कार, <strong id="heroWelcomeName">ऑपरेटर</strong>! QuickIDPrint स्मार्ट डॅशबोर्डवर तुमचे हार्दिक स्वागत आहे. डाव्या बाजूच्या सेवा विभागावर (आयडी कार्ड्स, घोषणापत्रे, वैधता, गॅझेट, लग्न पत्रिका, टूल्स) क्लिक करून त्वरित काम सुरू करा.
+                                नमस्कार, <strong id="heroWelcomeName">ऑपरेटर</strong>! QuickIDPrint स्मार्ट डॅशबोर्डवर तुमचे हार्दिक स्वागत आहे. डाव्या बाजूच्या सेवा विभागावर (आयडी कार्ड्स, घोषणापत्रे, वैधता, गॅझेट, लग्न पत्रिका, बायोडाटा, टूल्स) क्लिक करून त्वरित काम सुरू करा.
                             </p>
                             <div class="hero-date-chip">
                                 <i class="far fa-calendar-check"></i>
@@ -1330,7 +1333,7 @@
                         </div>
                     </div>
 
-                    <!-- 🟢 Category 5: Wedding Cards (8: 3 Buddhist + 3 Hindu + 2 Muslim) -->
+                    <!-- Category 5: Wedding Cards (8: 3 Buddhist + 3 Hindu + 2 Muslim) -->
                     <div class="service-category-block" data-category="wedding">
                         <div class="services-grid">
                             <!-- Buddhist (3) -->
@@ -1381,7 +1384,28 @@
                         </div>
                     </div>
 
-                    <!-- Category 6: Quick & Pro Tools (4) -->
+                    <!-- 🟢 Category 6: Marriage Biodata (3 Formats) -->
+                    <div class="service-category-block" data-category="biodata">
+                        <div class="services-grid">
+                            <div class="service-card" data-keywords="marriage biodata lagna बायोडाटा लग्न बायोडाटा परिचयपत्र format 1 marathi english a4 pdf png" onclick="handleServiceRedirect('लग्न बायोडाटा (फॉरमॅट १)', 'biodata_format1.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-red"><i class="fas fa-id-card-clip"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>लग्न बायोडाटा (फॉरमॅट १)</h3><div class="service-sub">क्लासिक A4 बॉर्डर, ऑप्शनल फोटो, मराठी/English (PNG &amp; PDF)</div>
+                                <div class="card-action-footer"><span>बायोडाटा बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                            <div class="service-card" data-keywords="marriage biodata lagna बायोडाटा लग्न बायोडाटा परिचयपत्र format 2 marathi english a4 pdf png" onclick="handleServiceRedirect('लग्न बायोडाटा (फॉरमॅट २)', 'biodata_format2.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-purple"><i class="fas fa-user-tie"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>लग्न बायोडाटा (फॉरमॅट २)</h3><div class="service-sub">मॉडर्न व आकर्षक विवाह परिचयपत्र (A4 Print, PNG &amp; PDF)</div>
+                                <div class="card-action-footer"><span>बायोडाटा बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                            <div class="service-card" data-keywords="marriage biodata lagna बायोडाटा लग्न बायोडाटा परिचयपत्र format 3 marathi english a4 pdf png" onclick="handleServiceRedirect('लग्न बायोडाटा (फॉरमॅट ३)', 'biodata_format3.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-amber"><i class="fas fa-gem"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>लग्न बायोडाटा (फॉरमॅट ३)</h3><div class="service-sub">प्रीमियम शाही डिझाइन विवाह बायोडाटा (A4 Print, PNG &amp; PDF)</div>
+                                <div class="card-action-footer"><span>बायोडाटा बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 7: Quick & Pro Tools (4) -->
                     <div class="service-category-block" data-category="tools">
                         <div class="services-grid">
                             <div class="service-card" data-keywords="whatsapp print crop scanner doc व्हॉट्सॲप डॉक्युमेंट" onclick="handleServiceRedirect('WhatsApp डॉक्युमेंट प्रिंट', 'whatsapp_print.html')">
@@ -1461,6 +1485,11 @@
                 title: "लग्न पत्रिका मेकर (Wedding Cards)",
                 subtitle: "एकूण ८ लग्नपत्रिका फॉरमॅट्स उपलब्ध आहेत (३ बौद्ध + ३ हिंदू + २ मुस्लीम)",
                 icon: "fas fa-heart"
+            },
+            biodata: {
+                title: "लग्न बायोडाटा मेकर (Marriage Biodata)",
+                subtitle: "एकूण ३ आकर्षक बायोडाटा फॉरमॅट्स उपलब्ध आहेत (A4 Print, PNG व PDF)",
+                icon: "fas fa-id-card-clip"
             },
             tools: {
                 title: "क्विक व प्रो टूल्स (Utility Tools)",
@@ -1729,7 +1758,7 @@
             syncFreshUserStatus(user);
             fetchUserStats(false);
 
-            // शेवटी उघडलेला विभाग (उदा. लग्न पत्रिका) पुन्हा उघडा
+            // शेवटी उघडलेला विभाग (उदा. लग्न बायोडाटा / लग्न पत्रिका) पुन्हा उघडा
             const savedView = sessionStorage.getItem('quickid_active_view');
             if (savedView && savedView !== 'home' && categoryMeta[savedView]) {
                 switchView(savedView);
