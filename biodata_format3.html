@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ================= STRONG SEO META TAGS ================= -->
+    <title>Modern Two-Column लग्न बायोडाटा मेकर (फॉरमॅट ३) – A4 Print, PNG व PDF | QuickIDPrint</title>
+    <meta name="description" content="आधुनिक Two-Column डिझाइनमध्ये मराठी व इंग्लिश लग्न बायोडाटा (Marriage Biodata) ऑनलाइन तयार करा. ऑप्शनल फोटो, कस्टम रंग, देवतेचे नाव व बॅकग्राउंडसह A4 Print, PNG आणि PDF डाउनलोड करा." />
+    <meta name="keywords" content="modern marriage biodata maker, two column biodata marathi english, lagna biodata format 3, stylish biodata pdf png a4, विवाह परिचयपत्र मराठी, quickidprint" />
+    <meta name="author" content="QuickIDPrint" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://quickidprint.netlify.app/biodata_format3.html" />
+    <meta name="theme-color" content="#1e293b" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://quickidprint.netlify.app/biodata_format3.html" />
+    <meta property="og:title" content="Modern Two-Column Marriage Biodata Maker (फॉरमॅट ३) | QuickIDPrint" />
+    <meta property="og:description" content="आकर्षक Two-Column लेआउटसह मराठी आणि इंग्लिश लग्न बायोडाटा तयार करून A4 PNG / PDF डाउनलोड करा." />
+    <meta property="og:site_name" content="QuickIDPrint" />
+    <meta property="og:locale" content="mr_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Modern Two-Column लग्न बायोडाटा मेकर | QuickIDPrint" />
+    <meta name="twitter:description" content="आधुनिक Two-Column A4 लग्न बायोडाटा – Print, PNG आणि PDF डाउनलोड." />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "QuickIDPrint - Modern Two-Column Marriage Biodata Maker (Format 3)",
+      "operatingSystem": "Web",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://quickidprint.netlify.app/biodata_format3.html",
+      "description": "मराठी व इंग्लिशमध्ये Modern Two-Column डिझाइनचा A4 लग्न बायोडाटा तयार करून Print, PNG आणि PDF डाउनलोड करण्याचे ऑनलाइन साधन.",
+      "inLanguage": ["mr", "en"],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Portal Config -->
+    <script src="config.js"></script>
+
+    <!-- High-Quality Direct PDF & PNG Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Server-delivered Biodata CSS will be injected here -->
+    <style id="serverBiodataCss"></style>
+
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #d4af37;
+            --bg: #e2e8f0;
+            --panel-bg: #ffffff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Mukta', 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* ================= LEFT SIDEBAR (EDITOR UI ONLY) ================= */
+        .sidebar {
+            width: 415px;
+            min-width: 340px;
+            height: 100vh;
+            background: var(--panel-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+            z-index: 10;
+        }
+
+        .portal-mini-bar {
+            padding: 7px 14px;
+            background: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12.5px;
+        }
+        .portal-back-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.12);
+            padding: 3px 9px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+        .portal-back-link:hover { background: rgba(255,255,255,0.22); }
+        .days-badge {
+            background: #065f46;
+            color: #ecfdf5;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .days-badge.warn { background: #b45309; color: #fffbeb; }
+
+        .sidebar-header {
+            padding: 12px 16px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sidebar-header h1 { font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .badge-ready { background: var(--accent); color: #0f172a; font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 800; }
+
+        .sidebar-body { flex: 1; overflow-y: auto; padding: 14px 16px 24px; }
+        .sidebar-footer { padding: 11px 14px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; gap: 7px; }
+
+        .section-label {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 14px 0 8px;
+            padding-bottom: 3px;
+            border-bottom: 1.5px solid #e2e8f0;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .section-label:first-child { margin-top: 0; }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 8px; }
+        .form-group label { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; color: #334155; display: flex; justify-content: space-between; }
+        .form-group input[type="text"],
+        .form-group textarea,
+        .form-group select {
+            padding: 7px 9px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-family: inherit;
+            outline: none;
+            width: 100%;
+        }
+        .form-group textarea { resize: vertical; min-height: 46px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+        .form-group input[type="file"] { font-size: 12px; background: #f8fafc; padding: 6px; border: 1px dashed #94a3b8; border-radius: 6px; cursor: pointer; }
+
+        .deity-adjust-box { background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+
+        .photo-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            padding: 7px 10px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+        }
+        .photo-toggle-row label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: #9a3412; cursor: pointer; margin: 0; }
+        .photo-toggle-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+
+        .sibling-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; margin-bottom: 8px; }
+        .sibling-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 800; }
+        .btn-remove-sib { background: #fee2e2; color: #b91c1c; border: none; border-radius: 4px; padding: 2px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-add-sib { background: #eff6ff; color: #1d4ed8; border: 1px dashed #60a5fa; border-radius: 6px; padding: 6px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; width: 100%; margin-bottom: 10px; font-family: inherit; }
+        .btn-add-custom { background: #f0fdf4; color: #15803d; border: 1px dashed #4ade80; border-radius: 6px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; width: 100%; margin: 4px 0 8px; font-family: inherit; }
+        .custom-field-row { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 6px; align-items: center; margin-bottom: 6px; }
+        .custom-field-row input { padding: 6px 8px; border: 1.5px solid #cbd5e1; border-radius: 6px; font-size: 12.5px; font-family: inherit; width: 100%; }
+
+        .theme-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+        .swatch { padding: 5px 10px; border-radius: 16px; border: none; color: #fff; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+
+        .photo-adjust-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+        .bg-adjust-box { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+        .range-row { margin-bottom: 6px; }
+        .range-row label { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; }
+        .range-row input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+        .btn-mini { padding: 4px 10px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 5px; background: #fff; cursor: pointer; font-family: inherit; }
+        .btn-mini.danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+        .options-list { display: flex; flex-direction: column; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; }
+        .check-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+        .check-item input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--primary); }
+
+        .btn {
+            flex: 1;
+            padding: 10px 6px;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: #fff;
+            transition: 0.2s;
+        }
+        .btn:hover { filter: brightness(1.06); }
+        .btn:disabled { opacity: 0.7; cursor: wait; }
+        .btn-print { background: #0284c7; }
+        .btn-png { background: #ea580c; }
+        .btn-pdf { background: #16a34a; }
+
+        /* ================= RIGHT PREVIEW AREA ================= */
+        .preview-area {
+            flex: 1;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #cbd5e1;
+        }
+
+        .preview-toolbar {
+            background: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+        .preview-toolbar button { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 9px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+        .sync-dot { font-size: 11.5px; color: #16a34a; display: inline-flex; align-items: center; gap: 4px; }
+        .sync-dot.loading { color: #d97706; }
+
+        #preview-scale-wrapper { transform-origin: top center; transition: transform 0.15s ease; }
+
+        .a4-page {
+            width: 210mm;
+            height: 297mm;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .loading-box { margin: auto; text-align: center; color: #475569; font-size: 16px; font-weight: 700; padding: 40px 20px; }
+
+        @media (max-width: 860px) {
+            body { flex-direction: column; height: auto; overflow-y: auto; }
+            .sidebar { width: 100%; min-width: 0; height: auto; }
+            .sidebar-body { overflow-y: visible; }
+            .preview-area { height: auto; min-height: 520px; }
+        }
+
+        @page { size: A4 portrait; margin: 0; }
+        @media print {
+            body { display: block !important; height: auto !important; overflow: visible !important; background: #fff !important; padding: 0 !important; }
+            .sidebar, .preview-toolbar { display: none !important; }
+            .preview-area { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; background: #fff !important; }
+            #preview-scale-wrapper { transform: none !important; }
+            .a4-page { box-shadow: none !important; margin: 0 !important; width: 210mm !important; height: 296mm !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= LEFT SIDEBAR MENU ================= -->
+<aside class="sidebar">
+    <div class="portal-mini-bar">
+        <a href="homepage.html" class="portal-back-link"><i class="fas fa-arrow-left"></i> डॅशबोर्ड</a>
+        <span class="days-badge" id="navDaysBadge"><i class="fas fa-shield-check"></i> तपासत आहे...</span>
+    </div>
+
+    <div class="sidebar-header">
+        <h1><i class="fas fa-gem"></i> Modern Biodata</h1>
+        <span class="badge-ready">Format 3</span>
+    </div>
+
+    <div class="sidebar-body">
+        <div class="section-label">1. Language & Color Theme</div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label>Language (भाषा)</label>
+                <select id="bioLang" onchange="scheduleRender(0)">
+                    <option value="mr">मराठी</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Custom Color</label>
+                <input type="color" id="themeColor" value="#1e293b" onchange="applyThemeColor()" style="height:34px; cursor:pointer; border:none;">
+            </div>
+        </div>
+        <div class="theme-row" style="margin-bottom:6px;">
+            <button type="button" class="swatch" style="background:#1e293b;" onclick="setTheme('#1e293b')">Charcoal</button>
+            <button type="button" class="swatch" style="background:#7f1d1d;" onclick="setTheme('#7f1d1d')">Royal Maroon</button>
+            <button type="button" class="swatch" style="background:#1e3a8a;" onclick="setTheme('#1e3a8a')">Navy Blue</button>
+            <button type="button" class="swatch" style="background:#064e3b;" onclick="setTheme('#064e3b')">Emerald</button>
+            <button type="button" class="swatch" style="background:#4c1d95;" onclick="setTheme('#4c1d95')">Plum</button>
+        </div>
+
+        <div class="section-label">2. Header & Photo (Optional)</div>
+        <div class="form-group">
+            <label>Heading / देवतेचे नाव</label>
+            <input type="text" id="deityText" value="|| श्री गणेशाय नमः ||" oninput="scheduleRender()">
+        </div>
+        <div class="deity-adjust-box">
+            <div class="form-grid-2" style="align-items:center;">
+                <div class="range-row" style="margin-bottom:0;">
+                    <label>Size: <span id="deitySizeLbl">14px</span></label>
+                    <input type="range" id="deitySize" min="10" max="32" value="14" oninput="updateDeityStyle()">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Color (रंग)</label>
+                    <input type="color" id="deityColor" value="#d4af37" oninput="updateDeityStyle()" style="height:30px; width:100%; cursor:pointer; border:none; border-radius:4px;">
+                </div>
+            </div>
+        </div>
+
+        <div class="photo-toggle-row">
+            <label for="optPhotoTop">
+                <input type="checkbox" id="optPhotoTop" checked onchange="syncPhotoToggle(this.checked)">
+                प्रोफाईल फोटो दाखवा (Optional)
+            </label>
+            <button type="button" class="btn-mini danger" onclick="removePhoto()" id="btnRemovePhoto" style="display:none;">
+                <i class="fas fa-trash"></i> Remove
+            </button>
+        </div>
+
+        <div id="photoControlsWrap">
+            <div class="form-group">
+                <label>Upload Candidate Photo</label>
+                <input type="file" id="photoFileInput" accept="image/*" onchange="handlePhotoUpload(event)">
+            </div>
+            <div class="photo-adjust-box">
+                <div class="form-group" style="margin-bottom:6px;">
+                    <label>Photo Mode (प्रकार)</label>
+                    <select id="pMode" onchange="updatePhotoStyle(); scheduleRender(0);">
+                        <option value="passport">Passport Size (48 × 58 mm)</option>
+                        <option value="standing">Standing / Full Photo (52 × 78 mm)</option>
+                    </select>
+                </div>
+                <div class="range-row">
+                    <label>Photo Zoom: <span id="pZoomLbl">100%</span></label>
+                    <input type="range" id="pZoom" min="60" max="250" value="100" oninput="updatePhotoStyle()">
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Fit</label>
+                        <select id="pFit" onchange="updatePhotoStyle()">
+                            <option value="cover">Cover</option>
+                            <option value="contain">Contain</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Shape</label>
+                        <select id="pRadius" onchange="updatePhotoStyle()">
+                            <option value="10px">Rounded</option>
+                            <option value="0px">Square</option>
+                            <option value="50%">Circle</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="font-size:11px; color:#7c2d12; margin-top:4px;">
+                    <i class="fas fa-hand-pointer"></i> Preview मध्ये फोटो थेट <b>Drag</b> करून सेट करा.
+                </div>
+            </div>
+        </div>
+
+        <div class="section-label">Right Panel Background (पर्यायी)</div>
+        <div class="form-group">
+            <input type="file" id="bgFileInput" accept="image/*" onchange="handleBgUpload(event)">
+        </div>
+        <div class="bg-adjust-box">
+            <div class="range-row">
+                <label>Opacity: <span id="bgOpacityLbl">15%</span></label>
+                <input type="range" id="bgOpacity" min="0" max="100" value="15" oninput="updateBgStyle()">
+            </div>
+            <div class="range-row">
+                <label>Zoom: <span id="bgZoomLbl">100%</span></label>
+                <input type="range" id="bgZoom" min="50" max="250" value="100" oninput="updateBgStyle()">
+            </div>
+            <div class="form-grid-2">
+                <div class="range-row">
+                    <label>Move X: <span id="bgXLbl">0px</span></label>
+                    <input type="range" id="bgX" min="-150" max="150" value="0" oninput="updateBgStyle()">
+                </div>
+                <div class="range-row">
+                    <label>Move Y: <span id="bgYLbl">0px</span></label>
+                    <input type="range" id="bgY" min="-150" max="150" value="0" oninput="updateBgStyle()">
+                </div>
+            </div>
+            <div style="display:flex; gap:6px; justify-content:space-between; margin-top:4px;">
+                <select id="bgFit" onchange="updateBgStyle()" style="padding:4px 6px; font-size:12px; border-radius:5px; border:1px solid #cbd5e1;">
+                    <option value="cover">Cover</option>
+                    <option value="contain">Contain</option>
+                </select>
+                <div style="display:flex; gap:5px;">
+                    <button type="button" class="btn-mini" onclick="resetBg()">Reset</button>
+                    <button type="button" class="btn-mini danger" onclick="removeBg()">Remove</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-label">3. Personal Details (वैयक्तिक माहिती)</div>
+        <div class="form-group">
+            <label>Full Name (संपूर्ण नाव)</label>
+            <input type="text" id="fullName" value="चि. रोहन राजेश पाटील" oninput="scheduleRender()">
+        </div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label>Date of Birth (जन्मतारीख)</label>
+                <input type="text" id="dob" value="१५/०८/१९९९" oninput="scheduleRender()">
+            </div>
+            <div class="form-group">
+                <label>Birth Time (जन्मवेळ)</label>
+                <input type="text" id="birthTime" value="सकाळी ०८:३० वा." oninput="scheduleRender()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Birth Place (जन्मस्थळ)</label>
+            <input type="text" id="birthPlace" value="नांदेड" oninput="scheduleRender()">
+        </div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label>Height (उंची)</label>
+                <input type="text" id="height" value="५ फूट ९ इंच" oninput="scheduleRender()">
+            </div>
+            <div class="form-group">
+                <label>Blood Group (रक्तगट)</label>
+                <input type="text" id="bloodGroup" value="O+" oninput="scheduleRender()">
+            </div>
+        </div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label>Complexion (वर्ण)</label>
+                <input type="text" id="complexion" value="गोरा" oninput="scheduleRender()">
+            </div>
+            <div class="form-group">
+                <label>Rashi / Nakshatra (रास)</label>
+                <input type="text" id="rashi" value="मेष / अश्विनी" oninput="scheduleRender()">
+            </div>
+        </div>
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label>Caste / Sub-Caste (जात)</label>
+                <input type="text" id="caste" value="मराठा" oninput="scheduleRender()">
+            </div>
+            <div class="form-group">
+                <label>Gotra / Devak (गोत्र/देवक)</label>
+                <input type="text" id="gotra" value="कश्यप" oninput="scheduleRender()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Education (शिक्षण)</label>
+            <input type="text" id="education" value="B.E. (Computer Engineering)" oninput="scheduleRender()">
+        </div>
+        <div class="form-group">
+            <label>Occupation & Income (नोकरी/व्यवसाय व उत्पन्न)</label>
+            <input type="text" id="occupation" value="Software Engineer (TCS, Pune) — वार्षिक १२ लाख" oninput="scheduleRender()">
+        </div>
+        <div id="customPersonalContainer"></div>
+        <button type="button" class="btn-add-custom" onclick="addCustomField('personal')"><i class="fas fa-plus"></i> वैयक्तिक माहितीमध्ये नवीन रकाना जोडा</button>
+
+        <div class="section-label">4. Family Details (कौटुंबिक माहिती)</div>
+        <div class="form-group">
+            <label>Father's Name (वडिलांचे नाव)</label>
+            <input type="text" id="fatherName" value="श्री. राजेश शंकरराव पाटील" oninput="scheduleRender()">
+        </div>
+        <div class="form-group">
+            <label>Father's Occupation (वडिलांचा व्यवसाय)</label>
+            <input type="text" id="fatherOcc" value="शेती व व्यवसाय" oninput="scheduleRender()">
+        </div>
+        <div class="form-group">
+            <label>Mother's Name (आईचे नाव)</label>
+            <input type="text" id="motherName" value="सौ. सुनीता राजेश पाटील (गृहिणी)" oninput="scheduleRender()">
+        </div>
+
+        <div class="section-label">भाऊ (Brothers)</div>
+        <div id="brothersContainer"></div>
+        <button type="button" class="btn-add-sib" onclick="addBrother()"><i class="fas fa-plus"></i> आणखी भाऊ जोडा</button>
+
+        <div class="section-label">बहीण (Sisters)</div>
+        <div id="sistersContainer"></div>
+        <button type="button" class="btn-add-sib" onclick="addSister()"><i class="fas fa-plus"></i> आणखी बहीण जोडा</button>
+
+        <div class="form-group">
+            <label>Mama's Name (मामाचे नाव व गाव)</label>
+            <input type="text" id="mamaName" value="श्री. विजयराव देशमुख, रा. परभणी" oninput="scheduleRender()">
+        </div>
+        <div class="form-group">
+            <label>Relative Surnames (नातेवाईक आडनावे)</label>
+            <input type="text" id="relatives" value="देशमुख, जाधव, शिंदे, कदम" oninput="scheduleRender()">
+        </div>
+        <div id="customFamilyContainer"></div>
+        <button type="button" class="btn-add-custom" onclick="addCustomField('family')"><i class="fas fa-plus"></i> कौटुंबिक माहितीमध्ये नवीन रकाना जोडा</button>
+
+        <div class="section-label">5. Contact Details (संपर्क पत्ता)</div>
+        <div class="form-group">
+            <label>Full Address (संपूर्ण पत्ता)</label>
+            <textarea id="address" oninput="scheduleRender()">मेन रोड, हदगाव, जि. नांदेड - ४३१७१२</textarea>
+        </div>
+        <div class="form-group">
+            <label>Mobile Number (मोबाईल नंबर)</label>
+            <input type="text" id="mobile" value="9876543210 / 9123456780" oninput="scheduleRender()">
+        </div>
+        <div id="customContactContainer"></div>
+        <button type="button" class="btn-add-custom" onclick="addCustomField('contact')"><i class="fas fa-plus"></i> संपर्क पत्ता मध्ये नवीन रकाना जोडा</button>
+
+        <div class="section-label">6. Optional Settings</div>
+        <div class="options-list">
+            <label class="check-item"><input type="checkbox" id="optPhoto" checked onchange="syncPhotoToggle(this.checked)"> प्रोफाईल फोटो दाखवा (Optional)</label>
+            <label class="check-item"><input type="checkbox" id="optDeity" checked onchange="scheduleRender(0)"> देवतेचे नाव दाखवा (|| श्री गणेशाय नमः ||)</label>
+            <label class="check-item"><input type="checkbox" id="optKundali" checked onchange="scheduleRender(0)"> रास / गोत्र माहिती दाखवा</label>
+            <label class="check-item"><input type="checkbox" id="optMama" checked onchange="scheduleRender(0)"> मामाचे नाव व नातेवाईक दाखवा</label>
+        </div>
+    </div>
+
+    <div class="sidebar-footer">
+        <button type="button" class="btn btn-print" onclick="printBiodata()"><i class="fas fa-print"></i> Print A4</button>
+        <button type="button" class="btn btn-png" id="btnPng" onclick="downloadPNG()"><i class="fas fa-image"></i> PNG</button>
+        <button type="button" class="btn btn-pdf" id="btnPdf" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+    </div>
+</aside>
+
+<!-- ================= RIGHT LIVE PREVIEW AREA ================= -->
+<main class="preview-area">
+    <div class="preview-toolbar">
+        <span><i class="fas fa-eye" style="color:var(--primary);"></i> A4 Live Preview (210 × 297 mm)</span>
+        <span class="sync-dot" id="syncStatus"><i class="fas fa-circle-check"></i> Ready</span>
+        <button type="button" onclick="changePreviewZoom(-0.1)">-</button>
+        <span id="previewZoomLabel">75%</span>
+        <button type="button" onclick="changePreviewZoom(0.1)">+</button>
+        <button type="button" onclick="fitPreviewToScreen()">Fit</button>
+    </div>
+
+    <div id="preview-scale-wrapper">
+        <div class="a4-page" id="biodata-page">
+            <div class="mod-left" id="mod-left-col"></div>
+            <div class="mod-right" id="mod-right-col">
+                <div id="bio-bg-layer"></div>
+                <div id="bio-fit-container">
+                    <div class="loading-box"><i class="fas fa-spinner fa-spin"></i> बायोडाटा लोड होत आहे...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    const PORTAL_BACKEND_URL = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+        ? BACKEND_URL
+        : 'https://quickidprint-backend.onrender.com';
+
+    let currentUser = null;
+    let photoData = '';
+    let photoPos = { x: 0, y: 0 };
+    let bgData = '';
+    let dragState = { active: false, startX: 0, startY: 0, origX: 0, origY: 0 };
+    let previewScale = 0.75;
+    let renderTimer = null;
+    let cssLoaded = false;
+
+    let brothers = [
+        { name: 'कु. आकाश राजेश पाटील', status: 'अविवाहित', info: 'शिक्षण सुरू' }
+    ];
+    let sisters = [
+        { name: 'सौ. पूजा अमर देशमुख', status: 'विवाहित', husband: 'श्री. अमर देशमुख', address: 'रा. पुणे' }
+    ];
+    let customFields = { personal: [], family: [], contact: [] };
+
+    /* ================= DD/MM/YYYY SAFE AUTH GUARD ================= */
+    function calcRemainingDays(expireDateStr, fallbackDays) {
+        if (expireDateStr && typeof expireDateStr === 'string') {
+            let expDate = null;
+            const clean = expireDateStr.trim();
+            if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(clean)) {
+                const [d, m, y] = clean.split('/').map(Number);
+                expDate = new Date(y, m - 1, d);
+            } else if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
+                const [y, m, d] = clean.slice(0, 10).split('-').map(Number);
+                expDate = new Date(y, m - 1, d);
+            } else {
+                const parsed = new Date(clean);
+                if (!isNaN(parsed.getTime())) expDate = parsed;
+            }
+            if (expDate && !isNaN(expDate.getTime())) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                expDate.setHours(0, 0, 0, 0);
+                return Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+            }
+        }
+        return typeof fallbackDays === 'number' ? fallbackDays : 0;
+    }
+
+    function initAuth() {
+        const uStr = localStorage.getItem('quickid_user');
+        if (!uStr) {
+            alert('कृपया प्रथम लॉगिन करा!');
+            window.location.replace('login.html');
+            return false;
+        }
+        try { currentUser = JSON.parse(uStr); }
+        catch (e) { localStorage.removeItem('quickid_user'); window.location.replace('login.html'); return false; }
+
+        const isAdmin = currentUser.role === 'admin' || currentUser.mobile === '9999999999';
+        const daysLeft = isAdmin ? 9999 : calcRemainingDays(currentUser.expireDate, currentUser.remainingDays);
+        if (!isAdmin && daysLeft <= 0) {
+            alert('ही सेवा वापरण्यासाठी तुमचा प्लॅन ॲक्टिव्ह असणे आवश्यक आहे. कृपया रिचार्ज करा!');
+            window.location.replace('recharge.html');
+            return false;
+        }
+        const badge = document.getElementById('navDaysBadge');
+        if (isAdmin) badge.innerHTML = '<i class="fas fa-crown"></i> ॲडमिन';
+        else {
+            badge.innerHTML = `<i class="fas fa-calendar-check"></i> ${daysLeft} दिवस`;
+            if (daysLeft <= 3) badge.classList.add('warn');
+        }
+        return true;
+    }
+
+    /* ================= SILENT SERVICE LOGGING ================= */
+    function logServiceSilently(actionLabel) {
+        if (!currentUser || !currentUser.mobile) return;
+        try {
+            const fd = new FormData();
+            fd.append('mobile', currentUser.mobile);
+            fd.append('serviceCategory', 'Marriage Biodata');
+            fd.append('serviceDetails', `बायोडाटा फॉरमॅट ३ (Modern) - ${actionLabel}`);
+            fetch(`${PORTAL_BACKEND_URL}/api/log-service`, { method: 'POST', body: fd }).catch(() => {});
+        } catch (e) {}
+    }
+
+    function escapeAttr(str) {
+        return (str || '').toString().replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function updateDeityStyle() {
+        const size = document.getElementById('deitySize').value;
+        const color = document.getElementById('deityColor').value;
+        document.getElementById('deitySizeLbl').innerText = `${size}px`;
+        const el = document.querySelector('.mod-deity');
+        if (el) { el.style.fontSize = `${size}px`; el.style.color = color; }
+    }
+
+    function renderCustomFieldsInputs(section) {
+        const cid = section === 'personal' ? 'customPersonalContainer'
+            : section === 'family' ? 'customFamilyContainer' : 'customContactContainer';
+        document.getElementById(cid).innerHTML = customFields[section].map((cf, i) => `
+            <div class="custom-field-row">
+                <input type="text" placeholder="रकान्याचे नाव" value="${escapeAttr(cf.label)}" oninput="customFields['${section}'][${i}].label=this.value; scheduleRender();">
+                <input type="text" placeholder="माहिती" value="${escapeAttr(cf.value)}" oninput="customFields['${section}'][${i}].value=this.value; scheduleRender();">
+                <button type="button" class="btn-remove-sib" onclick="removeCustomField('${section}', ${i})"><i class="fas fa-times"></i></button>
+            </div>
+        `).join('');
+    }
+    function addCustomField(section) { customFields[section].push({ label: '', value: '' }); renderCustomFieldsInputs(section); }
+    function removeCustomField(section, i) { customFields[section].splice(i, 1); renderCustomFieldsInputs(section); scheduleRender(0); }
+
+    function renderSiblingsInputs() {
+        document.getElementById('brothersContainer').innerHTML = brothers.map((b, i) => `
+            <div class="sibling-box">
+                <div class="sibling-header">
+                    <span>भाऊ #${i + 1}</span>
+                    <button type="button" class="btn-remove-sib" onclick="removeBrother(${i})"><i class="fas fa-trash"></i> काढा</button>
+                </div>
+                <div class="form-group" style="margin-bottom:5px;">
+                    <input type="text" placeholder="भावाचे नाव" value="${escapeAttr(b.name)}" oninput="brothers[${i}].name=this.value; scheduleRender();">
+                </div>
+                <div class="form-grid-2">
+                    <select onchange="brothers[${i}].status=this.value; scheduleRender(0);">
+                        <option value="अविवाहित" ${b.status === 'अविवाहित' ? 'selected' : ''}>अविवाहित</option>
+                        <option value="विवाहित" ${b.status === 'विवाहित' ? 'selected' : ''}>विवाहित</option>
+                    </select>
+                    <input type="text" placeholder="शिक्षण / व्यवसाय" value="${escapeAttr(b.info)}" oninput="brothers[${i}].info=this.value; scheduleRender();">
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('sistersContainer').innerHTML = sisters.map((s, i) => `
+            <div class="sibling-box">
+                <div class="sibling-header">
+                    <span>बहीण #${i + 1}</span>
+                    <button type="button" class="btn-remove-sib" onclick="removeSister(${i})"><i class="fas fa-trash"></i> काढा</button>
+                </div>
+                <div class="form-grid-2" style="margin-bottom:5px;">
+                    <input type="text" placeholder="बहिणीचे नाव" value="${escapeAttr(s.name)}" oninput="sisters[${i}].name=this.value; scheduleRender();">
+                    <select onchange="sisters[${i}].status=this.value; renderSiblingsInputs(); scheduleRender(0);">
+                        <option value="अविवाहित" ${s.status === 'अविवाहित' ? 'selected' : ''}>अविवाहित</option>
+                        <option value="विवाहित" ${s.status === 'विवाहित' ? 'selected' : ''}>विवाहित</option>
+                    </select>
+                </div>
+                ${s.status === 'विवाहित' ? `
+                <div class="form-grid-2">
+                    <input type="text" placeholder="पतीचे नाव" value="${escapeAttr(s.husband || '')}" oninput="sisters[${i}].husband=this.value; scheduleRender();">
+                    <input type="text" placeholder="पत्ता / गाव" value="${escapeAttr(s.address || '')}" oninput="sisters[${i}].address=this.value; scheduleRender();">
+                </div>` : ''}
+            </div>
+        `).join('');
+    }
+    function addBrother() { brothers.push({ name: '', status: 'अविवाहित', info: '' }); renderSiblingsInputs(); scheduleRender(0); }
+    function removeBrother(i) { brothers.splice(i, 1); renderSiblingsInputs(); scheduleRender(0); }
+    function addSister() { sisters.push({ name: '', status: 'अविवाहित', husband: '', address: '' }); renderSiblingsInputs(); scheduleRender(0); }
+    function removeSister(i) { sisters.splice(i, 1); renderSiblingsInputs(); scheduleRender(0); }
+
+    function setTheme(color) { document.getElementById('themeColor').value = color; applyThemeColor(); }
+    function applyThemeColor() { document.documentElement.style.setProperty('--primary', document.getElementById('themeColor').value); }
+    function changePreviewZoom(delta) { previewScale = Math.min(1.2, Math.max(0.4, +(previewScale + delta).toFixed(2))); applyPreviewZoom(); }
+    function fitPreviewToScreen() {
+        const w = document.querySelector('.preview-area').clientWidth - 40;
+        previewScale = Math.min(0.95, Math.max(0.42, +(w / 794).toFixed(2)));
+        applyPreviewZoom();
+    }
+    function applyPreviewZoom() {
+        document.getElementById('preview-scale-wrapper').style.transform = `scale(${previewScale})`;
+        document.getElementById('previewZoomLabel').innerText = Math.round(previewScale * 100) + '%';
+    }
+
+    /* ================= CLIENT-SIDE PHOTO & BG (0% SERVER LOAD) ================= */
+    function syncPhotoToggle(isChecked) {
+        document.getElementById('optPhotoTop').checked = isChecked;
+        document.getElementById('optPhoto').checked = isChecked;
+        document.getElementById('photoControlsWrap').style.display = isChecked ? 'block' : 'none';
+        scheduleRender(0);
+    }
+
+    function handlePhotoUpload(e) {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+            photoData = ev.target.result;
+            photoPos = { x: 0, y: 0 };
+            document.getElementById('pZoom').value = 100;
+            document.getElementById('btnRemovePhoto').style.display = 'inline-block';
+            syncPhotoToggle(true);
+        };
+        r.readAsDataURL(f);
+    }
+
+    function removePhoto() {
+        photoData = '';
+        photoPos = { x: 0, y: 0 };
+        document.getElementById('photoFileInput').value = '';
+        document.getElementById('pZoom').value = 100;
+        document.getElementById('btnRemovePhoto').style.display = 'none';
+        applyLocalMediaToPreview();
+    }
+
+    function applyLocalMediaToPreview() {
+        const slot = document.getElementById('bioPhotoBox');
+        const mode = document.getElementById('pMode').value;
+        if (slot) {
+            slot.classList.toggle('standing', mode === 'standing');
+            if (photoData) {
+                slot.classList.add('has-img');
+                slot.classList.remove('empty-placeholder');
+                slot.innerHTML = `<img id="bioPhotoImg" src="${photoData}" alt="Profile Photo">`;
+                slot.onmousedown = startPhotoDrag;
+                slot.ontouchstart = startPhotoDrag;
+            } else {
+                slot.classList.remove('has-img');
+                slot.classList.add('empty-placeholder');
+                slot.innerHTML = `<div class="photo-placeholder"><i class="fas fa-user" style="font-size:28px; display:block; margin-bottom:6px;"></i>Upload Photo<br><span style="font-size:10px; font-weight:500;">(Optional)</span></div>`;
+                slot.onmousedown = null;
+                slot.ontouchstart = null;
+            }
+        }
+        updatePhotoStyle();
+        updateDeityStyle();
+
+        const bgLayer = document.getElementById('bio-bg-layer');
+        if (bgLayer) {
+            bgLayer.innerHTML = bgData ? `<img id="bio-bg-img" src="${bgData}" alt="BG">` : '';
+            updateBgStyle();
+        }
+        autoFitRight();
+    }
+
+    function updatePhotoStyle() {
+        const mode = document.getElementById('pMode').value;
+        const zoom = document.getElementById('pZoom').value;
+        const fit = document.getElementById('pFit').value;
+        const radius = document.getElementById('pRadius').value;
+        document.getElementById('pZoomLbl').innerText = `${zoom}%`;
+        const box = document.getElementById('bioPhotoBox');
+        const img = document.getElementById('bioPhotoImg');
+        if (box) { box.classList.toggle('standing', mode === 'standing'); box.style.borderRadius = radius; }
+        if (img) { img.style.objectFit = fit; img.style.transform = `translate(${photoPos.x}px, ${photoPos.y}px) scale(${zoom / 100})`; }
+    }
+    function startPhotoDrag(e) {
+        if (!photoData) return;
+        const pt = e.touches ? e.touches[0] : e;
+        dragState = { active: true, startX: pt.clientX, startY: pt.clientY, origX: photoPos.x, origY: photoPos.y };
+    }
+    window.addEventListener('mousemove', e => {
+        if (!dragState.active) return;
+        photoPos.x = Math.round(dragState.origX + (e.clientX - dragState.startX) / previewScale);
+        photoPos.y = Math.round(dragState.origY + (e.clientY - dragState.startY) / previewScale);
+        updatePhotoStyle();
+    });
+    window.addEventListener('mouseup', () => { dragState.active = false; });
+    window.addEventListener('touchmove', e => {
+        if (!dragState.active) return;
+        const pt = e.touches[0];
+        photoPos.x = Math.round(dragState.origX + (pt.clientX - dragState.startX) / previewScale);
+        photoPos.y = Math.round(dragState.origY + (pt.clientY - dragState.startY) / previewScale);
+        updatePhotoStyle();
+    }, { passive: true });
+    window.addEventListener('touchend', () => { dragState.active = false; });
+
+    function handleBgUpload(e) {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => { bgData = ev.target.result; applyLocalMediaToPreview(); };
+        r.readAsDataURL(f);
+    }
+    function updateBgStyle() {
+        const op = document.getElementById('bgOpacity').value;
+        const z = document.getElementById('bgZoom').value;
+        const x = document.getElementById('bgX').value;
+        const y = document.getElementById('bgY').value;
+        const fit = document.getElementById('bgFit').value;
+        document.getElementById('bgOpacityLbl').innerText = `${op}%`;
+        document.getElementById('bgZoomLbl').innerText = `${z}%`;
+        document.getElementById('bgXLbl').innerText = `${x}px`;
+        document.getElementById('bgYLbl').innerText = `${y}px`;
+        const img = document.getElementById('bio-bg-img');
+        if (img) { img.style.opacity = op / 100; img.style.objectFit = fit; img.style.transform = `translate(${x}px, ${y}px) scale(${z / 100})`; }
+    }
+    function resetBg() {
+        document.getElementById('bgOpacity').value = 15;
+        document.getElementById('bgZoom').value = 100;
+        document.getElementById('bgX').value = 0;
+        document.getElementById('bgY').value = 0;
+        document.getElementById('bgFit').value = 'cover';
+        updateBgStyle();
+    }
+    function removeBg() { bgData = ''; document.getElementById('bgFileInput').value = ''; applyLocalMediaToPreview(); }
+
+    function autoFitRight() {
+        const right = document.getElementById('mod-right-col');
+        const fitBox = document.getElementById('bio-fit-container');
+        if (!right || !fitBox) return;
+        fitBox.style.transform = 'scale(1)';
+        fitBox.style.width = '100%';
+        const availH = right.clientHeight - 90;
+        const contentH = fitBox.scrollHeight;
+        if (contentH > availH && availH > 0) {
+            const sc = Math.max(0.58, availH / contentH);
+            fitBox.style.transform = `scale(${sc})`;
+            fitBox.style.width = `${(100 / sc).toFixed(2)}%`;
+        }
+    }
+
+    /* ================= BACKEND SECURE RENDER (HIDDEN LOGIC) ================= */
+    function scheduleRender(delay = 300) {
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(fetchRenderedBiodata, delay);
+    }
+
+    function collectPayload() {
+        const val = id => (document.getElementById(id)?.value || '').trim();
+        return {
+            mobile: currentUser ? currentUser.mobile : '',
+            lang: val('bioLang') || 'mr',
+            deityText: val('deityText'),
+            fullName: val('fullName'),
+            dob: val('dob'),
+            birthTime: val('birthTime'),
+            birthPlace: val('birthPlace'),
+            height: val('height'),
+            bloodGroup: val('bloodGroup'),
+            complexion: val('complexion'),
+            rashi: val('rashi'),
+            caste: val('caste'),
+            gotra: val('gotra'),
+            education: val('education'),
+            occupation: val('occupation'),
+            fatherName: val('fatherName'),
+            fatherOcc: val('fatherOcc'),
+            motherName: val('motherName'),
+            brothers: brothers,
+            sisters: sisters,
+            mamaName: val('mamaName'),
+            relatives: val('relatives'),
+            address: val('address'),
+            mobileNumber: val('mobile'),
+            customFields: customFields,
+            optPhoto: document.getElementById('optPhoto').checked,
+            optDeity: document.getElementById('optDeity').checked,
+            optKundali: document.getElementById('optKundali').checked,
+            optMama: document.getElementById('optMama').checked,
+            pMode: val('pMode') || 'passport'
+        };
+    }
+
+    async function fetchRenderedBiodata() {
+        const syncEl = document.getElementById('syncStatus');
+        syncEl.classList.add('loading');
+        syncEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> अपडेट...';
+        try {
+            const res = await fetch(`${PORTAL_BACKEND_URL}/api/services/biodata/format-3`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(collectPayload())
+            });
+            const data = await res.json();
+            if (!res.ok || data.status !== 'success') {
+                document.getElementById('bio-fit-container').innerHTML =
+                    `<div class="loading-box" style="color:#b91c1c;"><i class="fas fa-triangle-exclamation"></i> ${data.error || 'बायोडाटा तयार करताना त्रुटी आली.'}</div>`;
+                syncEl.innerHTML = '<i class="fas fa-triangle-exclamation" style="color:#dc2626;"></i> त्रुटी';
+                return;
+            }
+            if (!cssLoaded && data.css) {
+                document.getElementById('serverBiodataCss').textContent = data.css;
+                cssLoaded = true;
+            }
+            document.getElementById('mod-left-col').innerHTML = data.leftHtml || '';
+            document.getElementById('bio-fit-container').innerHTML = data.rightHtml || '';
+            applyLocalMediaToPreview();
+            syncEl.classList.remove('loading');
+            syncEl.innerHTML = '<i class="fas fa-circle-check"></i> Ready';
+        } catch (err) {
+            console.error(err);
+            syncEl.innerHTML = '<i class="fas fa-wifi" style="color:#dc2626;"></i> नेटवर्क एरर';
+        }
+    }
+
+    /* ================= HIGH-QUALITY EXPORT (PRINT / PNG / PDF) ================= */
+    async function captureBiodataCanvas() {
+        const pageEl = document.getElementById('biodata-page');
+        const wrapper = document.getElementById('preview-scale-wrapper');
+        const oldTransform = wrapper.style.transform;
+        const oldShadow = pageEl.style.boxShadow;
+        try {
+            await document.fonts.ready;
+            pageEl.classList.add('exporting');
+            wrapper.style.transform = 'none';
+            pageEl.style.boxShadow = 'none';
+            return await html2canvas(pageEl, { scale: 3, useCORS: true, logging: false, backgroundColor: '#ffffff' });
+        } finally {
+            pageEl.classList.remove('exporting');
+            pageEl.style.boxShadow = oldShadow;
+            wrapper.style.transform = oldTransform;
+        }
+    }
+
+    function getFileBaseName() {
+        return (document.getElementById('fullName').value.trim() || 'Modern_Biodata').replace(/\s+/g, '_');
+    }
+
+    function printBiodata() {
+        logServiceSilently('A4 Print');
+        window.print();
+    }
+
+    async function downloadPNG() {
+        if (typeof html2canvas === 'undefined') { alert('PNG तयार करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.'); return; }
+        const btn = document.getElementById('btnPng');
+        const origText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> PNG...`;
+        try {
+            const canvas = await captureBiodataCanvas();
+            const link = document.createElement('a');
+            link.download = `Modern_Biodata_${getFileBaseName()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            logServiceSilently('A4 PNG डाउनलोड');
+        } catch (err) {
+            console.error(err);
+            alert('PNG तयार करताना अडचण आली.');
+        } finally {
+            btn.innerHTML = origText;
+            btn.disabled = false;
+        }
+    }
+
+    async function downloadPDF() {
+        if (typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') { alert('PDF तयार करण्यासाठी इंटरनेट कनेक्शन आवश्यक आहे.'); return; }
+        const btn = document.getElementById('btnPdf');
+        const origText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> PDF...`;
+        try {
+            const canvas = await captureBiodataCanvas();
+            const imgData = canvas.toDataURL('image/jpeg', 0.98);
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+            pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+            pdf.save(`Modern_Biodata_${getFileBaseName()}.pdf`);
+            logServiceSilently('A4 PDF डाउनलोड');
+        } catch (err) {
+            console.error(err);
+            window.print();
+        } finally {
+            btn.innerHTML = origText;
+            btn.disabled = false;
+        }
+    }
+
+    window.addEventListener('resize', fitPreviewToScreen);
+    window.addEventListener('DOMContentLoaded', () => {
+        if (!initAuth()) return;
+        renderSiblingsInputs();
+        fitPreviewToScreen();
+        fetchRenderedBiodata();
+    });
+</script>
+</body>
+</html>
