@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ================= STRONG SEO META TAGS ================= -->
+  <title>Resume Maker Pro (मराठी व English) – 4 Templates • A4 PDF & PNG | QuickIDPrint</title>
+  <meta name="description" content="नोकरी व फ्रेशर्ससाठी प्रोफेशनल A4 Resume / CV ऑनलाइन तयार करा. Basic Box Table, Modern Two-Column, Classic ATS व Executive असे ४ टेम्पलेट्स – फोटो कंट्रोल, PDF आणि PNG डाउनलोडसह." />
+  <meta name="keywords" content="resume maker india, ats resume builder free, marathi resume format pdf, fresher resume maker a4, cv maker online, education table resume format, रेझ्युमे मेकर, बायोडाटा नोकरीसाठी, quickidprint" />
+  <meta name="author" content="QuickIDPrint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://quickidprint.netlify.app/resume_maker.html" />
+  <meta name="theme-color" content="#1e3a8a" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quickidprint.netlify.app/resume_maker.html" />
+  <meta property="og:title" content="Resume Maker Pro – 4 Templates • A4 PDF & PNG | QuickIDPrint" />
+  <meta property="og:description" content="Basic Box, Modern, Classic ATS आणि Executive टेम्पलेट्समध्ये काही मिनिटांत आकर्षक A4 Resume तयार करून PDF / PNG डाउनलोड करा." />
+  <meta property="og:site_name" content="QuickIDPrint" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resume Maker Pro – A4 PDF & ATS Ready | QuickIDPrint" />
+  <meta name="twitter:description" content="४ प्रोफेशनल टेम्पलेट्समध्ये A4 Resume तयार करा आणि Print / PDF / PNG डाउनलोड करा." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuickIDPrint - Resume Maker Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "BusinessApplication",
+    "url": "https://quickidprint.netlify.app/resume_maker.html",
+    "description": "४ प्रोफेशनल टेम्पलेट्समध्ये (Basic Box, Modern, Classic ATS, Executive) A4 Resume तयार करून Print, PDF आणि PNG डाउनलोड करण्याचे ऑनलाइन साधन.",
+    "inLanguage": ["en", "mr"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Portal Config -->
+  <script src="config.js"></script>
+
+  <!-- High-Quality PNG & PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Server-delivered Resume CSS injected here -->
+  <style id="serverResumeCss"></style>
+
+  <style>
+    :root {
+      --resume-accent: #1e3a8a;
+      --resume-light: #eff6ff;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    .file-input-safe {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    #resume-sheet {
+      width: 595px;
+      min-height: 842px;
+      background-color: #ffffff;
+      color: #1f2937;
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #preview-scaler {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #preview-panel {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        width: 100vw !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      #preview-scaler { transform: none !important; margin: 0 auto !important; }
+      #resume-sheet {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Hidden Photo Input (stays 100% in browser) -->
+  <input type="file" id="photoUpload" accept="image/*" class="file-input-safe" />
+
+  <!-- Top Header Bar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="homepage.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg transition">
+          <i class="fas fa-arrow-left"></i> <span class="hidden sm:inline">डॅशबोर्ड</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-800 to-indigo-950 flex items-center justify-center text-white shadow-sm font-bold text-sm">
+          CV
+        </div>
+        <div class="hidden md:block">
+          <h1 class="text-base font-bold text-slate-800 leading-tight">Resume Maker Pro</h1>
+          <p class="text-[11px] text-slate-500">4 Templates • Photo Controls • A4 PDF &amp; PNG</p>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Switcher -->
+      <div class="flex lg:hidden bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button type="button" id="tab-editor-btn" onclick="switchMobileTab('editor')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-blue-900 shadow-sm">Edit</button>
+        <button type="button" id="tab-preview-btn" onclick="switchMobileTab('preview')" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600">Preview</button>
+      </div>
+
+      <!-- Action Buttons + Days Badge -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span id="navDaysBadge" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <i class="fas fa-shield-check"></i> तपासत आहे...
+        </span>
+        <span id="syncStatus" class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 px-1.5">
+          <i class="fas fa-circle-check"></i> Ready
+        </span>
+        <button type="button" onclick="resetDefaults()" class="hidden sm:inline-flex items-center px-2.5 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          Reset
+        </button>
+        <button type="button" onclick="printResume()" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl shadow-sm transition">
+          <i class="fas fa-print"></i> Print
+        </button>
+        <button type="button" id="btn-pdf" onclick="downloadPDF()" class="inline-flex items-center gap-1 px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm transition">
+          <i class="fas fa-file-pdf"></i> <span id="pdf-text">PDF</span>
+        </button>
+        <button type="button" id="btn-png" onclick="downloadPNG()" class="inline-flex items-center gap-1 px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-900 hover:bg-slate-900 rounded-xl shadow-md transition">
+          <i class="fas fa-image"></i> <span id="png-text">PNG</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto overflow-hidden">
+
+    <!-- LEFT PANEL: Clean & Compact Form -->
+    <aside id="editor-panel" class="no-print w-full lg:w-[450px] xl:w-[480px] bg-white border-r border-slate-200 lg:h-[calc(100vh-4rem)] overflow-y-auto custom-scroll p-4 sm:p-5 space-y-4">
+
+      <!-- 1. Template, Theme & Photo Controls -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-3">
+        <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-bold">1</span>
+          Template, Color &amp; Photo (Optional)
+        </h2>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" id="tpl-basic" onclick="setTemplate('basic')" class="py-1.5 px-1 text-[11px] font-bold rounded-xl border-2 transition">Basic (Box)</button>
+          <button type="button" id="tpl-modern" onclick="setTemplate('modern')" class="py-1.5 px-1 text-[11px] font-bold rounded-xl border-2 transition">Modern</button>
+          <button type="button" id="tpl-classic" onclick="setTemplate('classic')" class="py-1.5 px-1 text-[11px] font-bold rounded-xl border-2 transition">Classic ATS</button>
+          <button type="button" id="tpl-executive" onclick="setTemplate('executive')" class="py-1.5 px-1 text-[11px] font-bold rounded-xl border-2 transition">Executive</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-600">Color:</span>
+            <button type="button" onclick="setTheme('#1e3a8a','#eff6ff')" class="w-6 h-6 rounded-full border-2 border-slate-300" style="background:#1e3a8a;" title="Royal Navy"></button>
+            <button type="button" onclick="setTheme('#1f2937','#f3f4f6')" class="w-6 h-6 rounded-full border-2 border-slate-300" style="background:#1f2937;" title="Charcoal"></button>
+            <button type="button" onclick="setTheme('#0f766e','#f0fdfa')" class="w-6 h-6 rounded-full border-2 border-slate-300" style="background:#0f766e;" title="Teal"></button>
+            <button type="button" onclick="setTheme('#881337','#fff1f2')" class="w-6 h-6 rounded-full border-2 border-slate-300" style="background:#881337;" title="Maroon"></button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="triggerPhotoUpload()" class="px-2.5 py-1 text-[11px] font-bold text-blue-900 bg-blue-50 border border-blue-300 hover:bg-blue-100 rounded-lg">
+              + Upload Photo
+            </button>
+            <button type="button" id="removePhotoBtn" onclick="clearPhoto()" class="hidden px-2 py-1 text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg">✕</button>
+          </div>
+        </div>
+
+        <!-- Photo Adjust Controls (Auto-shown after Photo Upload — 100% browser side) -->
+        <div id="photo-controls-box" class="hidden bg-white p-3 rounded-xl border border-blue-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-blue-900">Photo Controls (Size, Shape &amp; Position)</span>
+            <button type="button" onclick="resetPhotoControls()" class="text-[10px] font-semibold text-blue-700 hover:underline">Reset</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 items-center">
+            <div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-600 mb-0.5">
+                <span>Size</span><span id="photoSizeLbl" class="font-bold text-blue-900">88px</span>
+              </div>
+              <input type="range" id="photoSize" min="56" max="124" value="88" oninput="updatePhotoSettings()" class="w-full accent-blue-900 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Shape</label>
+              <select id="photoShape" oninput="updatePhotoSettings()" class="w-full text-[11px] border border-slate-300 rounded-lg px-2 py-1 bg-white">
+                <option value="passport">Passport (Rect 35×45)</option>
+                <option value="square">Square Box</option>
+                <option value="rounded">Soft Rounded</option>
+                <option value="circle">Circle (Round)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-600 mb-0.5">
+                <span>Zoom</span><span id="photoZoomLbl" class="font-bold text-blue-900">100%</span>
+              </div>
+              <input type="range" id="photoZoom" min="100" max="220" value="100" oninput="updatePhotoSettings()" class="w-full accent-blue-900 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-600 mb-0.5">
+                <span>Left-Right</span><span id="photoXLbl" class="font-bold text-blue-900">50%</span>
+              </div>
+              <input type="range" id="photoX" min="0" max="100" value="50" oninput="updatePhotoSettings()" class="w-full accent-blue-900 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-600 mb-0.5">
+                <span>Up-Down</span><span id="photoYLbl" class="font-bold text-blue-900">50%</span>
+              </div>
+              <input type="range" id="photoY" min="0" max="100" value="50" oninput="updatePhotoSettings()" class="w-full accent-blue-900 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Personal Information -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-2.5">
+        <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-bold">2</span>
+          Personal Details
+        </h2>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="fullName" oninput="scheduleRender()" placeholder="Full Name *" class="col-span-2 text-sm font-semibold border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+          <input type="text" id="jobTitle" oninput="scheduleRender()" placeholder="Job Title / Role *" class="col-span-2 text-xs font-semibold border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+          <input type="text" id="phone" oninput="scheduleRender()" placeholder="Phone (+91 ...)" class="text-xs border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white" />
+          <input type="text" id="email" oninput="scheduleRender()" placeholder="Email Address" class="text-xs border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white" />
+          <input type="text" id="location" oninput="scheduleRender()" placeholder="City, State" class="text-xs border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white" />
+          <input type="text" id="linkedin" oninput="scheduleRender()" placeholder="LinkedIn / Portfolio" class="text-xs border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Career Objective / Profile Summary</label>
+          <textarea id="summary" rows="3" oninput="scheduleRender()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white leading-snug"></textarea>
+        </div>
+      </section>
+
+      <!-- 3. Education (Dynamic) -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-bold">3</span>
+            Education Details
+          </h2>
+          <button type="button" onclick="addEducation()" class="px-2.5 py-1 text-[11px] font-bold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg">+ Add</button>
+        </div>
+        <div id="edu-form-list" class="space-y-2"></div>
+      </section>
+
+      <!-- 4. Experience / Internships -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-bold">4</span>
+            Experience / Internship
+          </h2>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 cursor-pointer">
+              <input type="checkbox" id="showExp" checked onchange="scheduleRender(0)" class="accent-blue-900" />
+              <span>Show</span>
+            </label>
+            <button type="button" onclick="addExperience()" class="px-2.5 py-1 text-[11px] font-bold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg">+ Add</button>
+          </div>
+        </div>
+        <div id="exp-form-list" class="space-y-2"></div>
+      </section>
+
+      <!-- 5. Projects -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-bold">5</span>
+            Projects / Certifications
+          </h2>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 cursor-pointer">
+              <input type="checkbox" id="showProj" checked onchange="scheduleRender(0)" class="accent-blue-900" />
+              <span>Show</span>
+            </label>
+            <button type="button" onclick="addProject()" class="px-2.5 py-1 text-[11px] font-bold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg">+ Add</button>
+          </div>
+        </div>
+        <div id="proj-form-list" class="space-y-2"></div>
+      </section>
+
+      <!-- 6. Skills & Languages -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-2.5">
+        <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-900 flex items-center justify-center text-xs font-bold">6</span>
+          Skills &amp; Languages
+        </h2>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Skills (Comma separated)</label>
+          <textarea id="skills" rows="2" oninput="scheduleRender()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white"></textarea>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Languages Known</label>
+          <input type="text" id="languages" oninput="scheduleRender()" class="w-full text-xs border border-slate-300 rounded-xl px-3 py-1.5 bg-white" />
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT PANEL: Live A4 Resume Preview -->
+    <section id="preview-panel" class="hidden lg:flex flex-1 bg-slate-300/80 lg:h-[calc(100vh-4rem)] overflow-auto custom-scroll p-4 sm:p-8 flex-col items-center justify-start">
+      <div id="preview-scaler" class="my-auto">
+        <div id="resume-sheet" class="rounded-sm shadow-2xl flex items-center justify-center text-slate-500 text-sm font-semibold">
+          <span><i class="fas fa-spinner fa-spin mr-1"></i> Resume लोड होत आहे...</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const PORTAL_BACKEND_URL = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+      ? BACKEND_URL
+      : 'https://quickidprint-backend.onrender.com';
+
+    let currentUser = null;
+    let currentTemplate = 'basic';
+    let accentColor = '#1e3a8a';
+    let lightColor = '#eff6ff';
+    let profilePhotoUrl = null;
+    let renderTimer = null;
+    let cssLoaded = false;
+
+    let photoCfg = { size: 88, shape: 'passport', zoom: 100, x: 50, y: 50 };
+    let educationList = [];
+    let experienceList = [];
+    let projectList = [];
+
+    const DEFAULT_DATA = {
+      fullName: 'ROHAN DESHMUKH',
+      jobTitle: 'Software Developer / IT Graduate',
+      phone: '+91 98765 43210',
+      email: 'rohan.deshmukh@email.com',
+      location: 'Pune, Maharashtra',
+      linkedin: 'linkedin.com/in/rohandeshmukh',
+      summary: 'Detail-oriented Computer Engineering graduate with a strong foundation in web development, problem-solving, and clean UI design. Seeking an opportunity to contribute to impactful projects and grow professionally.',
+      skills: 'HTML5, CSS3, JavaScript, React, Python, SQL, MS Office, Git & GitHub',
+      languages: 'Marathi, Hindi, English',
+      education: [
+        { degree: 'B.E. (Computer Engineering)', institute: 'Savitribai Phule Pune University', year: '2026', score: '8.6 CGPA' },
+        { degree: 'HSC (Class XII - Science)', institute: 'Fergusson College, Pune', year: '2022', score: '86.5%' },
+        { degree: 'SSC (Class X)', institute: 'Maharashtra State Board', year: '2020', score: '91.2%' }
+      ],
+      experience: [
+        {
+          role: 'Web Development Intern',
+          company: 'TechSpark Solutions, Pune',
+          duration: 'Jan 2026 - Jun 2026',
+          points: 'Built responsive web interfaces using HTML, Tailwind CSS, and JavaScript.\nImproved page load speed by 30% and assisted with bug fixes.'
+        }
+      ],
+      projects: [
+        {
+          title: 'Smart Document & Utility Web Portal',
+          desc: 'Developed a browser-based portal for generating printable A4 sheets, OMR forms, and PDFs with zero server dependency.'
+        }
+      ]
+    };
+
+    /* ================= DD/MM/YYYY SAFE AUTH GUARD ================= */
+    function calcRemainingDays(expireDateStr, fallbackDays) {
+      if (expireDateStr && typeof expireDateStr === 'string') {
+        let expDate = null;
+        const clean = expireDateStr.trim();
+        if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(clean)) {
+          const [d, m, y] = clean.split('/').map(Number);
+          expDate = new Date(y, m - 1, d);
+        } else if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
+          const [y, m, d] = clean.slice(0, 10).split('-').map(Number);
+          expDate = new Date(y, m - 1, d);
+        } else {
+          const parsed = new Date(clean);
+          if (!isNaN(parsed.getTime())) expDate = parsed;
+        }
+        if (expDate && !isNaN(expDate.getTime())) {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          expDate.setHours(0, 0, 0, 0);
+          return Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+        }
+      }
+      return typeof fallbackDays === 'number' ? fallbackDays : 0;
+    }
+
+    function initAuth() {
+      const uStr = localStorage.getItem('quickid_user');
+      if (!uStr) {
+        alert('कृपया प्रथम लॉगिन करा!');
+        window.location.replace('login.html');
+        return false;
+      }
+      try { currentUser = JSON.parse(uStr); }
+      catch (e) { localStorage.removeItem('quickid_user'); window.location.replace('login.html'); return false; }
+
+      const isAdmin = currentUser.role === 'admin' || currentUser.mobile === '9999999999';
+      const daysLeft = isAdmin ? 9999 : calcRemainingDays(currentUser.expireDate, currentUser.remainingDays);
+      if (!isAdmin && daysLeft <= 0) {
+        alert('ही सेवा वापरण्यासाठी तुमचा प्लॅन ॲक्टिव्ह असणे आवश्यक आहे. कृपया रिचार्ज करा!');
+        window.location.replace('recharge.html');
+        return false;
+      }
+      const badge = document.getElementById('navDaysBadge');
+      if (isAdmin) {
+        badge.innerHTML = '<i class="fas fa-crown"></i> ॲडमिन';
+      } else {
+        badge.innerHTML = `<i class="fas fa-calendar-check"></i> ${daysLeft} दिवस`;
+        if (daysLeft <= 3) {
+          badge.className = 'hidden xl:inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+        }
+      }
+      return true;
+    }
+
+    /* ================= SILENT SERVICE LOGGING ================= */
+    function logServiceSilently(actionLabel) {
+      if (!currentUser || !currentUser.mobile) return;
+      try {
+        const fd = new FormData();
+        fd.append('mobile', currentUser.mobile);
+        fd.append('serviceCategory', 'Resume Maker');
+        fd.append('serviceDetails', `Resume (${currentTemplate}) - ${actionLabel}`);
+        fetch(`${PORTAL_BACKEND_URL}/api/log-service`, { method: 'POST', body: fd }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function escapeAttr(str) {
+      return (str || '').toString().replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    /* ================= CLIENT-SIDE PHOTO (0% SERVER LOAD) ================= */
+    function triggerPhotoUpload() {
+      const inp = document.getElementById('photoUpload');
+      inp.value = '';
+      inp.click();
+    }
+
+    function clearPhoto() {
+      profilePhotoUrl = null;
+      document.getElementById('removePhotoBtn').classList.add('hidden');
+      document.getElementById('photo-controls-box').classList.add('hidden');
+      injectLocalPhoto();
+    }
+
+    function updatePhotoSettings() {
+      photoCfg.size = parseInt(document.getElementById('photoSize').value, 10) || 88;
+      photoCfg.shape = document.getElementById('photoShape').value || 'passport';
+      photoCfg.zoom = parseInt(document.getElementById('photoZoom').value, 10) || 100;
+      photoCfg.x = parseInt(document.getElementById('photoX').value, 10);
+      photoCfg.y = parseInt(document.getElementById('photoY').value, 10);
+
+      document.getElementById('photoSizeLbl').textContent = photoCfg.size + 'px';
+      document.getElementById('photoZoomLbl').textContent = photoCfg.zoom + '%';
+      document.getElementById('photoXLbl').textContent = photoCfg.x + '%';
+      document.getElementById('photoYLbl').textContent = photoCfg.y + '%';
+
+      injectLocalPhoto();
+    }
+
+    function resetPhotoControls() {
+      document.getElementById('photoSize').value = 88;
+      document.getElementById('photoShape').value = 'passport';
+      document.getElementById('photoZoom').value = 100;
+      document.getElementById('photoX').value = 50;
+      document.getElementById('photoY').value = 50;
+      updatePhotoSettings();
+    }
+
+    function injectLocalPhoto() {
+      document.querySelectorAll('#resume-sheet .photo-slot').forEach(slot => {
+        if (!profilePhotoUrl) {
+          slot.innerHTML = '';
+          slot.style.display = 'none';
+          return;
+        }
+        const borderColor = slot.dataset.border || '#cbd5e1';
+        const w = photoCfg.size;
+        const h = photoCfg.shape === 'passport' ? Math.round(w * 1.25) : w;
+        const radius = photoCfg.shape === 'circle' ? '9999px'
+          : (photoCfg.shape === 'rounded' ? '14px' : '4px');
+
+        slot.style.display = 'flex';
+        slot.style.justifyContent = 'center';
+        slot.innerHTML = `
+          <div class="shrink-0 overflow-hidden shadow-sm bg-white" style="width:${w}px; height:${h}px; border-radius:${radius}; border:2px solid ${borderColor};">
+            <div class="w-full h-full" style="
+              background-image:url('${profilePhotoUrl}');
+              background-size:cover;
+              background-position:${photoCfg.x}% ${photoCfg.y}%;
+              background-repeat:no-repeat;
+              transform:scale(${photoCfg.zoom / 100});
+              transform-origin:${photoCfg.x}% ${photoCfg.y}%;
+            "></div>
+          </div>
+        `;
+      });
+
+      const headerTextBlock = document.querySelector('#resume-sheet .classic-header-text');
+      if (headerTextBlock) {
+        headerTextBlock.className = profilePhotoUrl
+          ? 'classic-header-text text-left flex-1'
+          : 'classic-header-text text-center w-full';
+      }
+      fitPreviewScale();
+    }
+
+    /* ================= TEMPLATE & THEME ================= */
+    function setTemplate(tpl) {
+      currentTemplate = tpl;
+      ['basic', 'modern', 'classic', 'executive'].forEach(t => {
+        const btn = document.getElementById('tpl-' + t);
+        btn.className = (t === tpl)
+          ? 'py-1.5 px-1 text-[11px] font-bold rounded-xl border-2 border-blue-900 bg-blue-900 text-white shadow-sm transition'
+          : 'py-1.5 px-1 text-[11px] font-bold rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition';
+      });
+      scheduleRender(0);
+    }
+
+    function setTheme(accent, light) {
+      accentColor = accent;
+      lightColor = light;
+      document.documentElement.style.setProperty('--resume-accent', accent);
+      document.documentElement.style.setProperty('--resume-light', light);
+      scheduleRender(0);
+    }
+
+    /* ================= DYNAMIC FORMS ================= */
+    function renderEduForm() {
+      document.getElementById('edu-form-list').innerHTML = educationList.map((ed, i) => `
+        <div class="p-2.5 bg-white rounded-xl border border-slate-200 space-y-1.5 relative">
+          <button type="button" onclick="removeEdu(${i})" class="absolute top-2 right-2 text-[11px] font-bold text-rose-500 hover:text-rose-700">✕</button>
+          <input type="text" value="${escapeAttr(ed.degree)}" oninput="educationList[${i}].degree=this.value; scheduleRender();" placeholder="Degree / Course" class="w-[90%] text-xs font-semibold border border-slate-300 rounded-lg px-2 py-1" />
+          <input type="text" value="${escapeAttr(ed.institute)}" oninput="educationList[${i}].institute=this.value; scheduleRender();" placeholder="College / University / Board" class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" value="${escapeAttr(ed.year)}" oninput="educationList[${i}].year=this.value; scheduleRender();" placeholder="Passing Year" class="text-xs border border-slate-300 rounded-lg px-2 py-1" />
+            <input type="text" value="${escapeAttr(ed.score)}" oninput="educationList[${i}].score=this.value; scheduleRender();" placeholder="CGPA / %" class="text-xs border border-slate-300 rounded-lg px-2 py-1" />
+          </div>
+        </div>
+      `).join('');
+    }
+    function addEducation() { educationList.push({ degree: '', institute: '', year: '', score: '' }); renderEduForm(); scheduleRender(0); }
+    function removeEdu(i) { educationList.splice(i, 1); renderEduForm(); scheduleRender(0); }
+
+    function renderExpForm() {
+      document.getElementById('exp-form-list').innerHTML = experienceList.map((ex, i) => `
+        <div class="p-2.5 bg-white rounded-xl border border-slate-200 space-y-1.5 relative">
+          <button type="button" onclick="removeExp(${i})" class="absolute top-2 right-2 text-[11px] font-bold text-rose-500 hover:text-rose-700">✕</button>
+          <input type="text" value="${escapeAttr(ex.role)}" oninput="experienceList[${i}].role=this.value; scheduleRender();" placeholder="Job Role / Designation" class="w-[90%] text-xs font-semibold border border-slate-300 rounded-lg px-2 py-1" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" value="${escapeAttr(ex.company)}" oninput="experienceList[${i}].company=this.value; scheduleRender();" placeholder="Company Name" class="text-xs border border-slate-300 rounded-lg px-2 py-1" />
+            <input type="text" value="${escapeAttr(ex.duration)}" oninput="experienceList[${i}].duration=this.value; scheduleRender();" placeholder="Duration" class="text-xs border border-slate-300 rounded-lg px-2 py-1" />
+          </div>
+          <textarea rows="2" oninput="experienceList[${i}].points=this.value; scheduleRender();" placeholder="Key work points (1 per line)" class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1 leading-snug">${escapeAttr(ex.points)}</textarea>
+        </div>
+      `).join('');
+    }
+    function addExperience() { experienceList.push({ role: '', company: '', duration: '', points: '' }); renderExpForm(); scheduleRender(0); }
+    function removeExp(i) { experienceList.splice(i, 1); renderExpForm(); scheduleRender(0); }
+
+    function renderProjForm() {
+      document.getElementById('proj-form-list').innerHTML = projectList.map((pr, i) => `
+        <div class="p-2.5 bg-white rounded-xl border border-slate-200 space-y-1.5 relative">
+          <button type="button" onclick="removeProj(${i})" class="absolute top-2 right-2 text-[11px] font-bold text-rose-500 hover:text-rose-700">✕</button>
+          <input type="text" value="${escapeAttr(pr.title)}" oninput="projectList[${i}].title=this.value; scheduleRender();" placeholder="Project / Certificate Title" class="w-[90%] text-xs font-semibold border border-slate-300 rounded-lg px-2 py-1" />
+          <textarea rows="2" oninput="projectList[${i}].desc=this.value; scheduleRender();" placeholder="Short description..." class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1 leading-snug">${escapeAttr(pr.desc)}</textarea>
+        </div>
+      `).join('');
+    }
+    function addProject() { projectList.push({ title: '', desc: '' }); renderProjForm(); scheduleRender(0); }
+    function removeProj(i) { projectList.splice(i, 1); renderProjForm(); scheduleRender(0); }
+
+    /* ================= BACKEND SECURE RENDER ================= */
+    function scheduleRender(delay = 300) {
+      clearTimeout(renderTimer);
+      renderTimer = setTimeout(fetchRenderedResume, delay);
+    }
+
+    function collectPayload() {
+      return {
+        mobile: currentUser ? currentUser.mobile : '',
+        template: currentTemplate,
+        accentColor: accentColor,
+        lightColor: lightColor,
+        fullName: document.getElementById('fullName').value || 'YOUR NAME',
+        jobTitle: document.getElementById('jobTitle').value || '',
+        phone: document.getElementById('phone').value || '',
+        email: document.getElementById('email').value || '',
+        location: document.getElementById('location').value || '',
+        linkedin: document.getElementById('linkedin').value || '',
+        summary: document.getElementById('summary').value || '',
+        skills: (document.getElementById('skills').value || '').split(',').map(s => s.trim()).filter(Boolean),
+        languages: document.getElementById('languages').value || '',
+        showExp: document.getElementById('showExp').checked,
+        showProj: document.getElementById('showProj').checked,
+        education: educationList,
+        experience: experienceList,
+        projects: projectList
+      };
+    }
+
+    async function fetchRenderedResume() {
+      const syncEl = document.getElementById('syncStatus');
+      syncEl.className = 'hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 px-1.5';
+      syncEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> अपडेट...';
+      try {
+        const res = await fetch(`${PORTAL_BACKEND_URL}/api/services/resume/render`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(collectPayload())
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== 'success') {
+          document.getElementById('resume-sheet').innerHTML =
+            `<div class="p-8 text-center text-rose-700 font-bold"><i class="fas fa-triangle-exclamation mr-1"></i> ${data.error || 'Resume तयार करताना त्रुटी आली.'}</div>`;
+          syncEl.innerHTML = '<i class="fas fa-triangle-exclamation text-rose-600"></i> त्रुटी';
+          return;
+        }
+        if (!cssLoaded && data.css) {
+          document.getElementById('serverResumeCss').textContent = data.css;
+          cssLoaded = true;
+        }
+        document.getElementById('resume-sheet').innerHTML = data.html;
+        injectLocalPhoto();
+        syncEl.className = 'hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 px-1.5';
+        syncEl.innerHTML = '<i class="fas fa-circle-check"></i> Ready';
+      } catch (err) {
+        console.error(err);
+        syncEl.innerHTML = '<i class="fas fa-wifi text-rose-600"></i> नेटवर्क एरर';
+      }
+    }
+
+    /* ================= DEFAULTS, SCALING & EXPORT ================= */
+    function resetDefaults() {
+      clearPhoto();
+      resetPhotoControls();
+      document.getElementById('fullName').value = DEFAULT_DATA.fullName;
+      document.getElementById('jobTitle').value = DEFAULT_DATA.jobTitle;
+      document.getElementById('phone').value = DEFAULT_DATA.phone;
+      document.getElementById('email').value = DEFAULT_DATA.email;
+      document.getElementById('location').value = DEFAULT_DATA.location;
+      document.getElementById('linkedin').value = DEFAULT_DATA.linkedin;
+      document.getElementById('summary').value = DEFAULT_DATA.summary;
+      document.getElementById('skills').value = DEFAULT_DATA.skills;
+      document.getElementById('languages').value = DEFAULT_DATA.languages;
+      document.getElementById('showExp').checked = true;
+      document.getElementById('showProj').checked = true;
+
+      educationList = JSON.parse(JSON.stringify(DEFAULT_DATA.education));
+      experienceList = JSON.parse(JSON.stringify(DEFAULT_DATA.experience));
+      projectList = JSON.parse(JSON.stringify(DEFAULT_DATA.projects));
+
+      renderEduForm();
+      renderExpForm();
+      renderProjForm();
+      accentColor = '#1e3a8a';
+      lightColor = '#eff6ff';
+      currentTemplate = 'basic';
+      ['basic', 'modern', 'classic', 'executive'].forEach(t => {
+        document.getElementById('tpl-' + t).className = (t === 'basic')
+          ? 'py-1.5 px-1 text-[11px] font-bold rounded-xl border-2 border-blue-900 bg-blue-900 text-white shadow-sm transition'
+          : 'py-1.5 px-1 text-[11px] font-bold rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-300 transition';
+      });
+      fetchRenderedResume();
+      showToast('Default resume loaded.');
+    }
+
+    function fitPreviewScale() {
+      const panel = document.getElementById('preview-panel');
+      const sheet = document.getElementById('resume-sheet');
+      const scaler = document.getElementById('preview-scaler');
+      if (!panel || panel.classList.contains('hidden')) return;
+      const available = panel.clientWidth - 36;
+      const sheetW = sheet.offsetWidth || 595;
+      if (available < sheetW && available > 100) {
+        const sc = available / sheetW;
+        scaler.style.transform = `scale(${sc})`;
+        scaler.style.marginBottom = `-${sheet.offsetHeight * (1 - sc)}px`;
+      } else {
+        scaler.style.transform = 'scale(1)';
+        scaler.style.marginBottom = '0px';
+      }
+    }
+
+    window.addEventListener('resize', fitPreviewScale);
+
+    function printResume() {
+      logServiceSilently('A4 Print');
+      window.print();
+    }
+
+    async function captureResume() {
+      const sheet = document.getElementById('resume-sheet');
+      const scaler = document.getElementById('preview-scaler');
+      const panel = document.getElementById('preview-panel');
+      const wasHidden = panel.classList.contains('hidden');
+      const prev = scaler.style.transform;
+
+      if (wasHidden) { panel.classList.remove('hidden'); panel.classList.add('flex'); }
+      scaler.style.transform = 'scale(1)';
+      await document.fonts.ready;
+      const canvas = await html2canvas(sheet, { scale: 3, useCORS: true, backgroundColor: '#ffffff', logging: false });
+      scaler.style.transform = prev;
+      if (wasHidden) { panel.classList.add('hidden'); panel.classList.remove('flex'); }
+      return canvas;
+    }
+
+    async function downloadPDF() {
+      const btn = document.getElementById('btn-pdf');
+      const txt = document.getElementById('pdf-text');
+      try {
+        btn.disabled = true;
+        txt.textContent = '...';
+        const canvas = await captureResume();
+        const imgData = canvas.toDataURL('image/jpeg', 0.98);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+        const pdfW = 210;
+        const pdfH = (canvas.height * pdfW) / canvas.width;
+        pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, Math.min(297, pdfH), undefined, 'FAST');
+        const name = (document.getElementById('fullName').value || 'Resume').replace(/\s+/g, '_');
+        pdf.save(`Resume_${name}.pdf`);
+        logServiceSilently('A4 PDF डाउनलोड');
+        showToast('A4 Resume PDF सेव्ह झाली!');
+      } catch (e) {
+        console.error(e);
+        window.print();
+      } finally {
+        btn.disabled = false;
+        txt.textContent = 'PDF';
+      }
+    }
+
+    async function downloadPNG() {
+      const btn = document.getElementById('btn-png');
+      const txt = document.getElementById('png-text');
+      try {
+        btn.disabled = true;
+        txt.textContent = '...';
+        const canvas = await captureResume();
+        const link = document.createElement('a');
+        const name = (document.getElementById('fullName').value || 'Resume').replace(/\s+/g, '_');
+        link.download = `Resume_${name}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+        logServiceSilently('A4 PNG डाउनलोड');
+        showToast('Resume PNG डाउनलोड झाली!');
+      } catch (e) {
+        console.error(e);
+        showToast('PNG डाउनलोडमध्ये अडचण आली.');
+      } finally {
+        btn.disabled = false;
+        txt.textContent = 'PNG';
+      }
+    }
+
+    function switchMobileTab(tab) {
+      const ed = document.getElementById('editor-panel');
+      const pr = document.getElementById('preview-panel');
+      const bE = document.getElementById('tab-editor-btn');
+      const bP = document.getElementById('tab-preview-btn');
+      if (tab === 'editor') {
+        ed.classList.remove('hidden'); pr.classList.add('hidden'); pr.classList.remove('flex');
+        bE.classList.add('bg-white', 'text-blue-900', 'shadow-sm'); bP.classList.remove('bg-white', 'text-blue-900', 'shadow-sm');
+      } else {
+        ed.classList.add('hidden'); pr.classList.remove('hidden'); pr.classList.add('flex');
+        bP.classList.add('bg-white', 'text-blue-900', 'shadow-sm'); bE.classList.remove('bg-white', 'text-blue-900', 'shadow-sm');
+        setTimeout(fitPreviewScale, 30);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (!initAuth()) return;
+      document.getElementById('photoUpload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          profilePhotoUrl = ev.target.result;
+          document.getElementById('removePhotoBtn').classList.remove('hidden');
+          document.getElementById('photo-controls-box').classList.remove('hidden');
+          injectLocalPhoto();
+          showToast('Photo जोडला! Size, Shape आणि Position सेट करा.');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetDefaults();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      fitPreviewScale();
+    });
+  </script>
+</body>
+</html>
