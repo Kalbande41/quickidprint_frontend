@@ -90,6 +90,16 @@
       height: 1px;
     }
 
+    .bg-swatch-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .bg-swatch-card:hover { transform: translateY(-1px); }
+    .bg-swatch-card.active {
+      border-color: #1d4ed8 !important;
+      background-color: #eff6ff !important;
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+    }
+
     @media print {
       @page { size: 4in 6in; margin: 0; }
       body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
@@ -133,13 +143,13 @@
         </div>
         <div class="hidden md:block">
           <h1 class="text-base font-bold text-slate-800 leading-tight">Passport Photo Maker Pro</h1>
-          <p class="text-[11px] text-slate-500">Dual AI BG Remover • 4×6 Sheet Print</p>
+          <p class="text-[11px] text-slate-500">Step-by-Step • Dual AI BG Remover • 4×6 Sheet</p>
         </div>
       </div>
 
       <!-- Mobile Tab Switcher -->
       <div class="flex lg:hidden bg-slate-100 p-1 rounded-xl border border-slate-200">
-        <button type="button" id="tab-editor-btn" onclick="switchMobileTab('editor')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-blue-800 shadow-sm">Controls</button>
+        <button type="button" id="tab-editor-btn" onclick="switchMobileTab('editor')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-blue-800 shadow-sm">Steps</button>
         <button type="button" id="tab-right-btn" onclick="switchMobileTab('right')" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600">Preview</button>
       </div>
 
@@ -148,9 +158,6 @@
         <span id="navDaysBadge" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
           <i class="fas fa-shield-check"></i> तपासत आहे...
         </span>
-        <button type="button" onclick="clearEntireSheet()" class="hidden sm:inline-flex items-center px-2.5 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition">
-          Clear
-        </button>
         <button type="button" onclick="printSheet()" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl shadow-sm transition">
           <i class="fas fa-print"></i> Print
         </button>
@@ -167,157 +174,217 @@
   <!-- Main Workspace -->
   <main class="no-print flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto overflow-hidden">
 
-    <!-- LEFT PANEL -->
-    <aside id="editor-panel" class="w-full lg:w-[440px] xl:w-[470px] bg-white border-r border-slate-200 lg:h-[calc(100vh-4rem)] overflow-y-auto custom-scroll p-4 sm:p-5 space-y-4">
+    <!-- LEFT PANEL: GUIDED 3-STEP WIZARD -->
+    <aside id="editor-panel" class="w-full lg:w-[460px] xl:w-[490px] bg-white border-r border-slate-200 lg:h-[calc(100vh-4rem)] overflow-y-auto custom-scroll p-4 sm:p-5 flex flex-col gap-4">
 
-      <!-- STEP 1: Upload & Adjust -->
-      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-3">
+      <!-- Stepper Progress Bar -->
+      <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+        <button type="button" id="step-tab-1" onclick="goToStep(1)" class="py-2 px-2 rounded-xl text-[11.5px] font-bold flex items-center justify-center gap-1.5 bg-blue-700 text-white shadow-sm transition">
+          <span>1</span> <span>फोटो</span>
+        </button>
+        <button type="button" id="step-tab-2" onclick="goToStep(2)" class="py-2 px-2 rounded-xl text-[11.5px] font-bold flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/70 transition">
+          <span>2</span> <span>BG व रंग</span>
+        </button>
+        <button type="button" id="step-tab-3" onclick="goToStep(3)" class="py-2 px-2 rounded-xl text-[11.5px] font-bold flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/70 transition">
+          <span>3</span> <span>4×6 शीट</span>
+        </button>
+      </div>
+
+      <!-- ================= STEP 1: PHOTO UPLOAD & CROP ================= -->
+      <section id="wizard-step-1" class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-slate-50/60 space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold">1</span>
-            Photo Upload &amp; Crop
+          <h2 class="font-bold text-base text-slate-800 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-extrabold">1</span>
+            फोटो अपलोड व क्रॉप करा
           </h2>
-          <button type="button" onclick="triggerFileSelect()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-sm transition cursor-pointer">
-            <span>+ Select Photo</span>
+          <button type="button" onclick="triggerFileSelect()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-sm transition">
+            + Select Photo
           </button>
         </div>
 
-        <div id="drop-zone" onclick="triggerFileSelect()" class="cursor-pointer border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/40 hover:bg-blue-50 rounded-xl p-3 flex items-center justify-between gap-3 transition">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-lg bg-white border border-blue-200 flex items-center justify-center text-blue-700 shrink-0">
+        <div id="drop-zone" onclick="triggerFileSelect()" class="cursor-pointer border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/50 hover:bg-blue-50 rounded-2xl p-4 flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-white border border-blue-200 flex items-center justify-center text-blue-700 text-lg shrink-0">
               <i class="fas fa-cloud-arrow-up"></i>
             </div>
             <div class="min-w-0">
-              <p id="upload-file-name" class="text-xs font-bold text-slate-700 truncate">इथे क्लिक करून फोटो निवडा (JPG / PNG)</p>
-              <p id="upload-file-sub" class="text-[10px] text-slate-500">किंवा फोटो इथे Drag &amp; Drop करा</p>
+              <p id="upload-file-name" class="text-xs sm:text-sm font-bold text-slate-800 truncate">इथे क्लिक करून फोटो निवडा</p>
+              <p id="upload-file-sub" class="text-[11px] text-slate-500">JPG, PNG, WEBP किंवा Drag &amp; Drop</p>
             </div>
           </div>
-          <span class="text-[11px] font-bold text-blue-700 shrink-0">Browse</span>
+          <span class="text-xs font-bold text-blue-700 bg-white px-2.5 py-1 rounded-lg border border-blue-200 shrink-0">Browse</span>
         </div>
 
-        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2.5">
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-3">
           <div>
-            <div class="flex justify-between text-[11px] font-semibold text-slate-600">
-              <span>Zoom</span><span id="zoomLbl" class="text-blue-800 font-bold">100%</span>
+            <div class="flex justify-between text-xs font-semibold text-slate-700">
+              <span>Zoom (झूम)</span><span id="zoomLbl" class="text-blue-800 font-bold">100%</span>
             </div>
             <input type="range" id="zoomSlider" min="50" max="250" value="100" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <div class="flex justify-between text-[10px] font-semibold text-slate-600">
-                <span>Left-Right</span><span id="posXLbl" class="text-blue-800 font-bold">0</span>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                <span>डावे-उजवे</span><span id="posXLbl" class="text-blue-800 font-bold">0</span>
               </div>
               <input type="range" id="posXSlider" min="-150" max="150" value="0" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
             </div>
             <div>
-              <div class="flex justify-between text-[10px] font-semibold text-slate-600">
-                <span>Up-Down</span><span id="posYLbl" class="text-blue-800 font-bold">0</span>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                <span>वर-खाली</span><span id="posYLbl" class="text-blue-800 font-bold">0</span>
               </div>
               <input type="range" id="posYSlider" min="-150" max="150" value="0" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <div class="flex justify-between text-[10px] font-semibold text-slate-600">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600">
                 <span>Brightness</span><span id="brightLbl" class="text-blue-800 font-bold">100%</span>
               </div>
               <input type="range" id="brightSlider" min="70" max="140" value="100" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
             </div>
             <div>
-              <div class="flex justify-between text-[10px] font-semibold text-slate-600">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600">
                 <span>Contrast</span><span id="contrastLbl" class="text-blue-800 font-bold">100%</span>
               </div>
               <input type="range" id="contrastSlider" min="70" max="140" value="100" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
             </div>
           </div>
           <div class="flex items-center justify-between pt-1">
-            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
-              <input type="checkbox" id="photoBorder" checked onchange="renderSinglePassport()" class="accent-blue-700" />
-              <span>Thin Border</span>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="photoBorder" checked onchange="renderSinglePassport()" class="w-4 h-4 accent-blue-700" />
+              <span>फोटोला बारीक बॉर्डर द्या</span>
             </label>
-            <button type="button" onclick="resetAdjustments()" class="text-[11px] font-semibold text-blue-700 hover:underline">Reset Crop</button>
+            <button type="button" onclick="resetAdjustments()" class="text-xs font-bold text-blue-700 hover:underline">Reset Crop</button>
           </div>
         </div>
+
+        <button type="button" onclick="goToStep(2)" class="w-full py-3 px-4 text-sm font-bold text-white bg-gradient-to-r from-blue-700 to-indigo-800 hover:from-blue-800 hover:to-indigo-900 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <span>पुढे जा: BG Remove व रंग</span> <i class="fas fa-arrow-right"></i>
+        </button>
       </section>
 
-      <!-- STEP 2: Client-Side Dual AI Background Remover -->
-      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-3">
+      <!-- ================= STEP 2: AI BG REMOVE & LARGE COLOR PANEL ================= -->
+      <section id="wizard-step-2" class="hidden border border-slate-200 rounded-2xl p-4 sm:p-5 bg-slate-50/60 space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold">2</span>
-            AI Background Remove &amp; Color
+          <h2 class="font-bold text-base text-slate-800 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center text-xs font-extrabold">2</span>
+            BG Remove आणि रंग निवडा
           </h2>
-          <span id="ai-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">Ready</span>
+          <span id="ai-status-badge" class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600">Ready</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
+        <!-- AI Engine + Remove Button -->
+        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-3">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">AI Engine (2 Libraries)</label>
-            <select id="aiEngine" class="w-full text-xs font-semibold border border-slate-300 rounded-xl px-2 py-2 bg-white">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">AI Engine निवडा (Browser वर चालते)</label>
+            <select id="aiEngine" class="w-full text-xs sm:text-sm font-semibold border border-slate-300 rounded-xl px-3 py-2 bg-white">
               <option value="auto">Auto (IMG.LY → MediaPipe HD)</option>
               <option value="imgly">1: IMG.LY Studio AI (Best)</option>
               <option value="mediapipe_hd">2: MediaPipe HD (Ultra Fast)</option>
             </select>
           </div>
-          <div class="flex flex-col justify-end">
-            <button type="button" id="removeBgBtn" onclick="runBackgroundRemoval()" class="w-full py-2 px-3 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
-              <span id="removeBgBtnText">✨ Remove Background</span>
+          <button type="button" id="removeBgBtn" onclick="runBackgroundRemoval()" class="w-full py-2.5 px-4 text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+            <span id="removeBgBtnText">✨ Remove Background</span>
+          </button>
+
+          <div id="ai-progress-wrap" class="hidden space-y-1">
+            <div class="flex justify-between text-[11px] font-semibold text-indigo-800">
+              <span id="ai-progress-label">Loading AI model...</span>
+              <span id="ai-progress-pct">0%</span>
+            </div>
+            <div class="w-full h-2 bg-indigo-100 rounded-full overflow-hidden">
+              <div id="ai-progress-bar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <div id="cutout-controls" class="hidden pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div class="flex-1">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                <span>Edge Softness</span><span id="edgeLbl" class="text-blue-800 font-bold">0.5px</span>
+              </div>
+              <input type="range" id="edgeBlur" min="0" max="3" step="0.5" value="0.5" oninput="reapplyCutoutEdge()" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+            <button type="button" onclick="restoreOriginalPhoto()" class="px-3 py-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg shrink-0">
+              Original
             </button>
           </div>
         </div>
 
-        <div id="ai-progress-wrap" class="hidden space-y-1">
-          <div class="flex justify-between text-[10px] font-semibold text-indigo-800">
-            <span id="ai-progress-label">Loading AI model...</span>
-            <span id="ai-progress-pct">0%</span>
+        <!-- LARGE & CLEAR BACKGROUND COLOR PANEL -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i class="fas fa-palette text-blue-700"></i> बॅकग्राउंड कलर निवडा
+            </label>
+            <span id="selectedColorName" class="text-[11px] font-bold text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">पांढरा</span>
           </div>
-          <div class="w-full h-1.5 bg-indigo-100 rounded-full overflow-hidden">
-            <div id="ai-progress-bar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 10%;"></div>
-          </div>
+
+          <div id="bgPaletteWrap" class="grid grid-cols-3 gap-2.5"></div>
         </div>
 
-        <div id="cutout-controls" class="hidden bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
-          <div class="flex-1">
-            <div class="flex justify-between text-[10px] font-semibold text-slate-600">
-              <span>Edge Softness</span><span id="edgeLbl" class="text-blue-800 font-bold">0.5px</span>
-            </div>
-            <input type="range" id="edgeBlur" min="0" max="3" step="0.5" value="0.5" oninput="reapplyCutoutEdge()" class="w-full accent-indigo-600 cursor-pointer" />
-          </div>
-          <button type="button" onclick="restoreOriginalPhoto()" class="px-2.5 py-1.5 text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg shrink-0">
-            Original
+        <!-- Back / Next Buttons -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="goToStep(1)" class="py-2.5 px-3 text-sm font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition flex items-center justify-center gap-1.5">
+            <i class="fas fa-arrow-left"></i> मागे (Step 1)
           </button>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Background Color निवडा</label>
-          <div class="flex items-center gap-2 flex-wrap" id="bgPaletteWrap"></div>
+          <button type="button" onclick="goToStep(3)" class="py-2.5 px-3 text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 rounded-xl shadow-md transition flex items-center justify-center gap-1.5">
+            पुढे: 4×6 शीट <i class="fas fa-arrow-right"></i>
+          </button>
         </div>
       </section>
 
-      <!-- STEP 3: CLEAN — ONLY ADD & REMOVE ROW BUTTONS -->
-      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-3">
+      <!-- ================= STEP 3: 4x6 SHEET (ONLY ADD & REMOVE ROW) ================= -->
+      <section id="wizard-step-3" class="hidden border border-slate-200 rounded-2xl p-4 sm:p-5 bg-slate-50/60 space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold">3</span>
+          <h2 class="font-bold text-base text-slate-800 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">3</span>
             4×6 Sheet मध्ये Row Insert करा
           </h2>
-          <span id="filled-count-lbl" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">0 / 12 Photos</span>
+          <span id="filled-count-lbl" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">0 / 12 Photos</span>
         </div>
 
+        <p class="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-2 leading-relaxed">
+          <strong>Add Row (3)</strong> दाबताच तुमचा सध्याचा तयार फोटो ३ वेळा एका ओळीत शीटवर जोडला जाईल. नको असल्यास <strong>Remove Row</strong> किंवा <strong>← मागे</strong> दाबून बदल करा.
+        </p>
+
         <!-- ONLY ADD & REMOVE ROW BUTTONS -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" id="btnAddRow" onclick="addRowWithPhoto()" class="py-2.5 px-3 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btnAddRow" onclick="addRowWithPhoto()" class="py-3 px-3 text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-md transition flex items-center justify-center gap-1.5">
             <i class="fas fa-plus"></i> Add Row (3)
           </button>
-          <button type="button" id="btnRemoveRow" onclick="removeLastRow()" class="py-2.5 px-3 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition flex items-center justify-center gap-1.5">
+          <button type="button" id="btnRemoveRow" onclick="removeLastRow()" class="py-3 px-3 text-sm font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition flex items-center justify-center gap-1.5">
             <i class="fas fa-minus"></i> Remove Row
           </button>
         </div>
 
-        <label class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
-          <span class="text-xs font-semibold text-slate-700">Cutting Lines:</span>
+        <label class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 cursor-pointer">
+          <span class="text-xs font-bold text-slate-700">Cutting Lines दाखवा</span>
           <input type="checkbox" id="showCutLines" checked onchange="renderSheetCanvas()" class="w-4 h-4 accent-blue-700" />
         </label>
+
+        <!-- Clear & Back Controls -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="goToStep(2)" class="py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition flex items-center justify-center gap-1.5">
+            <i class="fas fa-arrow-left"></i> मागे (Step 2)
+          </button>
+          <button type="button" onclick="clearEntireSheet()" class="py-2.5 px-3 text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 rounded-xl transition flex items-center justify-center gap-1.5">
+            <i class="fas fa-trash"></i> Clear Sheet
+          </button>
+        </div>
+
+        <!-- Direct Export Buttons -->
+        <div class="pt-2 border-t border-slate-200 grid grid-cols-3 gap-2">
+          <button type="button" onclick="printSheet()" class="py-2.5 px-2 text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl shadow-sm transition">
+            <i class="fas fa-print"></i> Print
+          </button>
+          <button type="button" onclick="downloadPDF()" class="py-2.5 px-2 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm transition">
+            <i class="fas fa-file-pdf"></i> PDF
+          </button>
+          <button type="button" onclick="downloadPNG()" class="py-2.5 px-2 text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-sm transition">
+            <i class="fas fa-image"></i> PNG
+          </button>
+        </div>
       </section>
 
     </aside>
@@ -345,14 +412,9 @@
           <canvas id="passport-canvas" width="350" height="450" class="w-full h-full block"></canvas>
         </div>
 
-        <div class="w-full grid grid-cols-2 gap-2.5 mt-4">
-          <button type="button" onclick="addRowWithPhoto()" class="py-2.5 px-3 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 rounded-xl shadow-md transition">
-            + Add Row
-          </button>
-          <button type="button" onclick="switchRightView('sheet')" class="py-2.5 px-3 text-xs sm:text-sm font-bold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-xl transition">
-            4×6 Page पहा
-          </button>
-        </div>
+        <p class="mt-3 text-[11.5px] text-slate-500 font-semibold text-center">
+          क्रॉप आणि रंग तपासून डाव्या बाजूच्या <strong>पुढे जा →</strong> बटणावर क्लिक करा.
+        </p>
       </div>
 
       <!-- VIEW 2: 4x6 INCH SHEET -->
@@ -380,13 +442,22 @@
   </div>
 
   <script>
-    // Reliable backend URL resolution (checks CONFIG.API_BASE_URL, CONFIG.BACKEND_URL, BACKEND_URL)
     const PORTAL_BACKEND_URL = (typeof CONFIG !== 'undefined' && (CONFIG.API_BASE_URL || CONFIG.BACKEND_URL))
       ? (CONFIG.API_BASE_URL || CONFIG.BACKEND_URL)
       : ((typeof BACKEND_URL !== 'undefined' && BACKEND_URL) ? BACKEND_URL : 'https://quickidprint-backend.onrender.com');
 
+    const COLOR_LABELS_MR = {
+      '#ffffff': 'पांढरा',
+      '#dbeafe': 'हलका निळा',
+      '#60a5fa': 'पासपोर्ट निळा',
+      '#1d4ed8': 'रॉयल निळा',
+      '#e2e8f0': 'राखाडी',
+      '#dc2626': 'लाल'
+    };
+
     let currentUser = null;
-    let sheetLayout = null; // Delivered securely from service_passport.py
+    let sheetLayout = null;
+    let currentStep = 1;
     let originalImage = null;
     let currentObjectUrl = null;
     let rawCutoutSource = null;
@@ -395,12 +466,39 @@
     let selectedBgColor = '#ffffff';
     let currentRightView = 'photo';
 
-    // Holds inserted row images (0 to maxRows)
     const sheetRows = [];
-
-    // Client-side AI instances (0% Render RAM load)
     let imglyModule = null;
     let mpSegmenter = null;
+
+    /* ================= STEP WIZARD NAVIGATION ================= */
+    function goToStep(stepNum) {
+      if (stepNum > 1 && !originalImage) {
+        showToast('पहिले Step 1 मध्ये फोटो अपलोड करा!');
+        return;
+      }
+      currentStep = stepNum;
+
+      [1, 2, 3].forEach(n => {
+        const panel = document.getElementById(`wizard-step-${n}`);
+        const tab = document.getElementById(`step-tab-${n}`);
+        const isActive = n === stepNum;
+        panel.classList.toggle('hidden', !isActive);
+
+        if (isActive) {
+          tab.className = 'py-2 px-2 rounded-xl text-[11.5px] font-bold flex items-center justify-center gap-1.5 bg-blue-700 text-white shadow-sm transition';
+        } else if (n < stepNum) {
+          tab.className = 'py-2 px-2 rounded-xl text-[11.5px] font-bold flex items-center justify-center gap-1.5 bg-emerald-100 text-emerald-800 transition';
+        } else {
+          tab.className = 'py-2 px-2 rounded-xl text-[11.5px] font-bold flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white/70 transition';
+        }
+      });
+
+      if (stepNum === 3) {
+        switchRightView('sheet');
+      } else {
+        switchRightView('photo');
+      }
+    }
 
     /* ================= DD/MM/YYYY SAFE AUTH GUARD ================= */
     function calcRemainingDays(expireDateStr, fallbackDays) {
@@ -466,9 +564,7 @@
         const data = await res.json();
         if (!res.ok || data.status !== 'success') {
           showToast(data.error || 'प्लॅन तपासताना त्रुटी आली.');
-          if (res.status === 403) {
-            setTimeout(() => window.location.replace('recharge.html'), 1200);
-          }
+          if (res.status === 403) setTimeout(() => window.location.replace('recharge.html'), 1200);
           return false;
         }
         sheetLayout = data.layout;
@@ -488,17 +584,42 @@
       }
     }
 
+    /* ================= LARGE & CLEAR COLOR PALETTE ================= */
     function renderBgPalette(palette) {
       const wrap = document.getElementById('bgPaletteWrap');
-      const swatches = palette.map(c =>
-        `<button type="button" onclick="setBgColor('${c.hex}')" class="w-7 h-7 rounded-full border-2 border-slate-300 shadow-sm hover:scale-105 transition" style="background:${c.hex};" title="${c.label}"></button>`
-      ).join('');
-      wrap.innerHTML = swatches + `
-        <label class="inline-flex items-center gap-1 px-2 py-1 rounded-xl border border-slate-300 bg-white cursor-pointer text-[11px] font-semibold text-slate-700">
-          <span>Custom</span>
-          <input type="color" id="customBgColor" value="#ffffff" oninput="setBgColor(this.value)" class="w-4 h-4 border-0 p-0 cursor-pointer bg-transparent" />
+      const cards = palette.map(c => {
+        const mrName = COLOR_LABELS_MR[c.hex.toLowerCase()] || c.label;
+        const isAct = selectedBgColor.toLowerCase() === c.hex.toLowerCase();
+        return `
+          <button type="button" data-hex="${c.hex.toLowerCase()}" onclick="setBgColor('${c.hex}', '${mrName}')"
+            class="bg-swatch-card ${isAct ? 'active' : ''} flex flex-col items-center gap-1.5 p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 cursor-pointer">
+            <span class="w-11 h-11 rounded-xl border-2 border-slate-300 shadow-inner" style="background:${c.hex};"></span>
+            <span class="text-[11px] font-bold text-slate-700 leading-tight">${mrName}</span>
+          </button>
+        `;
+      }).join('');
+
+      wrap.innerHTML = cards + `
+        <label class="bg-swatch-card col-span-3 flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 cursor-pointer hover:border-blue-400">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-pink-500 via-yellow-400 to-blue-500 border border-slate-300"></span>
+            <span class="text-xs font-bold text-slate-700">इतर कस्टम रंग निवडा (Custom Color)</span>
+          </div>
+          <input type="color" id="customBgColor" value="${selectedBgColor}" oninput="setBgColor(this.value, 'कस्टम रंग')" class="w-9 h-8 border-0 p-0 cursor-pointer bg-transparent rounded" />
         </label>
       `;
+    }
+
+    function setBgColor(hex, labelName) {
+      selectedBgColor = hex;
+      const picker = document.getElementById('customBgColor');
+      if (picker) picker.value = hex;
+      document.getElementById('selectedColorName').textContent = labelName || COLOR_LABELS_MR[hex.toLowerCase()] || hex;
+
+      document.querySelectorAll('#bgPaletteWrap [data-hex]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hex === hex.toLowerCase());
+      });
+      renderSinglePassport();
     }
 
     /* ================= GUARANTEED SILENT BACKEND LOGGING ================= */
@@ -545,8 +666,7 @@
           setAIStatus('Photo Loaded', 'bg-blue-100 text-blue-800');
           resetAdjustments();
           switchRightView('photo');
-          if (window.innerWidth < 1024) switchMobileTab('right');
-          showToast('फोटो अपलोड झाला! Remove Background करा किंवा Add Row दाबा.');
+          showToast('फोटो अपलोड झाला! क्रॉप तपासून "पुढे जा →" दाबा.');
         };
         img.onerror = () => {
           if (isBlobUrl) {
@@ -608,13 +728,6 @@
       renderSinglePassport();
     }
 
-    function setBgColor(hex) {
-      selectedBgColor = hex;
-      const picker = document.getElementById('customBgColor');
-      if (picker) picker.value = hex;
-      renderSinglePassport();
-    }
-
     function renderSinglePassport() {
       const canvas = document.getElementById('passport-canvas');
       const ctx = canvas.getContext('2d');
@@ -671,7 +784,7 @@
     function setAIStatus(text, cls) {
       const badge = document.getElementById('ai-status-badge');
       badge.textContent = text;
-      badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + cls;
+      badge.className = 'text-[10.5px] font-bold px-2.5 py-0.5 rounded-full ' + cls;
     }
 
     function setProgress(show, label = '', pct = 0) {
@@ -828,8 +941,7 @@
         setAIStatus('Done (' + usedEngine + ')', 'bg-emerald-100 text-emerald-800');
         renderSinglePassport();
         switchRightView('photo');
-        if (window.innerWidth < 1024) switchMobileTab('right');
-        showToast('बॅकग्राउंड रिमूव्ह झाले! प्रीव्ह्यू पाहून Add Row दाबा.');
+        showToast('बॅकग्राउंड रिमूव्ह झाले! खालील रंग निवडा व "पुढे: 4×6 शीट →" दाबा.');
       } catch (err) {
         console.error(err);
         setProgress(false);
@@ -1025,7 +1137,7 @@
       renderSinglePassport();
       await loadServerLayout();
       renderSheetCanvas();
-      switchRightView('photo');
+      goToStep(1);
     });
   </script>
 </body>
