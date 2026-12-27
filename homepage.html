@@ -316,7 +316,9 @@
             justify-content: center;
         }
 
-        .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }\n\n        .token-badge {
+        .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+        .token-badge {
             background: #ecfdf5; color: #065f46; padding: 6px 13px; border-radius: 30px;
             font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 7px;
             border: 1px solid #a7f3d0; white-space: nowrap; transition: 0.2s;
@@ -416,56 +418,26 @@
             0%, 100% { box-shadow: 0 4px 14px rgba(249, 115, 22, 0.14); }
             50% { box-shadow: 0 6px 22px rgba(239, 68, 68, 0.25); }
         }
-        .expiry-alert-left {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-        }
+        .expiry-alert-left { display: flex; align-items: center; gap: 13px; }
         .expiry-alert-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            flex-shrink: 0;
+            width: 42px; height: 42px; border-radius: 12px; display: flex;
+            align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
             background: rgba(255, 255, 255, 0.85);
         }
         .alert-warn .expiry-alert-icon { color: #d97706; }
         .alert-urgent .expiry-alert-icon { color: #ea580c; }
         .alert-critical .expiry-alert-icon { color: #dc2626; }
-        .expiry-alert-text h4 {
-            font-size: 16px;
-            font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 2px;
-        }
-        .expiry-alert-text p {
-            font-size: 13.5px;
-            font-weight: 600;
-            opacity: 0.92;
-        }
+        .expiry-alert-text h4 { font-size: 16px; font-weight: 800; line-height: 1.25; margin-bottom: 2px; }
+        .expiry-alert-text p { font-size: 13.5px; font-weight: 600; opacity: 0.92; }
         .btn-alert-recharge {
-            background: linear-gradient(135deg, #f97316, #dc2626);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 9px 18px;
-            border-radius: 11px;
-            font-size: 13.5px;
-            font-weight: 800;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);
-            transition: 0.2s;
+            background: linear-gradient(135deg, #f97316, #dc2626); color: #ffffff;
+            text-decoration: none; padding: 9px 18px; border-radius: 11px; font-size: 13.5px;
+            font-weight: 800; white-space: nowrap; display: inline-flex; align-items: center;
+            gap: 7px; box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28); transition: 0.2s;
         }
         .btn-alert-recharge:hover { transform: translateY(-2px); }
 
-        .view-panel {
-            animation: fadeSlide 0.25s ease-out;
-        }
+        .view-panel { animation: fadeSlide 0.25s ease-out; }
         @keyframes fadeSlide {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -474,17 +446,9 @@
         /* ---------- VIEW 1: OPENING PAGE ---------- */
         .welcome-hero {
             background: linear-gradient(125deg, #0b132b 0%, #172554 55%, #1e40af 100%);
-            border-radius: 22px;
-            padding: 30px 32px;
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 24px;
-            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.28);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
+            border-radius: 22px; padding: 30px 32px; color: #ffffff; position: relative;
+            overflow: hidden; margin-bottom: 24px; box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.28);
+            display: flex; justify-content: space-between; align-items: center; gap: 24px;
         }
         .welcome-hero::before {
             content: ""; position: absolute; right: 14%; top: -90px; width: 320px; height: 320px;
@@ -496,7 +460,6 @@
             background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, transparent 68%);
             border-radius: 50%; pointer-events: none;
         }
-
         .hero-left { position: relative; z-index: 1; flex: 1; }
         .shop-badge {
             display: inline-flex; align-items: center; gap: 8px;
@@ -505,33 +468,19 @@
             font-size: 13px; font-weight: 700; color: #f8fafc; margin-bottom: 12px;
         }
         .shop-badge i { color: #fbbf24; }
-        .shop-title {
-            font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -0.3px;
-            margin-bottom: 8px; color: #ffffff;
-        }
-        .welcome-msg {
-            font-size: 15px; color: #dbeafe; font-weight: 500; line-height: 1.55; max-width: 560px;
-        }
+        .shop-title { font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -0.3px; margin-bottom: 8px; color: #ffffff; }
+        .welcome-msg { font-size: 15px; color: #dbeafe; font-weight: 500; line-height: 1.55; max-width: 560px; }
         .welcome-msg strong { color: #ffffff; font-weight: 700; }
-        .hero-date-chip {
-            margin-top: 14px; display: inline-flex; align-items: center; gap: 8px;
-            font-size: 13px; color: #cbd5e1; font-weight: 600;
-        }
+        .hero-date-chip { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #cbd5e1; font-weight: 600; }
         .hero-date-chip i { color: #60a5fa; }
 
         .hero-plan-box {
-            position: relative; z-index: 1;
-            background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(14px); border-radius: 18px; padding: 18px 22px;
-            min-width: 220px; text-align: center;
+            position: relative; z-index: 1; background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(14px);
+            border-radius: 18px; padding: 18px 22px; min-width: 220px; text-align: center;
         }
-        .hero-plan-box small {
-            color: #93c5fd; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
-        }
-        .hero-plan-days {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 36px; font-weight: 800; color: #ffffff; line-height: 1.1; margin: 6px 0 4px;
-        }
+        .hero-plan-box small { color: #93c5fd; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+        .hero-plan-days { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; font-weight: 800; color: #ffffff; line-height: 1.1; margin: 6px 0 4px; }
         .hero-plan-exp { font-size: 12.5px; color: #cbd5e1; margin-bottom: 12px; }
         .btn-hero-renew {
             display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -542,28 +491,12 @@
         }
         .btn-hero-renew:hover { transform: translateY(-1px); }
 
-        /* Stats Heading & 4-Card Grid */
-        .section-heading {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 14px; gap: 10px;
-        }
-        .section-heading h2 {
-            font-size: 19.5px; font-weight: 800; color: var(--text-main);
-            display: flex; align-items: center; gap: 9px;
-        }
+        .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+        .section-heading h2 { font-size: 19.5px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 9px; }
         .section-heading h2 i { color: var(--primary); }
-        .section-pill {
-            font-size: 12px; font-weight: 700; color: var(--text-muted);
-            background: #ffffff; border: 1px solid var(--border-light);
-            padding: 4px 12px; border-radius: 20px;
-        }
+        .section-pill { font-size: 12px; font-weight: 700; color: var(--text-muted); background: #ffffff; border: 1px solid var(--border-light); padding: 4px 12px; border-radius: 20px; }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-bottom: 22px;
-        }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
         .stat-card {
             background: var(--surface); border: 1px solid var(--border-light);
             border-radius: 18px; padding: 20px 18px 16px; box-shadow: var(--shadow-sm);
@@ -571,255 +504,92 @@
         }
         .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #bfdbfe; }
         .stat-accent-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
-        .bar-orange { background: linear-gradient(90deg, #f97316, #ea580c); }\n        .bar-blue { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
+        .bar-orange { background: linear-gradient(90deg, #f97316, #ea580c); }
+        .bar-blue { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
         .bar-emerald { background: linear-gradient(90deg, #10b981, #059669); }
         .bar-purple { background: linear-gradient(90deg, #8b5cf6, #6d28d9); }
 
         .stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
         .stat-label { font-size: 14px; font-weight: 700; color: var(--text-secondary); }
-        .stat-icon {
-            width: 40px; height: 40px; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center; font-size: 17px;
-        }
+        .stat-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
         .stat-value-row { display: flex; align-items: baseline; gap: 7px; margin-bottom: 10px; }
-        .stat-number {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 34px; font-weight: 800; color: var(--text-main); line-height: 1;
-        }
+        .stat-number { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 34px; font-weight: 800; color: var(--text-main); line-height: 1; }
         .stat-unit { font-size: 13.5px; font-weight: 700; color: var(--text-muted); }
-        .stat-footer {
-            font-size: 12px; color: var(--text-muted); font-weight: 600;
-            display: flex; align-items: center; gap: 6px; padding-top: 9px;
-            border-top: 1px solid var(--border-subtle);
-        }
+        .stat-footer { font-size: 12px; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 6px; padding-top: 9px; border-top: 1px solid var(--border-subtle); }
         .stat-footer i { color: var(--success); }
 
-        /* ---------- TODAY'S USED SERVICES BOX ---------- */
         .today-services-box {
-            background: var(--surface);
-            border: 1px solid var(--border-light);
-            border-radius: 18px;
-            padding: 20px 22px;
-            margin-bottom: 22px;
-            box-shadow: var(--shadow-sm);
+            background: var(--surface); border: 1px solid var(--border-light);
+            border-radius: 18px; padding: 20px 22px; margin-bottom: 22px; box-shadow: var(--shadow-sm);
         }
-        .today-box-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        .today-box-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .today-box-title .t-icon {
-            width: 36px; height: 36px; border-radius: 10px;
-            background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa;
-            display: flex; align-items: center; justify-content: center; font-size: 16px;
-        }
-        .today-box-title h3 {
-            font-size: 17px; font-weight: 800; color: var(--text-main); line-height: 1.2;
-        }
-        .today-box-title p {
-            font-size: 12.5px; color: var(--text-muted); font-weight: 600;
-        }
-        .today-box-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .today-count-pill {
-            background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-            padding: 4px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 800;
-        }
-        .btn-refresh-stats {
-            background: #f8fafc; border: 1px solid var(--border-light); color: var(--text-secondary);
-            padding: 5px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s;
-        }
+        .today-box-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+        .today-box-title { display: flex; align-items: center; gap: 10px; }
+        .today-box-title .t-icon { width: 36px; height: 36px; border-radius: 10px; background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .today-box-title h3 { font-size: 17px; font-weight: 800; color: var(--text-main); line-height: 1.2; }
+        .today-box-title p { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+        .today-box-actions { display: flex; align-items: center; gap: 8px; }
+        .today-count-pill { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 800; }
+        .btn-refresh-stats { background: #f8fafc; border: 1px solid var(--border-light); color: var(--text-secondary); padding: 5px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s; }
         .btn-refresh-stats:hover { background: #eff6ff; color: var(--primary); border-color: #93c5fd; }
 
-        .today-services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 12px;
-        }
-        .today-service-chip {
-            background: #f8fafc;
-            border: 1px solid var(--border-light);
-            border-radius: 13px;
-            padding: 12px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            transition: 0.2s;
-        }
-        .today-service-chip:hover {
-            background: #ffffff;
-            border-color: #93c5fd;
-            box-shadow: var(--shadow-xs);
-        }
-        .tsc-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-        .tsc-dot {
-            width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
-            background: #eff6ff; color: var(--primary);
-            display: flex; align-items: center; justify-content: center; font-size: 14px;
-        }
+        .today-services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+        .today-service-chip { background: #f8fafc; border: 1px solid var(--border-light); border-radius: 13px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: 0.2s; }
+        .today-service-chip:hover { background: #ffffff; border-color: #93c5fd; box-shadow: var(--shadow-xs); }
+        .tsc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .tsc-dot { width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0; background: #eff6ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 14px; }
         .tsc-meta { min-width: 0; }
-        .tsc-name {
-            font-size: 14px; font-weight: 800; color: var(--text-main);
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .tsc-detail {
-            font-size: 12px; color: var(--text-muted); font-weight: 600;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .tsc-count {
-            background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0;
-            font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 20px; flex-shrink: 0;
-        }
-        .today-empty {
-            text-align: center;
-            padding: 20px 12px;
-            color: var(--text-muted);
-            font-size: 13.5px;
-            font-weight: 600;
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 12px;
-        }
+        .tsc-name { font-size: 14px; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tsc-detail { font-size: 12px; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tsc-count { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 20px; flex-shrink: 0; }
+        .today-empty { text-align: center; padding: 20px 12px; color: var(--text-muted); font-size: 13.5px; font-weight: 600; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; }
 
-        /* Support Strip on Home */
         .whatsapp-strip {
-            background: #ffffff;
-            border: 1px solid #d1fae5;
-            border-left: 4px solid #10b981;
-            padding: 14px 20px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            box-shadow: var(--shadow-xs);
+            background: #ffffff; border: 1px solid #d1fae5; border-left: 4px solid #10b981;
+            padding: 14px 20px; border-radius: 14px; display: flex; align-items: center;
+            justify-content: space-between; gap: 14px; box-shadow: var(--shadow-xs);
         }
         .wa-left { display: flex; align-items: center; gap: 12px; color: #065f46; font-size: 14px; font-weight: 600; }
-        .wa-icon-box {
-            width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; color: #10b981;
-            display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
-        }
-        .btn-wa {
-            background: #10b981; color: #ffffff; padding: 7px 16px; border-radius: 10px;
-            text-decoration: none; font-weight: 700; font-size: 13px; white-space: nowrap;
-            display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
-        }
+        .wa-icon-box { width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .btn-wa { background: #10b981; color: #ffffff; padding: 7px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 13px; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
         .btn-wa:hover { background: #059669; }
 
         /* ---------- VIEW 2: SERVICES AREA ---------- */
         .services-view-header {
-            background: var(--surface);
-            border: 1px solid var(--border-light);
-            border-radius: 16px;
-            padding: 16px 22px;
-            margin-bottom: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            box-shadow: var(--shadow-xs);
+            background: var(--surface); border: 1px solid var(--border-light); border-radius: 16px;
+            padding: 16px 22px; margin-bottom: 22px; display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: var(--shadow-xs);
         }
         .sv-title-area { display: flex; align-items: center; gap: 12px; }
-        .sv-icon-badge {
-            width: 44px; height: 44px; border-radius: 12px;
-            background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
-            display: flex; align-items: center; justify-content: center; font-size: 19px;
-        }
+        .sv-icon-badge { width: 44px; height: 44px; border-radius: 12px; background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; display: flex; align-items: center; justify-content: center; font-size: 19px; }
         .sv-title-area h2 { font-size: 21px; font-weight: 800; color: var(--text-main); line-height: 1.2; }
         .sv-title-area p { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
 
-        .btn-back-home {
-            display: inline-flex; align-items: center; gap: 7px;
-            padding: 8px 15px; border-radius: 10px;
-            background: #f8fafc; border: 1px solid var(--border-light);
-            color: var(--text-secondary); font-size: 13.5px; font-weight: 700;
-            cursor: pointer; transition: 0.2s;
-        }
+        .btn-back-home { display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border-light); color: var(--text-secondary); font-size: 13.5px; font-weight: 700; cursor: pointer; transition: 0.2s; }
         .btn-back-home:hover { background: #eff6ff; color: var(--primary); border-color: #93c5fd; }
 
-        /* Service Cards Grid */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; margin-bottom: 24px; }
         .service-card {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 18px;
-            border: 1px solid var(--border-light);
-            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: var(--shadow-xs);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-align: left;
-            cursor: pointer;
+            background: var(--surface); border-radius: 16px; padding: 18px;
+            border: 1px solid var(--border-light); transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-xs); display: flex; flex-direction: column;
+            align-items: flex-start; text-align: left; cursor: pointer;
         }
-        .service-card:hover {
-            transform: translateY(-4px);
-            border-color: #93c5fd;
-            box-shadow: var(--shadow-md);
-        }
-        .card-top-row {
-            width: 100%; display: flex; align-items: flex-start;
-            justify-content: space-between; gap: 10px; margin-bottom: 14px;
-        }
-        .service-icon-box {
-            width: 46px; height: 46px; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center; font-size: 20px;
-            transition: transform 0.22s ease;
-        }
+        .service-card:hover { transform: translateY(-4px); border-color: #93c5fd; box-shadow: var(--shadow-md); }
+        .card-top-row { width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+        .service-icon-box { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: transform 0.22s ease; }
         .service-card:hover .service-icon-box { transform: scale(1.08); }
 
-        .service-cost-badge {
-            background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;
-            padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700;
-            display: inline-flex; align-items: center; gap: 4px;
-        }
+        .service-cost-badge { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
         .service-cost-badge.badge-tool { background: #fffbeb; color: #b45309; border-color: #fde68a; }
         .service-cost-badge.badge-pro { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
         .service-cost-badge.badge-new { background: #fdf2f8; color: #be185d; border-color: #fbcfe8; }
 
         .service-card h3 { font-size: 16.5px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
         .service-sub { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 16px; line-height: 1.4; }
-
-        .card-action-footer {
-            margin-top: auto; width: 100%; padding-top: 12px; border-top: 1px solid var(--border-subtle);
-            display: flex; align-items: center; justify-content: space-between;
-            font-size: 13px; font-weight: 700; color: var(--primary);
-        }
-        .card-action-arrow {
-            width: 26px; height: 26px; border-radius: 8px;
-            background: #eff6ff; color: var(--primary);
-            display: flex; align-items: center; justify-content: center; font-size: 11px; transition: 0.2s;
-        }
+        .card-action-footer { margin-top: auto; width: 100%; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--primary); }
+        .card-action-arrow { width: 26px; height: 26px; border-radius: 8px; background: #eff6ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 11px; transition: 0.2s; }
         .service-card:hover .card-action-arrow { background: var(--primary); color: #ffffff; transform: translateX(3px); }
 
-        /* Soft Icon Colors */
         .ico-orange { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
         .ico-blue   { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
         .ico-red    { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
@@ -832,37 +602,16 @@
         .ico-cyan   { background: #ecfeff; color: #0891b2; border: 1px solid #a5f3fc; }
         .ico-emerald { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
 
-        .empty-state {
-            display: none; text-align: center; background: var(--surface);
-            border: 1px dashed #cbd5e1; border-radius: 18px; padding: 48px 20px;
-        }
+        .empty-state { display: none; text-align: center; background: var(--surface); border: 1px dashed #cbd5e1; border-radius: 18px; padding: 48px 20px; }
         .empty-state i { font-size: 36px; color: #94a3b8; margin-bottom: 10px; }
         .empty-state h3 { font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
         .empty-state p { color: var(--text-muted); font-size: 14px; margin-bottom: 14px; }
 
-        /* Compact Footer */
-        footer {
-            margin-top: auto;
-            padding: 16px 32px;
-            border-top: 1px solid var(--border-light);
-            background: rgba(255, 255, 255, 0.78);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
+        footer { margin-top: auto; padding: 16px 32px; border-top: 1px solid var(--border-light); background: rgba(255, 255, 255, 0.78); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
         .footer-links a { color: var(--text-secondary); text-decoration: none; margin-left: 14px; }
         .footer-links a:hover { color: var(--primary); }
 
-        /* ================= RESPONSIVE ================= */
-        @media (max-width: 1180px) {
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
+        @media (max-width: 1180px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 1080px) {
             .main-wrapper { margin-left: 0; }
             .left-sidebar { transform: translateX(-100%); }
@@ -870,7 +619,6 @@
             .close-left-btn { display: flex; }
             .btn-mobile-menu { display: inline-flex; }
         }
-
         @media (max-width: 820px) {
             .topbar { padding: 12px 16px; flex-wrap: wrap; }
             .topbar-left { width: 100%; max-width: 100%; }
@@ -937,16 +685,26 @@
                     <span class="count-pill">२</span>
                 </button>
 
-                <!-- लग्न पत्रिका (३ बौद्ध + ३ हिंदू + २ मुस्लीम फॉरमॅट्स) -->
                 <button class="heading-btn" data-view="wedding" onclick="switchView('wedding')">
                     <span class="heading-btn-left"><i class="fas fa-heart"></i> लग्न पत्रिका</span>
                     <span class="count-pill">८</span>
                 </button>
 
-                <!-- 🟢 लग्न बायोडाटा (३ फॉरमॅट्स) -->
                 <button class="heading-btn" data-view="biodata" onclick="switchView('biodata')">
                     <span class="heading-btn-left"><i class="fas fa-id-card-clip"></i> लग्न बायोडाटा</span>
                     <span class="count-pill">३</span>
+                </button>
+
+                <!-- 🟢 स्वतंत्र रेझ्युमे / CV मेकर विभाग -->
+                <button class="heading-btn" data-view="resume" onclick="switchView('resume')">
+                    <span class="heading-btn-left"><i class="fas fa-file-lines"></i> रेझ्युमे / CV मेकर</span>
+                    <span class="count-pill">१</span>
+                </button>
+
+                <!-- 🟢 स्वतंत्र पासपोर्ट फोटो मेकर विभाग -->
+                <button class="heading-btn" data-view="passport" onclick="switchView('passport')">
+                    <span class="heading-btn-left"><i class="fas fa-camera-retro"></i> पासपोर्ट फोटो मेकर</span>
+                    <span class="count-pill">१</span>
                 </button>
 
                 <button class="heading-btn" data-view="tools" onclick="switchView('tools')">
@@ -996,7 +754,7 @@
 
                     <div class="search-box">
                         <i class="fas fa-search search-icon"></i>
-                        <input type="text" id="serviceSearch" placeholder="कोणतीही सेवा शोधा... (उदा. आधार, नमुना ३, गॅझेट, लग्नपत्रिका, बायोडाटा)" oninput="handleSearch(this.value)">
+                        <input type="text" id="serviceSearch" placeholder="कोणतीही सेवा शोधा... (उदा. आधार, बायोडाटा, रेझ्युमे, पासपोर्ट फोटो)" oninput="handleSearch(this.value)">
                         <button class="search-clear" id="searchClearBtn" onclick="clearSearch()"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
@@ -1057,7 +815,7 @@
                             </div>
                             <h1 class="shop-title" id="heroShopName">QuickIDPrint केंद्र</h1>
                             <p class="welcome-msg">
-                                नमस्कार, <strong id="heroWelcomeName">ऑपरेटर</strong>! QuickIDPrint स्मार्ट डॅशबोर्डवर तुमचे हार्दिक स्वागत आहे. डाव्या बाजूच्या सेवा विभागावर (आयडी कार्ड्स, घोषणापत्रे, वैधता, गॅझेट, लग्न पत्रिका, बायोडाटा, टूल्स) क्लिक करून त्वरित काम सुरू करा.
+                                नमस्कार, <strong id="heroWelcomeName">ऑपरेटर</strong>! QuickIDPrint स्मार्ट डॅशबोर्डवर तुमचे हार्दिक स्वागत आहे. डाव्या बाजूच्या सेवा विभागावर (आयडी कार्ड्स, घोषणापत्रे, वैधता, गॅझेट, लग्न पत्रिका, बायोडाटा, रेझ्युमे, पासपोर्ट फोटो, टूल्स) क्लिक करून त्वरित काम सुरू करा.
                             </p>
                             <div class="hero-date-chip">
                                 <i class="far fa-calendar-check"></i>
@@ -1336,7 +1094,6 @@
                     <!-- Category 5: Wedding Cards (8: 3 Buddhist + 3 Hindu + 2 Muslim) -->
                     <div class="service-category-block" data-category="wedding">
                         <div class="services-grid">
-                            <!-- Buddhist (3) -->
                             <div class="service-card" data-keywords="wedding lagna patrika buddhist bauddh बौद्ध लग्नपत्रिका मंगल परिणय format 1" onclick="handleServiceRedirect('बौद्ध लग्नपत्रिका (फॉरमॅट १)', 'wedding_buddhist_1.html')">
                                 <div class="card-top-row"><div class="service-icon-box ico-blue"><i class="fas fa-dharmachakra"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
                                 <h3>बौद्ध लग्नपत्रिका (फॉरमॅट १)</h3><div class="service-sub">शाही मंडला, बुद्ध प्रतिमा व ३ फोटो लेआउट (HD PNG)</div>
@@ -1352,8 +1109,6 @@
                                 <h3>बौद्ध लग्नपत्रिका (फॉरमॅट ३)</h3><div class="service-sub">शाही मेहराब, जाळी पॅटर्न व कमळ नक्षी (PNG &amp; PDF)</div>
                                 <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
-                            <!-- Hindu (3) -->
                             <div class="service-card" data-keywords="wedding lagna patrika hindu हिंदू लग्नपत्रिका शुभविवाह botanical floral ganesh format 1" onclick="handleServiceRedirect('हिंदू लग्नपत्रिका (फॉरमॅट १)', 'wedding_hindu_1.html')">
                                 <div class="card-top-row"><div class="service-icon-box ico-emerald"><i class="fas fa-om"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
                                 <h3>हिंदू लग्नपत्रिका (फॉरमॅट १)</h3><div class="service-sub">मॉडर्न बोटॅनिकल फ्लोरल, श्री गणेश मेडलियन व हळद (HD PNG)</div>
@@ -1369,8 +1124,6 @@
                                 <h3>हिंदू लग्नपत्रिका (फॉरमॅट ३)</h3><div class="service-sub">झेंडूचे तोरण, तबला-डग्गा व शाही रिबन (PNG &amp; PDF)</div>
                                 <div class="card-action-footer"><span>पत्रिका बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-
-                            <!-- Muslim (2) -->
                             <div class="service-card" data-keywords="wedding lagna patrika muslim nikah निकाह जश्ने शादी जश्ने-शादी jashne shadi मुस्लीम format 1" onclick="handleServiceRedirect('मुस्लीम लग्नपत्रिका (फॉरमॅट १)', 'wedding_muslim_1.html')">
                                 <div class="card-top-row"><div class="service-icon-box ico-green"><i class="fas fa-moon"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
                                 <h3>मुस्लीम लग्नपत्रिका (फॉरमॅट १)</h3><div class="service-sub">जश्ने-शादी, गुलाबाचे गुच्छ व स्मार्ट फील्ड ट्रॅकर (PNG &amp; PDF)</div>
@@ -1384,7 +1137,7 @@
                         </div>
                     </div>
 
-                    <!-- 🟢 Category 6: Marriage Biodata (3 Formats) -->
+                    <!-- Category 6: Marriage Biodata (3 Formats) -->
                     <div class="service-category-block" data-category="biodata">
                         <div class="services-grid">
                             <div class="service-card" data-keywords="marriage biodata lagna बायोडाटा लग्न बायोडाटा परिचयपत्र format 1 marathi english a4 pdf png" onclick="handleServiceRedirect('लग्न बायोडाटा (फॉरमॅट १)', 'biodata_format1.html')">
@@ -1392,20 +1145,42 @@
                                 <h3>लग्न बायोडाटा (फॉरमॅट १)</h3><div class="service-sub">क्लासिक A4 बॉर्डर, ऑप्शनल फोटो, मराठी/English (PNG &amp; PDF)</div>
                                 <div class="card-action-footer"><span>बायोडाटा बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-                            <div class="service-card" data-keywords="marriage biodata lagna बायोडाटा लग्न बायोडाटा परिचयपत्र format 2 marathi english a4 pdf png" onclick="handleServiceRedirect('लग्न बायोडाटा (फॉरमॅट २)', 'biodata_format2.html')">
-                                <div class="card-top-row"><div class="service-icon-box ico-purple"><i class="fas fa-user-tie"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
-                                <h3>लग्न बायोडाटा (फॉरमॅट २)</h3><div class="service-sub">मॉडर्न व आकर्षक विवाह परिचयपत्र (A4 Print, PNG &amp; PDF)</div>
+                            <div class="service-card" data-keywords="marriage biodata lagna बायोडाटा लग्न बायोडाटा परिचयपत्र format 2 royal arch marathi english a4 pdf png" onclick="handleServiceRedirect('लग्न बायोडाटा (फॉरमॅट २)', 'biodata_format2.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-purple"><i class="fas fa-crown"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>लग्न बायोडाटा (फॉरमॅट २)</h3><div class="service-sub">Royal Arch डिझाइन, ऑप्शनल फोटो (A4 Print, PNG &amp; PDF)</div>
                                 <div class="card-action-footer"><span>बायोडाटा बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
-                            <div class="service-card" data-keywords="marriage biodata lagna बायोडाटा लग्न बायोडाटा परिचयपत्र format 3 marathi english a4 pdf png" onclick="handleServiceRedirect('लग्न बायोडाटा (फॉरमॅट ३)', 'biodata_format3.html')">
+                            <div class="service-card" data-keywords="marriage biodata lagna बायोडाटा लग्न बायोडाटा परिचयपत्र format 3 modern two column marathi english a4 pdf png" onclick="handleServiceRedirect('लग्न बायोडाटा (फॉरमॅट ३)', 'biodata_format3.html')">
                                 <div class="card-top-row"><div class="service-icon-box ico-amber"><i class="fas fa-gem"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
-                                <h3>लग्न बायोडाटा (फॉरमॅट ३)</h3><div class="service-sub">प्रीमियम शाही डिझाइन विवाह बायोडाटा (A4 Print, PNG &amp; PDF)</div>
+                                <h3>लग्न बायोडाटा (फॉरमॅट ३)</h3><div class="service-sub">Modern Two-Column डिझाइन (A4 Print, PNG &amp; PDF)</div>
                                 <div class="card-action-footer"><span>बायोडाटा बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Category 7: Quick & Pro Tools (4) -->
+                    <!-- 🟢 Category 7: Resume / CV Maker (1) -->
+                    <div class="service-category-block" data-category="resume">
+                        <div class="services-grid">
+                            <div class="service-card" data-keywords="resume cv रेझ्युमे बायोडाटा नोकरी ats basic box modern classic executive pdf png a4" onclick="handleServiceRedirect('Resume Maker Pro', 'resume_maker.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-indigo"><i class="fas fa-file-lines"></i></div><span class="service-cost-badge badge-new"><i class="fas fa-star"></i> नवीन</span></div>
+                                <h3>Resume Maker Pro (४ टेम्पलेट्स)</h3><div class="service-sub">Basic Box Table, Modern, Classic ATS व Executive (A4 PDF &amp; PNG)</div>
+                                <div class="card-action-footer"><span>रेझ्युमे बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 🟢 Category 8: Passport Photo Maker (1) -->
+                    <div class="service-category-block" data-category="passport">
+                        <div class="services-grid">
+                            <div class="service-card" data-keywords="passport photo maker पासपोर्ट फोटो 4x6 a4 background remove sheet print" onclick="handleServiceRedirect('Passport Photo Maker Pro', 'passport_photo.html')">
+                                <div class="card-top-row"><div class="service-icon-box ico-cyan"><i class="fas fa-camera-retro"></i></div><span class="service-cost-badge badge-pro"><i class="fas fa-crown" style="color: #f59e0b;"></i> प्रो टूल</span></div>
+                                <h3>Passport Photo Maker Pro</h3><div class="service-sub">ऑटो बॅकग्राउंड रिमूव्ह, 4x6 व A4 पासपोर्ट फोटो शीट प्रिंटिंग</div>
+                                <div class="card-action-footer"><span>फोटो बनवा</span><span class="card-action-arrow"><i class="fas fa-arrow-right"></i></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category 9: Quick & Pro Tools (4) -->
                     <div class="service-category-block" data-category="tools">
                         <div class="services-grid">
                             <div class="service-card" data-keywords="whatsapp print crop scanner doc व्हॉट्सॲप डॉक्युमेंट" onclick="handleServiceRedirect('WhatsApp डॉक्युमेंट प्रिंट', 'whatsapp_print.html')">
@@ -1490,6 +1265,16 @@
                 title: "लग्न बायोडाटा मेकर (Marriage Biodata)",
                 subtitle: "एकूण ३ आकर्षक बायोडाटा फॉरमॅट्स उपलब्ध आहेत (A4 Print, PNG व PDF)",
                 icon: "fas fa-id-card-clip"
+            },
+            resume: {
+                title: "रेझ्युमे / CV मेकर (Resume Maker Pro)",
+                subtitle: "४ प्रोफेशनल टेम्पलेट्स — Basic Box, Modern, Classic ATS व Executive",
+                icon: "fas fa-file-lines"
+            },
+            passport: {
+                title: "पासपोर्ट फोटो मेकर (Passport Photo Pro)",
+                subtitle: "ऑटो बॅकग्राउंड रिमूव्ह व अचूक 4x6 / A4 पासपोर्ट फोटो शीट प्रिंटिंग",
+                icon: "fas fa-camera-retro"
             },
             tools: {
                 title: "क्विक व प्रो टूल्स (Utility Tools)",
@@ -1758,7 +1543,6 @@
             syncFreshUserStatus(user);
             fetchUserStats(false);
 
-            // शेवटी उघडलेला विभाग (उदा. लग्न बायोडाटा / लग्न पत्रिका) पुन्हा उघडा
             const savedView = sessionStorage.getItem('quickid_active_view');
             if (savedView && savedView !== 'home' && categoryMeta[savedView]) {
                 switchView(savedView);
