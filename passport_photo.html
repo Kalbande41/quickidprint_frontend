@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ================= STRONG SEO META TAGS ================= -->
+  <title>Passport Photo Maker Pro – Auto BG Remove &amp; 4×6 Sheet Print | QuickIDPrint</title>
+  <meta name="description" content="ऑनलाइन पासपोर्ट साईझ फोटो मेकर – AI बॅकग्राउंड रिमूव्ह (IMG.LY + MediaPipe HD), कस्टम बॅकग्राउंड कलर, 4×6 शीट (Row Add/Remove), 300 DPI PNG, PDF आणि डायरेक्ट प्रिंट." />
+  <meta name="keywords" content="passport photo maker india, 4x6 passport photo sheet, ai background remover passport photo, passport size photo print 300 dpi, पासपोर्ट फोटो मेकर, बॅकग्राउंड रिमूव्ह पासपोर्ट फोटो, quickidprint" />
+  <meta name="author" content="QuickIDPrint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://quickidprint.netlify.app/passport_photo.html" />
+  <meta name="theme-color" content="#1d4ed8" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quickidprint.netlify.app/passport_photo.html" />
+  <meta property="og:title" content="Passport Photo Maker Pro (4×6 Sheet • AI BG Remover) | QuickIDPrint" />
+  <meta property="og:description" content="AI ने बॅकग्राउंड काढा, रंग बदला आणि अचूक 4×6 पासपोर्ट फोटो शीट 300 DPI PNG / PDF मध्ये डाउनलोड करा." />
+  <meta property="og:site_name" content="QuickIDPrint" />
+  <meta property="og:locale" content="mr_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Passport Photo Maker Pro – 4×6 Sheet &amp; AI BG Remover | QuickIDPrint" />
+  <meta name="twitter:description" content="ऑटो AI बॅकग्राउंड रिमूव्हसह 4×6 पासपोर्ट फोटो शीट काही सेकंदात तयार करा." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuickIDPrint - Passport Photo Maker Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://quickidprint.netlify.app/passport_photo.html",
+    "description": "क्लायंट-साईड AI बॅकग्राउंड रिमूव्हर (IMG.LY + MediaPipe HD) सह 4×6 इंच 300 DPI पासपोर्ट फोटो शीट तयार करण्याचे ऑनलाइन साधन.",
+    "inLanguage": ["mr", "en"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Portal Config -->
+  <script src="config.js"></script>
+
+  <!-- jsPDF for 4x6 Print-Ready PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+    .checker-bg {
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    .file-input-safe {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    @media print {
+      @page { size: 4in 6in; margin: 0; }
+      body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #print-only-wrap {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 4in !important;
+        height: 6in !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #print-img {
+        width: 4in !important;
+        height: 6in !important;
+        object-fit: contain !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Safe Global File Input (100% Browser Side) -->
+  <input type="file" id="photoInput" accept="image/png, image/jpeg, image/jpg, image/webp, image/*" class="file-input-safe" />
+
+  <!-- Print-Only Container -->
+  <div id="print-only-wrap" class="hidden">
+    <img id="print-img" src="" alt="4x6 Passport Sheet" />
+  </div>
+
+  <!-- Top Header Bar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="homepage.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg transition">
+          <i class="fas fa-arrow-left"></i> <span class="hidden sm:inline">डॅशबोर्ड</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-900 flex items-center justify-center text-white shadow-sm">
+          <i class="fas fa-camera-retro text-sm"></i>
+        </div>
+        <div class="hidden md:block">
+          <h1 class="text-base font-bold text-slate-800 leading-tight">Passport Photo Maker Pro</h1>
+          <p class="text-[11px] text-slate-500">Dual AI BG Remover • 4×6 Sheet (Row Add/Remove)</p>
+        </div>
+      </div>
+
+      <!-- Mobile Tab Switcher -->
+      <div class="flex lg:hidden bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button type="button" id="tab-editor-btn" onclick="switchMobileTab('editor')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-blue-800 shadow-sm">Controls</button>
+        <button type="button" id="tab-right-btn" onclick="switchMobileTab('right')" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600">Preview</button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span id="navDaysBadge" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <i class="fas fa-shield-check"></i> तपासत आहे...
+        </span>
+        <button type="button" onclick="clearEntireSheet()" class="hidden sm:inline-flex items-center px-2.5 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition">
+          Clear
+        </button>
+        <button type="button" onclick="printSheet()" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl shadow-sm transition">
+          <i class="fas fa-print"></i> Print
+        </button>
+        <button type="button" onclick="downloadPDF()" class="inline-flex items-center gap-1 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm transition">
+          <i class="fas fa-file-pdf"></i> PDF
+        </button>
+        <button type="button" onclick="downloadPNG()" class="inline-flex items-center gap-1 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-blue-700 to-indigo-800 hover:from-blue-800 hover:to-indigo-900 rounded-xl shadow-md transition">
+          <i class="fas fa-image"></i> PNG
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="no-print flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto overflow-hidden">
+
+    <!-- LEFT PANEL: Simple 3-Step Controls -->
+    <aside id="editor-panel" class="w-full lg:w-[440px] xl:w-[470px] bg-white border-r border-slate-200 lg:h-[calc(100vh-4rem)] overflow-y-auto custom-scroll p-4 sm:p-5 space-y-4">
+
+      <!-- STEP 1: Upload & Adjust -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold">1</span>
+            Photo Upload &amp; Crop
+          </h2>
+          <button type="button" onclick="triggerFileSelect()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-sm transition cursor-pointer">
+            <span>+ Select Photo</span>
+          </button>
+        </div>
+
+        <div id="drop-zone" onclick="triggerFileSelect()" class="cursor-pointer border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/40 hover:bg-blue-50 rounded-xl p-3 flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-white border border-blue-200 flex items-center justify-center text-blue-700 shrink-0">
+              <i class="fas fa-cloud-arrow-up"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="upload-file-name" class="text-xs font-bold text-slate-700 truncate">इथे क्लिक करून फोटो निवडा (JPG / PNG)</p>
+              <p id="upload-file-sub" class="text-[10px] text-slate-500">किंवा फोटो इथे Drag &amp; Drop करा</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold text-blue-700 shrink-0">Browse</span>
+        </div>
+
+        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2.5">
+          <div>
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+              <span>Zoom</span><span id="zoomLbl" class="text-blue-800 font-bold">100%</span>
+            </div>
+            <input type="range" id="zoomSlider" min="50" max="250" value="100" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-600">
+                <span>Left-Right</span><span id="posXLbl" class="text-blue-800 font-bold">0</span>
+              </div>
+              <input type="range" id="posXSlider" min="-150" max="150" value="0" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-600">
+                <span>Up-Down</span><span id="posYLbl" class="text-blue-800 font-bold">0</span>
+              </div>
+              <input type="range" id="posYSlider" min="-150" max="150" value="0" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-600">
+                <span>Brightness</span><span id="brightLbl" class="text-blue-800 font-bold">100%</span>
+              </div>
+              <input type="range" id="brightSlider" min="70" max="140" value="100" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[10px] font-semibold text-slate-600">
+                <span>Contrast</span><span id="contrastLbl" class="text-blue-800 font-bold">100%</span>
+              </div>
+              <input type="range" id="contrastSlider" min="70" max="140" value="100" oninput="renderSinglePassport()" class="w-full accent-blue-700 cursor-pointer" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="photoBorder" checked onchange="renderSinglePassport()" class="accent-blue-700" />
+              <span>Thin Border</span>
+            </label>
+            <button type="button" onclick="resetAdjustments()" class="text-[11px] font-semibold text-blue-700 hover:underline">Reset Crop</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Upgraded Dual AI Background Remover -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold">2</span>
+            AI Background Remove &amp; Color
+          </h2>
+          <span id="ai-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">Ready</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">AI Engine (2 Libraries)</label>
+            <select id="aiEngine" class="w-full text-xs font-semibold border border-slate-300 rounded-xl px-2 py-2 bg-white">
+              <option value="auto">Auto (IMG.LY → MediaPipe HD)</option>
+              <option value="imgly">1: IMG.LY Studio AI (Best)</option>
+              <option value="mediapipe_hd">2: MediaPipe HD (Ultra Fast)</option>
+            </select>
+          </div>
+          <div class="flex flex-col justify-end">
+            <button type="button" id="removeBgBtn" onclick="runBackgroundRemoval()" class="w-full py-2 px-3 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+              <span id="removeBgBtnText">✨ Remove Background</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="ai-progress-wrap" class="hidden space-y-1">
+          <div class="flex justify-between text-[10px] font-semibold text-indigo-800">
+            <span id="ai-progress-label">Loading AI model...</span>
+            <span id="ai-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-indigo-100 rounded-full overflow-hidden">
+            <div id="ai-progress-bar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <div id="cutout-controls" class="hidden bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+          <div class="flex-1">
+            <div class="flex justify-between text-[10px] font-semibold text-slate-600">
+              <span>Edge Softness</span><span id="edgeLbl" class="text-blue-800 font-bold">0.5px</span>
+            </div>
+            <input type="range" id="edgeBlur" min="0" max="3" step="0.5" value="0.5" oninput="reapplyCutoutEdge()" class="w-full accent-indigo-600 cursor-pointer" />
+          </div>
+          <button type="button" onclick="restoreOriginalPhoto()" class="px-2.5 py-1.5 text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg shrink-0">
+            Original
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Background Color निवडा</label>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="setBgColor('#ffffff')" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-white shadow-sm hover:scale-105 transition" title="White"></button>
+            <button type="button" onclick="setBgColor('#dbeafe')" class="w-7 h-7 rounded-full border-2 border-slate-300 shadow-sm hover:scale-105 transition" style="background:#dbeafe;" title="Soft Sky"></button>
+            <button type="button" onclick="setBgColor('#60a5fa')" class="w-7 h-7 rounded-full border-2 border-slate-300 shadow-sm hover:scale-105 transition" style="background:#60a5fa;" title="Passport Blue"></button>
+            <button type="button" onclick="setBgColor('#1d4ed8')" class="w-7 h-7 rounded-full border-2 border-slate-300 shadow-sm hover:scale-105 transition" style="background:#1d4ed8;" title="Royal Blue"></button>
+            <button type="button" onclick="setBgColor('#e2e8f0')" class="w-7 h-7 rounded-full border-2 border-slate-300 shadow-sm hover:scale-105 transition" style="background:#e2e8f0;" title="Light Grey"></button>
+            <button type="button" onclick="setBgColor('#dc2626')" class="w-7 h-7 rounded-full border-2 border-slate-300 shadow-sm hover:scale-105 transition" style="background:#dc2626;" title="Red"></button>
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-xl border border-slate-300 bg-white cursor-pointer text-[11px] font-semibold text-slate-700">
+              <span>Custom</span>
+              <input type="color" id="customBgColor" value="#ffffff" oninput="setBgColor(this.value)" class="w-4 h-4 border-0 p-0 cursor-pointer bg-transparent" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Row-by-Row Insert with Add & Remove Row Buttons -->
+      <section class="border border-slate-200 rounded-2xl p-4 bg-slate-50/50 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-bold">3</span>
+            4×6 Sheet मध्ये Row Insert करा
+          </h2>
+          <span id="filled-count-lbl" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">0 / 3 Photos</span>
+        </div>
+
+        <!-- Add / Remove Row Buttons (Max 4 Rows) -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnAddRow" onclick="addSheetRow()" class="py-2 px-3 text-xs font-bold text-blue-900 bg-blue-100 hover:bg-blue-200 border border-blue-200 rounded-xl transition flex items-center justify-center gap-1">
+            <i class="fas fa-plus"></i> Row जोडा (Add)
+          </button>
+          <button type="button" id="btnRemoveRow" onclick="removeLastSheetRow()" class="py-2 px-3 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition flex items-center justify-center gap-1">
+            <i class="fas fa-minus"></i> Row काढा (Remove)
+          </button>
+        </div>
+
+        <!-- Quick Fill Actions -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="insertNextEmptyRow()" class="py-2 px-3 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl shadow-sm transition">
+            + Next Row भरा (3)
+          </button>
+          <button type="button" id="btnFillAll" onclick="fillAllRows()" class="py-2 px-3 text-xs font-bold text-indigo-900 bg-indigo-100 hover:bg-indigo-200 rounded-xl transition">
+            सर्व Rows भरा (3)
+          </button>
+        </div>
+
+        <!-- Dynamic Row Controls -->
+        <div class="space-y-1.5" id="row-controls-list"></div>
+
+        <label class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
+          <span class="text-xs font-semibold text-slate-700">Cutting Lines (फक्त भरलेल्या Rows साठी):</span>
+          <input type="checkbox" id="showCutLines" checked onchange="renderSheetCanvas()" class="w-4 h-4 accent-blue-700" />
+        </label>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT PANEL: Dual View -->
+    <section id="right-panel" class="hidden lg:flex flex-1 bg-slate-300/80 lg:h-[calc(100vh-4rem)] overflow-auto custom-scroll p-4 sm:p-6 flex-col items-center justify-start">
+
+      <div class="mb-4 flex items-center gap-1 bg-white p-1 rounded-2xl shadow-sm border border-slate-200">
+        <button type="button" id="view-photo-btn" onclick="switchRightView('photo')" class="px-4 py-1.5 text-xs font-bold rounded-xl bg-blue-700 text-white shadow-sm transition">
+          1. Photo Preview (मोठा)
+        </button>
+        <button type="button" id="view-sheet-btn" onclick="switchRightView('sheet')" class="px-4 py-1.5 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition">
+          2. 4×6 Sheet (3×4 Grid)
+        </button>
+      </div>
+
+      <!-- VIEW 1: LARGE SINGLE PHOTO PREVIEW -->
+      <div id="large-preview-view" class="my-auto flex flex-col items-center bg-white p-5 sm:p-6 rounded-2xl shadow-xl border border-slate-200 max-w-[440px] w-full">
+        <div class="w-full flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-slate-700">Passport Photo Preview (35 × 45 mm)</span>
+          <span class="text-[10px] font-semibold text-slate-400">High-Res Check</span>
+        </div>
+
+        <div onclick="if(!originalImage) triggerFileSelect();" class="checker-bg rounded-xl overflow-hidden border-2 border-slate-300 shadow-md cursor-pointer" style="width: 315px; height: 405px;">
+          <canvas id="passport-canvas" width="350" height="450" class="w-full h-full block"></canvas>
+        </div>
+
+        <div class="w-full grid grid-cols-2 gap-2.5 mt-4">
+          <button type="button" onclick="confirmPhotoAndInsertNext()" class="py-2.5 px-3 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 rounded-xl shadow-md transition">
+            ✓ OK &amp; Row भरा
+          </button>
+          <button type="button" onclick="switchRightView('sheet')" class="py-2.5 px-3 text-xs sm:text-sm font-bold text-blue-900 bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-xl transition">
+            ✓ OK — 4×6 Page पहा
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 2: 4x6 INCH BLANK / DYNAMIC SHEET -->
+      <div id="sheet-view" class="hidden my-auto flex-col items-center">
+        <div class="mb-2.5 flex items-center gap-2.5 text-xs font-bold text-slate-700 bg-white/90 px-4 py-1.5 rounded-full shadow-sm">
+          <span>4 × 6 Inch Page</span>
+          <span>•</span>
+          <span id="grid-label">1 × 3 Photos</span>
+          <span>•</span>
+          <span class="text-emerald-700">300 DPI</span>
+        </div>
+
+        <div class="bg-white p-2 rounded-md shadow-2xl border border-slate-300">
+          <canvas id="sheet-canvas" width="1200" height="1800" class="block w-full max-w-[420px] h-auto border border-slate-200"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium">
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const PORTAL_BACKEND_URL = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+      ? BACKEND_URL
+      : 'https://quickidprint-backend.onrender.com';
+
+    const MAX_ROWS = 4;
+    let currentUser = null;
+    let originalImage = null;
+    let currentObjectUrl = null;
+    let rawCutoutSource = null;
+    let processedCutoutCanvas = null;
+    let useCutout = false;
+    let selectedBgColor = '#ffffff';
+    let currentRightView = 'photo';
+
+    // Dynamic rows (Starts with 1 clean row; Add/Remove up to 4 rows)
+    const sheetRows = [null];
+
+    // Lazy-loaded client-side AI instances (0% Render server load)
+    let imglyModule = null;
+    let mpSegmenter = null;
+
+    /* ================= DD/MM/YYYY SAFE AUTH GUARD ================= */
+    function calcRemainingDays(expireDateStr, fallbackDays) {
+      if (expireDateStr && typeof expireDateStr === 'string') {
+        let expDate = null;
+        const clean = expireDateStr.trim();
+        if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(clean)) {
+          const [d, m, y] = clean.split('/').map(Number);
+          expDate = new Date(y, m - 1, d);
+        } else if (/^\d{4}-\d{2}-\d{2}/.test(clean)) {
+          const [y, m, d] = clean.slice(0, 10).split('-').map(Number);
+          expDate = new Date(y, m - 1, d);
+        } else {
+          const parsed = new Date(clean);
+          if (!isNaN(parsed.getTime())) expDate = parsed;
+        }
+        if (expDate && !isNaN(expDate.getTime())) {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          expDate.setHours(0, 0, 0, 0);
+          return Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+        }
+      }
+      return typeof fallbackDays === 'number' ? fallbackDays : 0;
+    }
+
+    function initAuth() {
+      const uStr = localStorage.getItem('quickid_user');
+      if (!uStr) {
+        alert('कृपया प्रथम लॉगिन करा!');
+        window.location.replace('login.html');
+        return false;
+      }
+      try { currentUser = JSON.parse(uStr); }
+      catch (e) { localStorage.removeItem('quickid_user'); window.location.replace('login.html'); return false; }
+
+      const isAdmin = currentUser.role === 'admin' || currentUser.mobile === '9999999999';
+      const daysLeft = isAdmin ? 9999 : calcRemainingDays(currentUser.expireDate, currentUser.remainingDays);
+      if (!isAdmin && daysLeft <= 0) {
+        alert('ही सेवा वापरण्यासाठी तुमचा प्लॅन ॲक्टिव्ह असणे आवश्यक आहे. कृपया रिचार्ज करा!');
+        window.location.replace('recharge.html');
+        return false;
+      }
+      const badge = document.getElementById('navDaysBadge');
+      if (isAdmin) badge.innerHTML = '<i class="fas fa-crown"></i> ॲडमिन';
+      else {
+        badge.innerHTML = `<i class="fas fa-calendar-check"></i> ${daysLeft} दिवस`;
+        if (daysLeft <= 3) {
+          badge.className = 'hidden xl:inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+        }
+      }
+      return true;
+    }
+
+    /* ================= SILENT SERVICE LOGGING ================= */
+    function logServiceSilently(actionLabel) {
+      if (!currentUser || !currentUser.mobile) return;
+      try {
+        const filledPhotos = sheetRows.filter(Boolean).length * 3;
+        const fd = new FormData();
+        fd.append('mobile', currentUser.mobile);
+        fd.append('serviceCategory', 'Passport Photo');
+        fd.append('serviceDetails', `4x6 Sheet (${filledPhotos} photos) - ${actionLabel}`);
+        fetch(`${PORTAL_BACKEND_URL}/api/log-service`, { method: 'POST', body: fd }).catch(() => {});
+      } catch (e) {}
+    }
+
+    /* ================= SAFE PHOTO UPLOAD ================= */
+    function triggerFileSelect() {
+      const inp = document.getElementById('photoInput');
+      inp.value = '';
+      inp.click();
+    }
+
+    function processUploadedFile(file) {
+      if (!file) return;
+      if (file.type && !file.type.startsWith('image/')) {
+        showToast('कृपया फक्त फोटो फाईल (JPG, PNG, WEBP) अपलोड करा!');
+        return;
+      }
+      if (currentObjectUrl) {
+        URL.revokeObjectURL(currentObjectUrl);
+        currentObjectUrl = null;
+      }
+      const loadIntoImage = (srcUrl, isBlobUrl) => {
+        const img = new Image();
+        img.onload = () => {
+          originalImage = img;
+          rawCutoutSource = null;
+          processedCutoutCanvas = null;
+          useCutout = false;
+          document.getElementById('upload-file-name').textContent = '✓ ' + file.name;
+          document.getElementById('upload-file-sub').textContent = `${img.naturalWidth} × ${img.naturalHeight} px • Ready`;
+          document.getElementById('cutout-controls').classList.add('hidden');
+          setAIStatus('Photo Loaded', 'bg-blue-100 text-blue-800');
+          resetAdjustments();
+          switchRightView('photo');
+          if (window.innerWidth < 1024) switchMobileTab('right');
+          showToast('फोटो अपलोड झाला! आता Remove Background करा किंवा OK दाबा.');
+        };
+        img.onerror = () => {
+          if (isBlobUrl) {
+            const reader = new FileReader();
+            reader.onload = ev => loadIntoImage(ev.target.result, false);
+            reader.onerror = () => showToast('फोटो उघडता आला नाही. JPG किंवा PNG वापरा.');
+            reader.readAsDataURL(file);
+          } else {
+            showToast('हा फोटो फॉरमॅट सपोर्ट होत नाही (JPG/PNG वापरा).');
+          }
+        };
+        img.src = srcUrl;
+      };
+      try {
+        currentObjectUrl = URL.createObjectURL(file);
+        loadIntoImage(currentObjectUrl, true);
+      } catch (err) {
+        const reader = new FileReader();
+        reader.onload = ev => loadIntoImage(ev.target.result, false);
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function initUploadHandlers() {
+      const inp = document.getElementById('photoInput');
+      inp.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) processUploadedFile(e.target.files[0]);
+      });
+      const dropZone = document.getElementById('drop-zone');
+      ['dragenter', 'dragover'].forEach(evName => {
+        dropZone.addEventListener(evName, (e) => { e.preventDefault(); e.stopPropagation(); dropZone.classList.add('border-blue-600', 'bg-blue-100/70'); });
+      });
+      ['dragleave', 'drop'].forEach(evName => {
+        dropZone.addEventListener(evName, (e) => { e.preventDefault(); e.stopPropagation(); dropZone.classList.remove('border-blue-600', 'bg-blue-100/70'); });
+      });
+      dropZone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) processUploadedFile(files[0]);
+      });
+    }
+
+    function switchRightView(view) {
+      currentRightView = view;
+      const photoView = document.getElementById('large-preview-view');
+      const sheetView = document.getElementById('sheet-view');
+      const btnP = document.getElementById('view-photo-btn');
+      const btnS = document.getElementById('view-sheet-btn');
+      if (view === 'photo') {
+        photoView.classList.remove('hidden'); photoView.classList.add('flex');
+        sheetView.classList.add('hidden'); sheetView.classList.remove('flex');
+        btnP.className = 'px-4 py-1.5 text-xs font-bold rounded-xl bg-blue-700 text-white shadow-sm transition';
+        btnS.className = 'px-4 py-1.5 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition';
+      } else {
+        photoView.classList.add('hidden'); photoView.classList.remove('flex');
+        sheetView.classList.remove('hidden'); sheetView.classList.add('flex');
+        btnS.className = 'px-4 py-1.5 text-xs font-bold rounded-xl bg-blue-700 text-white shadow-sm transition';
+        btnP.className = 'px-4 py-1.5 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition';
+        renderSheetCanvas();
+      }
+    }
+
+    function confirmPhotoAndInsertNext() {
+      if (!originalImage) { showToast('पहिले Step 1 मध्ये फोटो अपलोड करा!'); return; }
+      insertNextEmptyRow();
+      switchRightView('sheet');
+    }
+
+    function resetAdjustments() {
+      document.getElementById('zoomSlider').value = 100;
+      document.getElementById('posXSlider').value = 0;
+      document.getElementById('posYSlider').value = 0;
+      document.getElementById('brightSlider').value = 100;
+      document.getElementById('contrastSlider').value = 100;
+      renderSinglePassport();
+    }
+
+    function setBgColor(hex) {
+      selectedBgColor = hex;
+      document.getElementById('customBgColor').value = hex;
+      renderSinglePassport();
+    }
+
+    function renderSinglePassport() {
+      const canvas = document.getElementById('passport-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const zoom = parseInt(document.getElementById('zoomSlider').value, 10);
+      const posX = parseInt(document.getElementById('posXSlider').value, 10);
+      const posY = parseInt(document.getElementById('posYSlider').value, 10);
+      const bright = parseInt(document.getElementById('brightSlider').value, 10);
+      const contrast = parseInt(document.getElementById('contrastSlider').value, 10);
+      const showBorder = document.getElementById('photoBorder').checked;
+
+      document.getElementById('zoomLbl').textContent = zoom + '%';
+      document.getElementById('posXLbl').textContent = posX;
+      document.getElementById('posYLbl').textContent = posY;
+      document.getElementById('brightLbl').textContent = bright + '%';
+      document.getElementById('contrastLbl').textContent = contrast + '%';
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = selectedBgColor;
+      ctx.fillRect(0, 0, W, H);
+
+      const src = (useCutout && processedCutoutCanvas) ? processedCutoutCanvas : originalImage;
+      if (!src) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Click to Upload Photo', W / 2, H / 2 - 10);
+        ctx.font = '500 14px Inter, sans-serif';
+        ctx.fillText('(Step 1 मध्ये फोटो निवडा)', W / 2, H / 2 + 18);
+        return;
+      }
+
+      const imgW = src.naturalWidth || src.width;
+      const imgH = src.naturalHeight || src.height;
+      const baseScale = Math.max(W / imgW, H / imgH);
+      const drawW = imgW * baseScale * (zoom / 100);
+      const drawH = imgH * baseScale * (zoom / 100);
+      const drawX = (W - drawW) / 2 + posX;
+      const drawY = (H - drawH) / 2 + posY;
+
+      ctx.save();
+      ctx.filter = `brightness(${bright}%) contrast(${contrast}%)`;
+      ctx.drawImage(src, drawX, drawY, drawW, drawH);
+      ctx.restore();
+
+      if (showBorder) {
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+      }
+    }
+
+    /* ================= CLIENT-SIDE DUAL AI BG REMOVER ================= */
+    function setAIStatus(text, cls) {
+      const badge = document.getElementById('ai-status-badge');
+      badge.textContent = text;
+      badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full ' + cls;
+    }
+
+    function setProgress(show, label = '', pct = 0) {
+      const wrap = document.getElementById('ai-progress-wrap');
+      wrap.classList.toggle('hidden', !show);
+      if (show) {
+        document.getElementById('ai-progress-label').textContent = label;
+        document.getElementById('ai-progress-pct').textContent = Math.round(pct) + '%';
+        document.getElementById('ai-progress-bar').style.width = Math.max(8, Math.min(100, pct)) + '%';
+      }
+    }
+
+    function getScaledCanvas(img, maxDim = 900) {
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (Math.max(w, h) > maxDim) {
+        const r = maxDim / Math.max(w, h);
+        w = Math.round(w * r);
+        h = Math.round(h * r);
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      return c;
+    }
+
+    async function removeWithImgly(inputCanvas) {
+      setProgress(true, 'Loading IMG.LY Studio AI...', 15);
+      if (!imglyModule) imglyModule = await import('https://esm.sh/@imgly/background-removal@1.4.5');
+      const blob = await new Promise(res => inputCanvas.toBlob(res, 'image/jpeg', 0.92));
+      const resultBlob = await imglyModule.removeBackground(blob, {
+        model: 'small',
+        output: { format: 'image/png', quality: 0.95 },
+        progress: (key, current, total) => {
+          if (total > 0) setProgress(true, 'Studio AI Processing...', Math.min(95, Math.round((current / total) * 100)));
+        }
+      });
+      const url = URL.createObjectURL(resultBlob);
+      return await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.width; c.height = img.height;
+          c.getContext('2d').drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          resolve(c);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    async function removeWithMediaPipeHD(inputCanvas) {
+      setProgress(true, 'Loading MediaPipe HD AI...', 30);
+      const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+      if (!mpSegmenter) {
+        const fileset = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+        mpSegmenter = await vision.ImageSegmenter.createFromOptions(fileset, {
+          baseOptions: {
+            modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite',
+            delegate: 'CPU'
+          },
+          runningMode: 'IMAGE',
+          outputCategoryMask: false,
+          outputConfidenceMasks: true
+        });
+      }
+      setProgress(true, 'Segmenting Hair & Edges...', 70);
+      const result = mpSegmenter.segment(inputCanvas);
+      const bgMask = result.confidenceMasks[0];
+      const mW = bgMask.width, mH = bgMask.height;
+      const bgData = bgMask.getAsFloat32Array();
+      const maskC = document.createElement('canvas');
+      maskC.width = mW; maskC.height = mH;
+      const mCtx = maskC.getContext('2d');
+      const mImg = mCtx.createImageData(mW, mH);
+      const d = mImg.data;
+      for (let i = 0; i < bgData.length; i++) {
+        let fg = 1 - bgData[i];
+        fg = Math.min(1, Math.max(0, (fg - 0.38) / 0.32));
+        const idx = i * 4;
+        d[idx] = 255; d[idx + 1] = 255; d[idx + 2] = 255; d[idx + 3] = Math.round(fg * 255);
+      }
+      mCtx.putImageData(mImg, 0, 0);
+      result.close();
+      const out = document.createElement('canvas');
+      out.width = inputCanvas.width; out.height = inputCanvas.height;
+      const ctx = out.getContext('2d');
+      ctx.drawImage(maskC, 0, 0, out.width, out.height);
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.drawImage(inputCanvas, 0, 0, out.width, out.height);
+      ctx.globalCompositeOperation = 'source-over';
+      return out;
+    }
+
+    function applyEdgeSoftness(sourceCanvas, blurPx) {
+      if (blurPx <= 0) return sourceCanvas;
+      const w = sourceCanvas.width, h = sourceCanvas.height;
+      const alphaC = document.createElement('canvas');
+      alphaC.width = w; alphaC.height = h;
+      const aCtx = alphaC.getContext('2d');
+      aCtx.filter = `blur(${blurPx}px)`;
+      aCtx.drawImage(sourceCanvas, 0, 0);
+      const out = document.createElement('canvas');
+      out.width = w; out.height = h;
+      const ctx = out.getContext('2d');
+      ctx.drawImage(alphaC, 0, 0);
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.drawImage(sourceCanvas, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      return out;
+    }
+
+    function reapplyCutoutEdge() {
+      const blurVal = parseFloat(document.getElementById('edgeBlur').value);
+      document.getElementById('edgeLbl').textContent = blurVal + 'px';
+      if (rawCutoutSource) {
+        processedCutoutCanvas = applyEdgeSoftness(rawCutoutSource, blurVal);
+        useCutout = true;
+        renderSinglePassport();
+      }
+    }
+
+    async function runBackgroundRemoval() {
+      if (!originalImage) { showToast('पहिले Step 1 मध्ये फोटो अपलोड करा!'); return; }
+      const btn = document.getElementById('removeBgBtn');
+      const btnText = document.getElementById('removeBgBtnText');
+      const engine = document.getElementById('aiEngine').value;
+      const blurVal = parseFloat(document.getElementById('edgeBlur').value);
+
+      btn.disabled = true;
+      btnText.textContent = 'Processing...';
+      setAIStatus('Working...', 'bg-amber-100 text-amber-800');
+      switchRightView('photo');
+
+      try {
+        const scaled = getScaledCanvas(originalImage, 900);
+        let cutout = null, usedEngine = '';
+        if (engine === 'imgly') {
+          cutout = await removeWithImgly(scaled);
+          usedEngine = 'IMG.LY Studio AI';
+        } else if (engine === 'mediapipe_hd') {
+          cutout = await removeWithMediaPipeHD(scaled);
+          usedEngine = 'MediaPipe HD';
+        } else {
+          try {
+            cutout = await removeWithImgly(scaled);
+            usedEngine = 'IMG.LY Studio AI';
+          } catch (err1) {
+            console.warn('IMG.LY fallback to MediaPipe HD:', err1);
+            setAIStatus('Using Backup AI...', 'bg-amber-100 text-amber-800');
+            cutout = await removeWithMediaPipeHD(scaled);
+            usedEngine = 'MediaPipe HD';
+          }
+        }
+        rawCutoutSource = cutout;
+        processedCutoutCanvas = applyEdgeSoftness(rawCutoutSource, blurVal);
+        useCutout = true;
+        setProgress(false);
+        document.getElementById('cutout-controls').classList.remove('hidden');
+        setAIStatus('Done (' + usedEngine + ')', 'bg-emerald-100 text-emerald-800');
+        renderSinglePassport();
+        switchRightView('photo');
+        if (window.innerWidth < 1024) switchMobileTab('right');
+        showToast('बॅकग्राउंड रिमूव्ह झाले! प्रीव्ह्यू पाहून OK दाबा.');
+      } catch (err) {
+        console.error(err);
+        setProgress(false);
+        setAIStatus('Error', 'bg-rose-100 text-rose-700');
+        showToast('AI लोड होताना अडचण आली. इंटरनेट तपासा किंवा Engine 2 निवडा.');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = '✨ Remove Background';
+      }
+    }
+
+    function restoreOriginalPhoto() {
+      useCutout = false;
+      renderSinglePassport();
+      showToast('मूळ फोटो पूर्ववत केला.');
+    }
+
+    /* ================= STEP 3: DYNAMIC ROW ADD / REMOVE ================= */
+    function addSheetRow() {
+      if (sheetRows.length >= MAX_ROWS) {
+        showToast('एका 4×6 शीटवर जास्तीत जास्त 4 Rows (12 फोटो) बसतात!');
+        return;
+      }
+      sheetRows.push(null);
+      renderRowControlsUI();
+      renderSheetCanvas();
+      showToast(`Row ${sheetRows.length} जोडली!`);
+    }
+
+    function removeLastSheetRow() {
+      if (sheetRows.length <= 1) {
+        showToast('किमान 1 Row ठेवणे आवश्यक आहे.');
+        return;
+      }
+      sheetRows.pop();
+      renderRowControlsUI();
+      renderSheetCanvas();
+      showToast(`शेवटची Row काढली! आता ${sheetRows.length} Rows आहेत.`);
+    }
+
+    function renderRowControlsUI() {
+      const container = document.getElementById('row-controls-list');
+      let filledRows = 0;
+
+      container.innerHTML = sheetRows.map((rowData, idx) => {
+        const isFilled = Boolean(rowData);
+        if (isFilled) filledRows++;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border ${isFilled ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200'}">
+            <div class="flex items-center gap-2.5">
+              ${isFilled
+                ? `<img src="${rowData}" class="w-6 h-8 object-cover rounded border border-slate-300" />`
+                : `<div class="w-6 h-8 rounded border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-[10px] font-bold text-slate-400">${idx + 1}</div>`
+              }
+              <div>
+                <div class="text-xs font-bold text-slate-800">Row ${idx + 1} <span class="text-[10px] font-medium text-slate-500">(3 Photos)</span></div>
+                <div class="text-[10px] font-semibold ${isFilled ? 'text-emerald-700' : 'text-slate-400'}">${isFilled ? 'Inserted ✓' : 'Blank'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="insertIntoRow(${idx})" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 transition">
+                ${isFilled ? 'Replace' : '+ Insert'}
+              </button>
+              ${isFilled ? `<button type="button" onclick="clearRow(${idx})" title="Row रिकामी करा" class="px-2 py-1 text-[11px] font-bold rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">✕</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const totalSlots = sheetRows.length * 3;
+      document.getElementById('filled-count-lbl').textContent = `${filledRows * 3} / ${totalSlots} Photos`;
+      document.getElementById('btnFillAll').textContent = `सर्व ${sheetRows.length} Rows भरा (${totalSlots})`;
+      document.getElementById('grid-label').textContent = `${sheetRows.length} × 3 Photos`;
+
+      document.getElementById('btnAddRow').disabled = sheetRows.length >= MAX_ROWS;
+      document.getElementById('btnAddRow').classList.toggle('opacity-50', sheetRows.length >= MAX_ROWS);
+      document.getElementById('btnRemoveRow').disabled = sheetRows.length <= 1;
+      document.getElementById('btnRemoveRow').classList.toggle('opacity-50', sheetRows.length <= 1);
+    }
+
+    function getCurrentPassportDataURL() {
+      if (!originalImage) { showToast('पहिले Step 1 मध्ये फोटो अपलोड करा!'); return null; }
+      renderSinglePassport();
+      return document.getElementById('passport-canvas').toDataURL('image/png', 1.0);
+    }
+
+    async function insertIntoRow(rowIndex) {
+      const dataUrl = getCurrentPassportDataURL();
+      if (!dataUrl) return;
+      sheetRows[rowIndex] = dataUrl;
+      renderRowControlsUI();
+      await renderSheetCanvas();
+      switchRightView('sheet');
+      showToast(`Row ${rowIndex + 1} मध्ये 3 फोटो जोडले!`);
+    }
+
+    function insertNextEmptyRow() {
+      const emptyIdx = sheetRows.findIndex(r => r === null);
+      if (emptyIdx === -1) {
+        if (sheetRows.length < MAX_ROWS) {
+          sheetRows.push(null);
+          renderRowControlsUI();
+          insertIntoRow(sheetRows.length - 1);
+          return;
+        }
+        showToast('सर्व 4 Rows भरल्या आहेत! Replace किंवा Clear वापरा.');
+        return;
+      }
+      insertIntoRow(emptyIdx);
+    }
+
+    async function fillAllRows() {
+      const dataUrl = getCurrentPassportDataURL();
+      if (!dataUrl) return;
+      for (let i = 0; i < sheetRows.length; i++) sheetRows[i] = dataUrl;
+      renderRowControlsUI();
+      await renderSheetCanvas();
+      switchRightView('sheet');
+      showToast(`सर्व ${sheetRows.length} Rows (${sheetRows.length * 3} फोटो) भरले!`);
+    }
+
+    async function clearRow(rowIndex) {
+      sheetRows[rowIndex] = null;
+      renderRowControlsUI();
+      await renderSheetCanvas();
+    }
+
+    async function clearEntireSheet() {
+      for (let i = 0; i < sheetRows.length; i++) sheetRows[i] = null;
+      renderRowControlsUI();
+      await renderSheetCanvas();
+      showToast('4×6 शीट पूर्ण रिकामी केली आहे.');
+    }
+
+    /* ================= RENDER 4x6 SHEET ================= */
+    function loadImageAsync(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function renderSheetCanvas() {
+      const canvas = document.getElementById('sheet-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const showCutLines = document.getElementById('showCutLines').checked;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const cols = 3;
+      const maxGridRows = 4;
+      const photoW = 336, photoH = 416;
+      const gapX = 36, gapY = 26;
+
+      const totalGridW = cols * photoW + (cols - 1) * gapX;
+      const totalGridH = maxGridRows * photoH + (maxGridRows - 1) * gapY;
+      const startX = Math.round((W - totalGridW) / 2);
+      const startY = Math.round((H - totalGridH) / 2);
+
+      for (let r = 0; r < sheetRows.length; r++) {
+        const rowImgUrl = sheetRows[r];
+        if (!rowImgUrl) continue;
+
+        const img = await loadImageAsync(rowImgUrl);
+        const y = startY + r * (photoH + gapY);
+
+        for (let c = 0; c < cols; c++) {
+          const x = startX + c * (photoW + gapX);
+          ctx.drawImage(img, x, y, photoW, photoH);
+        }
+
+        if (showCutLines) {
+          ctx.save();
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([9, 7]);
+          const rowTopCut = Math.max(8, y - gapY / 2);
+          const rowBottomCut = Math.min(H - 8, y + photoH + gapY / 2);
+
+          for (let c = 1; c < cols; c++) {
+            const lx = startX + c * photoW + (c - 0.5) * gapX;
+            ctx.beginPath(); ctx.moveTo(lx, rowTopCut); ctx.lineTo(lx, rowBottomCut); ctx.stroke();
+          }
+          if (r > 0 && !sheetRows[r - 1]) {
+            ctx.beginPath(); ctx.moveTo(startX - 20, rowTopCut); ctx.lineTo(startX + totalGridW + 20, rowTopCut); ctx.stroke();
+          }
+          if (r < sheetRows.length - 1) {
+            ctx.beginPath(); ctx.moveTo(startX - 20, rowBottomCut); ctx.lineTo(startX + totalGridW + 20, rowBottomCut); ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+    }
+
+    /* ================= EXPORT: PNG / PDF / PRINT ================= */
+    function hasAnyPhoto() {
+      if (!sheetRows.some(r => r !== null)) {
+        showToast('शीट रिकामी आहे! पहिले किमान 1 Row मध्ये फोटो Insert करा.');
+        return false;
+      }
+      return true;
+    }
+
+    async function downloadPNG() {
+      if (!hasAnyPhoto()) return;
+      await renderSheetCanvas();
+      const canvas = document.getElementById('sheet-canvas');
+      const link = document.createElement('a');
+      link.download = 'Passport_4x6_300DPI_Sheet.png';
+      link.href = canvas.toDataURL('image/png', 1.0);
+      link.click();
+      logServiceSilently('PNG डाउनलोड');
+      showToast('4×6 Sheet (300 DPI PNG) डाउनलोड झाली!');
+    }
+
+    async function downloadPDF() {
+      if (!hasAnyPhoto()) return;
+      await renderSheetCanvas();
+      try {
+        const canvas = document.getElementById('sheet-canvas');
+        const imgData = canvas.toDataURL('image/jpeg', 0.98);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'in', format: [4, 6], compress: true });
+        pdf.addImage(imgData, 'JPEG', 0, 0, 4, 6, undefined, 'FAST');
+        pdf.save('Passport_4x6_Print_Sheet.pdf');
+        logServiceSilently('PDF डाउनलोड');
+        showToast('4×6 Print-Ready PDF सेव्ह झाली!');
+      } catch (e) {
+        console.error(e);
+        printSheet();
+      }
+    }
+
+    async function printSheet() {
+      if (!hasAnyPhoto()) return;
+      await renderSheetCanvas();
+      const canvas = document.getElementById('sheet-canvas');
+      document.getElementById('print-img').src = canvas.toDataURL('image/png', 1.0);
+      logServiceSilently('4x6 Print');
+      setTimeout(() => window.print(), 120);
+    }
+
+    function switchMobileTab(tab) {
+      const ed = document.getElementById('editor-panel');
+      const rt = document.getElementById('right-panel');
+      const bE = document.getElementById('tab-editor-btn');
+      const bR = document.getElementById('tab-right-btn');
+      if (tab === 'editor') {
+        ed.classList.remove('hidden'); rt.classList.add('hidden'); rt.classList.remove('flex');
+        bE.classList.add('bg-white', 'text-blue-800', 'shadow-sm'); bR.classList.remove('bg-white', 'text-blue-800', 'shadow-sm');
+      } else {
+        ed.classList.add('hidden'); rt.classList.remove('hidden'); rt.classList.add('flex');
+        bR.classList.add('bg-white', 'text-blue-800', 'shadow-sm'); bE.classList.remove('bg-white', 'text-blue-800', 'shadow-sm');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!initAuth()) return;
+      initUploadHandlers();
+      renderSinglePassport();
+      renderRowControlsUI();
+      renderSheetCanvas();
+      switchRightView('photo');
+    });
+  </script>
+</body>
+</html>
